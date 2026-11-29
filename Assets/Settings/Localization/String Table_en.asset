@@ -229,7 +229,7 @@ MonoBehaviour:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288266
-    m_Localized: Gives <style=points>+{bonusPoints} Points</style> and <style=xmult>{xMultiplier} X-Mult</style> for each played <style=die>{targetValue}</style>, but adds <style=wear>+1 Wear</style> to the die
+    m_Localized: Each played <style=die>{targetValue}</style> gives <style=xmult>{xMultiplier} X-Mult</style>, but adds <style=wear>+1 Wear</style> to the die
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -387,7 +387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288290
-    m_Localized: Adds the sum of played dice values to <style=mult>Mult</style> when playing <style=combo>Triad</style>, <style=combo>Quad</style>, or <style=combo>Singularity</style>
+    m_Localized: Adds half the sum of played dice values, rounded down, to <style=mult>Mult</style> when playing <style=combo>Triad</style>, <style=combo>Quad</style>, or <style=combo>Singularity</style>
     m_Metadata:
       m_Items: []
   - m_Id: 13353517863403520

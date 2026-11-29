@@ -229,7 +229,7 @@ MonoBehaviour:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288266
-    m_Localized: "\u6BCF\u4E2A\u6253\u51FA\u7684<style=die>{targetValue}</style>\u7ED9\u4E88<style=points>+{bonusPoints} \u5206</style>\u548C<style=xmult>{xMultiplier} X-Mult</style>\uFF0C\u4F46\u8BE5\u9AB0\u5B50\u589E\u52A0<style=wear>+1 \u78E8\u635F</style>"
+    m_Localized: "\u6BCF\u4E2A\u6253\u51FA\u7684<style=die>{targetValue}</style>\u63D0\u4F9B<style=xmult>{xMultiplier} X-Mult</style>\uFF0C\u4F46\u4F1A\u4F7F\u8BE5\u9AB0\u5B50\u589E\u52A0<style=wear>+1 \u78E8\u635F</style>"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945

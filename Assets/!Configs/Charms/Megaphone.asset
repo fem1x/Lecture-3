@@ -31,7 +31,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   <Icon>k__BackingField: {fileID: 21300000, guid: 8b06272ce1f5b6d46a00bb2cc69bd5e7, type: 3}
-  <SumThreshold>k__BackingField: 25
+  <SumThreshold>k__BackingField: 24
   <XMultiplierPerStep>k__BackingField: 1.2
   references:
     version: 2

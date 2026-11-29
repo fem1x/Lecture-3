@@ -229,7 +229,7 @@ MonoBehaviour:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288266
-    m_Localized: "Otorga <style=points>+{bonusPoints} Puntos</style> y <style=xmult>{xMultiplier} X-Mult</style> por cada <style=die>{targetValue}</style> jugado, pero a\xF1ade <style=wear>+1 Desgaste</style> al dado"
+    m_Localized: "Cada <style=die>{targetValue}</style> jugado otorga <style=xmult>{xMultiplier} X-Mult</style>, pero a\xF1ade <style=wear>+1 Desgaste</style> al dado"
     m_Metadata:
       m_Items:
       - rid: 420518586740899946

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::_Scripts.Configs.DiceUpgradeConfig
   <BaseCost>k__BackingField: 1
   <CostIncrease>k__BackingField: 1
-  <MinBonus>k__BackingField: 5
-  <MaxBonus>k__BackingField: 15
+  <MinBonus>k__BackingField: 8
+  <MaxBonus>k__BackingField: 20
