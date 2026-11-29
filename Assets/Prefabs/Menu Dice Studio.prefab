@@ -5393,6 +5393,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5046190083703792579}
+  - component: {fileID: 7769805423000000001}
   m_Layer: 0
   m_Name: Menu Dice Studio
   m_TagString: Untagged
@@ -5422,3 +5423,21 @@ Transform:
   - {fileID: 5549035188014276627}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7769805423000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9058138949340465182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fd5453b6ba4ed59d09fc214b5b5399, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::_Scripts.UI.MainMenu.MenuDiceStudioLighting
+  _lights:
+  - {fileID: 8812948771420773850}
+  - {fileID: 7770802143624396326}
+  - {fileID: 1971708097231693505}
+  _accentLight: {fileID: 8812948771420773850}
+  _hoverIntensity: 12

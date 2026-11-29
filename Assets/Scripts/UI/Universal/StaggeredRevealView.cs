@@ -75,14 +75,15 @@ namespace _Scripts.UI
         }
 
         internal Sequence Show(float delay, Action<RectTransform> onElementReveal = null,
-            Action<Sequence, int, float> insertChildReveal = null)
+            Action<Sequence, int, float> insertChildReveal = null,
+            float? duration = null, float? stagger = null, Ease? fadeEase = null, Ease? scaleEase = null)
         {
             Prepare();
             _sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
 
             for (var i = 0; i < _elements.Length; i++)
             {
-                var start = delay + i * _revealStagger;
+                var start = delay + i * (stagger ?? _revealStagger);
                 _groups[i].alpha = 0f;
                 _elements[i].localScale = _scales[i] * _initialScale;
                 if (!string.IsNullOrEmpty(_revealSfx))
@@ -92,14 +93,14 @@ namespace _Scripts.UI
                     var element = _elements[i];
                     _sequence.InsertCallback(start, () => onElementReveal(element));
                 }
-                _sequence.Insert(start, _groups[i].DOFade(_alphas[i], _revealDuration)
-                    .SetEase(_revealFadeEase).SetUpdate(true).SetLink(gameObject));
-                _sequence.Insert(start, _elements[i].DOScale(_scales[i], _revealDuration)
-                    .SetEase(_revealScaleEase).SetUpdate(true).SetLink(gameObject));
+                _sequence.Insert(start, _groups[i].DOFade(_alphas[i], duration ?? _revealDuration)
+                    .SetEase(fadeEase ?? _revealFadeEase).SetUpdate(true).SetLink(gameObject));
+                _sequence.Insert(start, _elements[i].DOScale(_scales[i], duration ?? _revealDuration)
+                    .SetEase(scaleEase ?? _revealScaleEase).SetUpdate(true).SetLink(gameObject));
                 if (_blockInteraction)
                 {
                     var group = _groups[i];
-                    _sequence.InsertCallback(start + _revealDuration, () =>
+                    _sequence.InsertCallback(start + (duration ?? _revealDuration), () =>
                     {
                         group.blocksRaycasts = true;
                         group.interactable = true;

@@ -20,6 +20,7 @@ namespace _Scripts.UI.MainMenu
         [SerializeField] private Button _exitButton;
         [SerializeField] private StaggeredRevealView _entrance;
         [SerializeField] private MenuDiceShowcase _showcase;
+        [SerializeField] private MainMenuSequenceConfig _sequenceConfig;
 
         [Header("Quit dialog")]
         [SerializeField] private CanvasGroup _quitDialog;
@@ -156,8 +157,10 @@ namespace _Scripts.UI.MainMenu
             _menuStartTime = null;
             _menuEntrance = DOTween.Sequence().SetUpdate(true).SetLink(gameObject)
                 .SetAutoKill(false).Pause().OnKill(() => _menuEntrance = null);
-            _menuEntrance.Join(_showcase.Show());
-            _menuEntrance.Join(_entrance.Show(OnElementReveal));
+            _menuEntrance.Join(_showcase.Show(_sequenceConfig));
+            _menuEntrance.Join(_entrance.Show(_sequenceConfig.ElementsDelay, OnElementReveal, duration: _sequenceConfig.ElementsDuration,
+                stagger: _sequenceConfig.ElementsStagger, fadeEase: _sequenceConfig.ElementsFadeEase,
+                scaleEase: _sequenceConfig.ElementsScaleEase));
             _menuScreenFade = _screenFade.CreateFadeOutTween().SetAutoKill(false).Pause()
                 .OnKill(() => _menuScreenFade = null);
         }

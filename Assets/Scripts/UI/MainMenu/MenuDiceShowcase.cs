@@ -28,19 +28,14 @@ namespace _Scripts.UI.MainMenu
         }
 
         [SerializeField] private RawImage _output;
+        [SerializeField] private CanvasGroup _backgroundBlackout;
         [SerializeField] private GameObject _studio;
         [SerializeField] private Camera _camera;
-        [SerializeField] private Light _key;
+        [SerializeField] private MenuDiceStudioLighting _lighting;
         [SerializeField] private Die[] _dice;
         [SerializeField, Range(0f, 2f)] private float _cursorParallaxStrength = 1f;
         [SerializeField, Min(0.01f)] private float _dragSensitivity = 0.42f;
         [SerializeField, Min(0.01f)] private float _dragDamping = 9f;
-
-        [Header("Dice Entrance")]
-        [SerializeField, Min(0f)] private float _entranceDelay = 0.16f;
-        [SerializeField, Min(0.01f)] private float _entranceDuration = 0.45f;
-        [SerializeField, Min(0f)] private float _entranceStagger = 0.09f;
-        [SerializeField] private Ease _entranceEase = Ease.OutBack;
 
         [Header("Play Roll")]
         [SerializeField, Min(0f)] private float _rollDelay;
@@ -56,18 +51,15 @@ namespace _Scripts.UI.MainMenu
         [SerializeField, Min(0f)] private float _focusScale = 1.1f;
         [SerializeField] private float _focusLift = 0.12f;
         [SerializeField] private Vector3 _focusRotation = new(-17f, 24f, 0f);
-        [SerializeField, Min(0f)] private float _focusLightMultiplier = 1.35f;
 
         [Header("Exit Hover Shake")]
         [SerializeField, Min(0f)] private float _shakeFrequency = 26f;
         [SerializeField, Min(0f)] private float _shakeStrength = 1f;
 
-        [Header("Lighting")]
-        [SerializeField, Min(0f)] private float _keyIntensity = 42f;
-
         private static readonly Bounds DieBounds = new(Vector3.zero, Vector3.one * 1.04f);
         private Sequence _roll;
         private Sequence _entrance;
+        private Tween _backgroundReveal;
         private readonly List<Tween> _idle = new();
         private Sequence _focusTween;
         private readonly List<Tween> _shakeTweens = new();
@@ -103,9 +95,10 @@ namespace _Scripts.UI.MainMenu
             KillTweens(_shakeTweens);
             ReleaseDie();
             foreach (var tween in _touchTweens) tween?.Kill();
+            _backgroundReveal?.Kill();
             _hoveredDie = -1;
             _output.enabled = false;
-            _studio.SetActive(false);
+            if (_studio != null) _studio.SetActive(false);
         }
 
         private void LateUpdate()
@@ -146,8 +139,7 @@ namespace _Scripts.UI.MainMenu
                     _focusTween.Join(focus.DOLocalRotate(rotation, _focusDuration)
                         .SetEase(_focusEase).SetUpdate(true).SetLink(gameObject));
                 }
-                _focusTween.Join(_key.DOIntensity(_keyIntensity * (playHovered ? _focusLightMultiplier : 1f), _focusDuration)
-                    .SetEase(_focusEase).SetUpdate(true).SetLink(gameObject));
+                _lighting.SetHover(playHovered, _focusDuration, _focusEase);
             }
 
             if (_exitHovered == exitHovered) return;
@@ -176,7 +168,7 @@ namespace _Scripts.UI.MainMenu
             ReleaseDie();
         }
 
-        internal Sequence Show()
+        internal Sequence Show(MainMenuSequenceConfig config)
         {
             _studio.SetActive(true);
             _output.enabled = true;
@@ -190,8 +182,14 @@ namespace _Scripts.UI.MainMenu
             _exitHovered = false;
             _hoveredDie = -1;
             _camera.transform.localPosition = new Vector3(0f, 0f, -9f);
-            _key.intensity = _keyIntensity;
+            _backgroundBlackout.alpha = 1f;
+            _backgroundReveal?.Kill();
             _entrance = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+            _backgroundReveal = _backgroundBlackout
+                .DOFade(0f, config.BackgroundDuration)
+                .SetEase(config.BackgroundEase).SetUpdate(true).SetLink(gameObject);
+            _entrance.Insert(config.BackgroundDelay, _backgroundReveal);
+            _entrance.Insert(config.BackgroundDelay, _lighting.PrepareReveal(config.BackgroundDuration, config.BackgroundEase));
             for (var i = 0; i < _dice.Length; i++)
             {
                 var die = _dice[i];
@@ -206,12 +204,21 @@ namespace _Scripts.UI.MainMenu
                 die.Focus.localScale = Vector3.one;
                 die.Shake.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
                 die.Roll.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                die.Roll.localScale = Vector3.one * config.DiceRevealStartScale;
                 die.Touch.localScale = Vector3.one;
-                var start = _entranceDelay + i * _entranceStagger;
+                var revealScale = die.Roll.DOScale(Vector3.one, config.DiceRevealDuration)
+                    .SetEase(config.DiceRevealEase).SetUpdate(true).SetLink(gameObject);
+                _entrance.Insert(config.BackgroundDelay, revealScale);
+                var rotationAxis = Random.onUnitSphere;
+                var rotationTarget = rotationAxis * config.DiceRevealRotationStrength;
+                _entrance.Insert(config.BackgroundDelay, die.Roll
+                    .DOLocalRotate(rotationTarget, config.DiceRevealRotationDuration)
+                    .SetEase(config.DiceRevealRotationEase).SetUpdate(true).SetLink(gameObject));
+                var start = config.DiceDelay + i * config.DiceStagger;
                 _entrance.InsertCallback(start, () => _sfx.Play("DiceAppear"));
-                _entrance.Insert(start, die.Entrance.DOScale(1f, _entranceDuration).SetEase(_entranceEase).SetUpdate(true).SetLink(gameObject));
-                _entrance.Insert(start, die.Entrance.DOLocalMove(Vector3.zero, _entranceDuration).SetEase(_entranceEase).SetUpdate(true).SetLink(gameObject));
-                _entrance.Insert(start, die.Entrance.DOLocalRotate(Vector3.zero, _entranceDuration).SetEase(_entranceEase).SetUpdate(true).SetLink(gameObject));
+                _entrance.Insert(start, die.Entrance.DOScale(1f, config.DiceDuration).SetEase(config.DiceEase).SetUpdate(true).SetLink(gameObject));
+                _entrance.Insert(start, die.Entrance.DOLocalMove(Vector3.zero, config.DiceDuration).SetEase(config.DiceEase).SetUpdate(true).SetLink(gameObject));
+                _entrance.Insert(start, die.Entrance.DOLocalRotate(Vector3.zero, config.DiceDuration).SetEase(config.DiceEase).SetUpdate(true).SetLink(gameObject));
                 var duration = 2.4f + i * 0.3f;
                 _idle.Add(die.Idle.DOLocalMoveY(0.13f, duration).SetEase(Ease.InOutSine)
                     .SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetLink(gameObject));

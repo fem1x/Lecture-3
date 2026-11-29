@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a20db4df3b8148c09faf16c153e50939, type: 3}
+  m_Name: MainMenuSequence
+  m_EditorClassIdentifier: Game::_Scripts.UI.MainMenu.MainMenuSequenceConfig
+  DiceDelay: 0.8
+  DiceDuration: 1.88
+  DiceStagger: 0.602
+  DiceEase: 18
+  BackgroundDelay: 3.3
+  BackgroundDuration: 0.8
+  BackgroundEase: 18
+  DiceRevealStartScale: 0.81
+  DiceRevealRotationStrength: 80
+  DiceRevealRotationDuration: 1.96
+  DiceRevealRotationEase: 18
+  DiceRevealDuration: 1
+  DiceRevealEase: 15
+  ElementsDelay: 3.1
+  ElementsDuration: 3.18
+  ElementsStagger: 0.07
+  ElementsFadeEase: 12
+  ElementsScaleEase: 18
