@@ -611,6 +611,14 @@ MonoBehaviour:
     m_Key: resource_rerolls_tooltip
     m_Metadata:
       m_Items: []
+  - m_Id: 14783402233290752
+    m_Key: map_cell_quota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14783402312982528
+    m_Key: map_cell_code_lock
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

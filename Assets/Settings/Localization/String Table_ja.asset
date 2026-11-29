@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288280
-    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u304C\u3059\u3079\u3066\u5076\u6570\u306A\u3089\u3001\u51FA\u3057\u305F\u30C0\u30A4\u30B91\u500B\u3054\u3068\u306B<style=mult>+{evenBonusMultiplier} Mult</style>\u3092\u5F97\u308B\u3002\u3059\u3079\u3066\u5947\u6570\u306A\u3089\u3001\u51FA\u3057\u305F\u30C0\u30A4\u30B91\u500B\u3054\u3068\u306B<style=points>+{oddBonusPoints} \u30DD\u30A4\u30F3\u30C8</style>\u3092\u5F97\u308B"
+    m_Localized: "\u767A\u52D5\u6761\u4EF6\uFF1A\u51FA\u3057\u305F\u30B5\u30A4\u30B3\u30ED\u306E\u5076\u5947\u304C\u3059\u3079\u3066\u540C\u3058\uFF1A\n\u2022 \u3059\u3079\u3066\u5076\u6570 \u2014 \u30B5\u30A4\u30B3\u30ED1\u500B\u306B\u3064\u304D<style=mult>+{evenBonusMultiplier} Mult</style>\u3002\n\u2022 \u3059\u3079\u3066\u5947\u6570 \u2014 \u30B5\u30A4\u30B3\u30ED1\u500B\u306B\u3064\u304D<style=points>+{oddBonusPoints}\u30DD\u30A4\u30F3\u30C8</style>\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -630,6 +630,15 @@ MonoBehaviour:
     m_Localized: "\u30C6\u30FC\u30D6\u30EB\u4E0A\u306E\u30C0\u30A4\u30B9\u3092\u632F\u308A\u76F4\u3059\u305F\u3081\u306B\u4F7F\u3044\u307E\u3059\u3002\n\u5404\u30EC\u30D9\u30EB\u306E\u958B\u59CB\u6642\u306B\u88DC\u5145\u3055\u308C\u307E\u3059\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 14783402233290752
+    m_Localized: "<style=\"base\"><style=\"accent\">\u30AF\u30A9\u30FC\u30BF</style>\uFF1A{0}\u30DD\u30A4\u30F3\u30C8</style>"
+    m_Metadata:
+      m_Items:
+      - rid: 420518586740899945
+  - m_Id: 14783402312982528
+    m_Localized: "<style=\"base\">\u3053\u306E\u30EC\u30D9\u30EB\u306B\u306F<style=\"accent\">\u30B3\u30FC\u30C9\u30ED\u30C3\u30AF</style>\u304C\u3042\u308A\u307E\u3059\u3002</style>"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -653,3 +662,4 @@ MonoBehaviour:
         - id: 418204264288284
         - id: 418204264288286
         - id: 418204264288288
+        - id: 14783402233290752

@@ -278,7 +278,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c13cd62e722700c4e89bd7d06eff2deb, type: 3}
+  m_Sprite: {fileID: 2522378773345068697, guid: dd8cf0baaa0cff242b63977857ff4ffb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -553,7 +553,7 @@ MonoBehaviour:
   _insideLayoutGroup: 1
   _shakePosX: 4
   _shakeVibratoX: 22
-  _shakeAngleZ: 0.5
+  _shakeAngleZ: 6.5
   _shakeVibratoZ: 22
   _duration: 0.16
 --- !u!114 &5089167012538465161
@@ -588,8 +588,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.UI.DurabilityView
   _cracksOverlay: {fileID: 7664320954259772245}
-  _lightCrackSprite: {fileID: -1043299799, guid: 6cbc55d5b35640140ae9bb368d4e02f9, type: 3}
-  _heavyCrackSprite: {fileID: 1439195297, guid: 6cbc55d5b35640140ae9bb368d4e02f9, type: 3}
+  _lightCrackSprite: {fileID: -550793390234727812, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+  _heavyCrackSprite: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
   _lightCrackAlpha: 0.5
   _heavyCrackAlpha: 0.7
 --- !u!114 &2568204093990131842

@@ -32,11 +32,11 @@ namespace _Scripts.Charms
 
         private void EquipInitialCharms()
         {
-            if (_initialCharms.Length == 0) return;
-
             var slots = _slotsContainer.GetComponentsInChildren<CharmSlotView>(true);
             foreach (var slot in slots)
                 slot.ClearForNewGame();
+
+            if (_initialCharms.Length == 0) return;
 
             Array.Sort(slots, (a, b) => a.transform.GetSiblingIndex().CompareTo(b.transform.GetSiblingIndex()));
             var slotIndex = 0;

@@ -355,6 +355,7 @@ GameObject:
   - component: {fileID: 7576153212640432813}
   - component: {fileID: 7120167595286288850}
   - component: {fileID: 8174937858438187014}
+  - component: {fileID: 8174937858438187015}
   m_Layer: 5
   m_Name: MapCell
   m_TagString: Untagged
@@ -439,6 +440,7 @@ MonoBehaviour:
   _fillImg: {fileID: 893906909959247874}
   _text: {fileID: 5141024383642357441}
   _crossImg: {fileID: 4491185934313104738}
+  _tooltipTrigger: {fileID: 8174937858438187015}
   _defaultLevel:
     <OutlineColor>k__BackingField: {r: 0.14901961, g: 0.14901961, b: 0.19607845, a: 1}
     <FillColor>k__BackingField: {r: 0.25882354, g: 0.25882354, b: 0.33333334, a: 1}
@@ -447,3 +449,39 @@ MonoBehaviour:
     <OutlineColor>k__BackingField: {r: 0.50980395, g: 0.44705886, b: 0.25882354, a: 1}
     <FillColor>k__BackingField: {r: 0.83921576, g: 0.7411765, b: 0.43921572, a: 1}
     <TextColor>k__BackingField: {r: 1, g: 0.9803922, b: 0.9215687, a: 1}
+--- !u!114 &8174937858438187015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3485647995901347183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12d4882af6134a0b85c6dbd2c0d5afec, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Game::_Scripts.UI.Tooltips.BasicTooltipTrigger
+  _prefab: {fileID: 7818079974194006116, guid: aa8859c2fc5b3074281ac6944c5fbb8a, type: 3}
+  _targetOverride: {fileID: 0}
+  _text:
+    m_TableReference:
+      m_TableCollectionName: GUID:9f9c89d5b6ad399428ec5a9fe072ff95
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _title:
+    m_TableReference:
+      m_TableCollectionName: GUID:9f9c89d5b6ad399428ec5a9fe072ff95
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _side: 2
+  _gap: 24
+  _hoverDelay: 0
+  _showImmediatelyOnFirstHover: 0

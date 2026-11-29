@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288280
-    m_Localized: "\uB0B8 \uC8FC\uC0AC\uC704\uAC00 \uBAA8\uB450 \uC9DD\uC218\uB77C\uBA74 \uB0B8 \uC8FC\uC0AC\uC704 \uD558\uB098\uB9C8\uB2E4<style=mult>+{evenBonusMultiplier} Mult</style> \uD68D\uB4DD. \uBAA8\uB450 \uD640\uC218\uB77C\uBA74 \uB0B8 \uC8FC\uC0AC\uC704 \uD558\uB098\uB9C8\uB2E4<style=points>+{oddBonusPoints} \uC810\uC218</style> \uD68D\uB4DD"
+    m_Localized: "\uBC1C\uB3D9 \uC870\uAC74: \uB0B8 \uC8FC\uC0AC\uC704\uAC00 \uBAA8\uB450 \uAC19\uC740 \uD640\uC9DD\uC77C \uB54C:\n\u2022 \uBAA8\uB450 \uC9DD\uC218 \u2014 \uC8FC\uC0AC\uC704 \uD558\uB098\uB2F9 <style=mult>+{evenBonusMultiplier} Mult</style> \uD68D\uB4DD.\n\u2022 \uBAA8\uB450 \uD640\uC218 \u2014 \uC8FC\uC0AC\uC704 \uD558\uB098\uB2F9 <style=points>+{oddBonusPoints}\uC810</style> \uD68D\uB4DD."
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -630,6 +630,15 @@ MonoBehaviour:
     m_Localized: "\uD14C\uC774\uBE14 \uC704 \uC8FC\uC0AC\uC704\uB97C \uB2E4\uC2DC \uAD74\uB9AC\uB294 \uB370 \uC0AC\uC6A9\uB429\uB2C8\uB2E4.\n\uAC01 \uB808\uBCA8 \uC2DC\uC791 \uC2DC \uBCF4\uCDA9\uB429\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 14783402233290752
+    m_Localized: "<style=\"base\"><style=\"accent\">\uD560\uB2F9\uB7C9</style>: {0}\uC810</style>"
+    m_Metadata:
+      m_Items:
+      - rid: 420518586740899945
+  - m_Id: 14783402312982528
+    m_Localized: "<style=\"base\">\uC774 \uB808\uBCA8\uC5D0\uB294 <style=\"accent\">\uCF54\uB4DC \uC7A0\uAE08</style>\uC774 \uC788\uC2B5\uB2C8\uB2E4.</style>"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -653,3 +662,4 @@ MonoBehaviour:
         - id: 418204264288284
         - id: 418204264288286
         - id: 418204264288288
+        - id: 14783402233290752

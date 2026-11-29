@@ -424,6 +424,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackAlpha
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackAlpha
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackSprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackSprite
+      value: 
+      objectReference: {fileID: -550793390234727812, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 7136380322724533677, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -517,6 +537,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackAlpha
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackAlpha
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackSprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackSprite
+      value: 
+      objectReference: {fileID: -550793390234727812, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 7136380322724533677, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -626,6 +666,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -159.1
       objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackAlpha
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackAlpha
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackSprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackSprite
+      value: 
+      objectReference: {fileID: -550793390234727812, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 7136380322724533677, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -735,6 +795,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -255.8
       objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackAlpha
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackAlpha
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackSprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackSprite
+      value: 
+      objectReference: {fileID: -550793390234727812, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 7136380322724533677, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -840,6 +920,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 25.4
       objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackAlpha
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackAlpha
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackSprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackSprite
+      value: 
+      objectReference: {fileID: -550793390234727812, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 7136380322724533677, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -929,6 +1029,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackAlpha
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackAlpha
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _heavyCrackSprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 5666991391358709710, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: _lightCrackSprite
+      value: 
+      objectReference: {fileID: -550793390234727812, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
+    - target: {fileID: 7136380322724533677, guid: 19e640c999962864683434e95192d8a0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1663686293, guid: 951bfda6f1bb5944093b6b3b41f7924d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

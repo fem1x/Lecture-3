@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288280
-    m_Localized: Gives <style=mult>+{evenBonusMultiplier} Mult</style> for each played die if all played dice are even. Gives <style=points>+{oddBonusPoints} Points</style> for each played die if all played dice are odd
+    m_Localized: "Triggers when all played dice have the same parity:\n\u2022 All even \u2014 <style=mult>+{evenBonusMultiplier} Mult</style> for each die.\n\u2022 All odd \u2014 <style=points>+{oddBonusPoints} Points</style> for each die."
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -601,7 +601,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 14068008967200770
-    m_Localized: 'Rerolls unselected dice.
+    m_Localized: 'Rerolls selected dice.
 
       Cost: 1 <color=#FFB18D><sprite name="reroll_counter" tint=1></color>'
     m_Metadata:
@@ -638,6 +638,15 @@ MonoBehaviour:
       Restocked at the start of each level.'
     m_Metadata:
       m_Items: []
+  - m_Id: 14783402233290752
+    m_Localized: '<style="base"><style="accent">Quota</style>: {0} points</style>'
+    m_Metadata:
+      m_Items:
+      - rid: 420518586740899945
+  - m_Id: 14783402312982528
+    m_Localized: <style="base">This level has a <style="accent">Code Lock</style>.</style>
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -661,3 +670,4 @@ MonoBehaviour:
         - id: 418204264288284
         - id: 418204264288286
         - id: 418204264288288
+        - id: 14783402233290752

@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288280
-    m_Localized: Otorga <style=mult>+{evenBonusMultiplier} Mult</style> por cada dado jugado si todos los dados jugados son pares. Otorga <style=points>+{oddBonusPoints} Puntos</style> por cada dado jugado si todos son impares
+    m_Localized: "Se activa si todos los dados jugados tienen la misma paridad:\n\u2022 Todos pares \u2014 <style=mult>+{evenBonusMultiplier} Mult</style> por dado.\n\u2022 Todos impares \u2014 <style=points>+{oddBonusPoints} Puntos</style> por dado."
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
@@ -638,6 +638,15 @@ MonoBehaviour:
       Se repone al comienzo de cada nivel.'
     m_Metadata:
       m_Items: []
+  - m_Id: 14783402233290752
+    m_Localized: '<style="base"><style="accent">Cuota</style>: {0} puntos</style>'
+    m_Metadata:
+      m_Items:
+      - rid: 420518586740899946
+  - m_Id: 14783402312982528
+    m_Localized: "<style=\"base\">Este nivel tiene un <style=\"accent\">Bloqueo de c\xF3digo</style>.</style>"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -661,3 +670,4 @@ MonoBehaviour:
         - id: 418204264288284
         - id: 418204264288286
         - id: 418204264288288
+        - id: 14783402233290752
