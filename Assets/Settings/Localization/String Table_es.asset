@@ -647,6 +647,14 @@ MonoBehaviour:
     m_Localized: "<style=\"base\">Este nivel tiene un <style=\"accent\">Bloqueo de c\xF3digo</style>.</style>"
     m_Metadata:
       m_Items: []
+  - m_Id: 14800014399234048
+    m_Localized: "<style=\"base\"><style=\"accent\">Puntos</style> base de la combinaci\xF3n</style>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14800014457954304
+    m_Localized: "<style=\"base\"><style=\"accent\">Multiplicador</style> base de la combinaci\xF3n</style>"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

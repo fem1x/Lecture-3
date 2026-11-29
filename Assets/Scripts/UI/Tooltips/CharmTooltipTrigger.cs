@@ -9,7 +9,7 @@ namespace _Scripts.UI.Tooltips
 
         [field: SerializeField] public RectTransform TargetRect { get; private set; }
         [field: SerializeField] public CharmEquippedView EquippedView { get; private set; }
-        [SerializeField] private TitledTooltipTrigger _tooltipTrigger;
+        [SerializeField] private BasicTooltipTrigger _tooltipTrigger;
 
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 

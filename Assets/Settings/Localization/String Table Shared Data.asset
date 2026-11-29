@@ -619,6 +619,14 @@ MonoBehaviour:
     m_Key: map_cell_code_lock
     m_Metadata:
       m_Items: []
+  - m_Id: 14800014399234048
+    m_Key: tooltip_combination_base_points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14800014457954304
+    m_Key: tooltip_combination_base_multiplier
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

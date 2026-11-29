@@ -176,9 +176,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6989481398441479156}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17fa2e9d67bc43fca26d54869b45ce26, type: 3}
+  m_Script: {fileID: 11500000, guid: 12d4882af6134a0b85c6dbd2c0d5afec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Game::_Scripts.UI.Tooltips.TitledTooltipTrigger
+  m_EditorClassIdentifier: Game::_Scripts.UI.Tooltips.BasicTooltipTrigger
   _prefab: {fileID: 7818079974194006116, guid: 2c08628b423a4f8583b7ddb34e56f7e2, type: 3}
   _targetOverride: {fileID: 6797283708390660849}
   _text:

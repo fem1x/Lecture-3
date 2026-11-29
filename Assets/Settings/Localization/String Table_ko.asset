@@ -639,6 +639,14 @@ MonoBehaviour:
     m_Localized: "<style=\"base\">\uC774 \uB808\uBCA8\uC5D0\uB294 <style=\"accent\">\uCF54\uB4DC \uC7A0\uAE08</style>\uC774 \uC788\uC2B5\uB2C8\uB2E4.</style>"
     m_Metadata:
       m_Items: []
+  - m_Id: 14800014399234048
+    m_Localized: "<style=\"base\">\uC870\uD569 \uAE30\uBCF8 <style=\"accent\">\uC810\uC218</style></style>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14800014457954304
+    m_Localized: "<style=\"base\">\uC870\uD569 \uAE30\uBCF8 <style=\"accent\">\uBC30\uC218</style></style>"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

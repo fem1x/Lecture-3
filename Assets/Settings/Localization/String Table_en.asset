@@ -647,6 +647,14 @@ MonoBehaviour:
     m_Localized: <style="base">This level has a <style="accent">Code Lock</style>.</style>
     m_Metadata:
       m_Items: []
+  - m_Id: 14800014399234048
+    m_Localized: <style="base">Base combination <style="accent">points</style></style>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14800014457954304
+    m_Localized: <style="base">Base combination <style="accent">multiplier</style></style>
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

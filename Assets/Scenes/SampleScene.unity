@@ -14,8 +14,8 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_Fog: 1
+  m_FogColor: {r: 0.49753034, g: 0.4309808, b: 0.6132076, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.01
   m_LinearFogStart: 0
@@ -1458,11 +1458,11 @@ MonoBehaviour:
   - {fileID: 1024160713040328037}
   - {fileID: 8900000000000000002}
   _delay: 0.4
-  _revealDuration: 0.26
-  _revealStagger: 0.1
-  _revealFadeEase: 6
+  _revealDuration: 0.5
+  _revealStagger: 0.15
+  _revealFadeEase: 18
   _revealScaleEase: 9
-  _initialScale: 0.96
+  _initialScale: 0.75
   _blockInteraction: 0
   _revealSfx: ElementAppear
 --- !u!1 &468235724
@@ -4336,6 +4336,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3253287336502517978, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 3253287336502517978, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.0100098
+      objectReference: {fileID: 0}
+    - target: {fileID: 3253287336502517978, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3253287336502517978, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3253287336502517978, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
     - target: {fileID: 5046190083703792579, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4439,6 +4459,14 @@ PrefabInstance:
     - target: {fileID: 6675060371255455877, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7769805423000000001, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
+      propertyPath: _hoverIntensity
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7770802143624396326, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
+      propertyPath: m_Intensity
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 9058138949340465182, guid: 736d5fc43ec28b44faca21d31c7bf461, type: 3}
       propertyPath: m_Name
@@ -30811,6 +30839,84 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7000000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7356235134256544254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12d4882af6134a0b85c6dbd2c0d5afec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::_Scripts.UI.Tooltips.BasicTooltipTrigger
+  _prefab: {fileID: 7818079974194006116, guid: aa8859c2fc5b3074281ac6944c5fbb8a, type: 3}
+  _targetOverride: {fileID: 0}
+  _text:
+    m_TableReference:
+      m_TableCollectionName: GUID:9f9c89d5b6ad399428ec5a9fe072ff95
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: tooltip_combination_base_points
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _title:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _side: 2
+  _gap: 24
+  _hoverDelay: 0
+  _showImmediatelyOnFirstHover: 0
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &7000000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9182686982300423516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12d4882af6134a0b85c6dbd2c0d5afec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::_Scripts.UI.Tooltips.BasicTooltipTrigger
+  _prefab: {fileID: 7818079974194006116, guid: aa8859c2fc5b3074281ac6944c5fbb8a, type: 3}
+  _targetOverride: {fileID: 0}
+  _text:
+    m_TableReference:
+      m_TableCollectionName: GUID:9f9c89d5b6ad399428ec5a9fe072ff95
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: tooltip_combination_base_multiplier
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _title:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _side: 2
+  _gap: 24
+  _hoverDelay: 0
+  _showImmediatelyOnFirstHover: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &7002477633482387677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31922,6 +32028,7 @@ GameObject:
   - component: {fileID: 7423805766863560769}
   - component: {fileID: 1741687871175371256}
   - component: {fileID: 25203638025426463}
+  - component: {fileID: 7000000000000000001}
   m_Layer: 5
   m_Name: (Text) Points
   m_TagString: Untagged
@@ -36845,9 +36952,9 @@ MonoBehaviour:
   _dragSensitivity: 0.34
   _dragDamping: 6
   _rollDelay: 0
-  _rollDuration: 1.54
-  _rollStagger: 0.12
-  _rollEase: 12
+  _rollDuration: 1.5
+  _rollStagger: 0.1
+  _rollEase: 15
   _rollDegrees: {x: 360, y: 260, z: 45}
   _rollLift: 0.7
   _focusDuration: 0.88
@@ -37214,7 +37321,7 @@ MonoBehaviour:
   _revealScaleEase: 18
   _initialScale: 0.96
   _blockInteraction: 0
-  _revealSfx: ElementAppear
+  _revealSfx: MenuElementAppear
 --- !u!1 &8872000000000000061
 GameObject:
   m_ObjectHideFlags: 0
@@ -38497,7 +38604,7 @@ MonoBehaviour:
   _revealScaleEase: 18
   _initialScale: 0.85
   _blockInteraction: 0
-  _revealSfx: 
+  _revealSfx: ElementAppear
 --- !u!114 &8900000000000000102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38523,7 +38630,7 @@ MonoBehaviour:
   _revealScaleEase: 27
   _initialScale: 0.85
   _blockInteraction: 1
-  _revealSfx: 
+  _revealSfx: ElementAppear
 --- !u!114 &8907485372817503612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39358,6 +39465,7 @@ GameObject:
   - component: {fileID: 2291761800521207748}
   - component: {fileID: 6659812699103244887}
   - component: {fileID: 7860376795073877995}
+  - component: {fileID: 7000000000000000002}
   m_Layer: 5
   m_Name: (Text) Mult
   m_TagString: Untagged

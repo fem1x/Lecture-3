@@ -230,6 +230,7 @@ namespace _Scripts.UI.MainMenu
 
         internal Tween PlayRoll()
         {
+            _entrance?.Kill();
             _roll?.Kill();
             _roll = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
             for (var i = 0; i < _dice.Length; i++)
