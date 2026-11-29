@@ -17,8 +17,13 @@ namespace _Scripts.Combinations.Rules
             if (count < MinDiceCount || count > MaxDiceCount)
                 return false;
 
-            var analyzer = new DiceListAnalyzer(dices);
-            return analyzer.ValidDiceCount == count;
+            foreach (var dice in dices)
+            {
+                if (dice == null || dice.Data.RolledValue < 0 || dice.Data.RolledValue > 6)
+                    return false;
+            }
+
+            return true;
         }
     }
 }
