@@ -28,6 +28,13 @@ public class Debugger : MonoBehaviour
     private DiceTableController _table;
     private TurnFlowController _turn;
     private CodeLockService _locks;
+    private DiceDamageService _damage;
+    private ActiveCombinationsService _combinations;
+    private ResourceConfig _resourceConfig;
+    private DiceDataConfig _diceConfig;
+    private DiceUpgradeConfig _upgradeConfig;
+    private TokenRewardConfig _rewardConfig;
+    private DiceRollConfig _rollConfig;
     private CharmsService _charms;
     private CharmsConveyorService _conveyor;
     private DiceRepairService _repair;
@@ -44,11 +51,15 @@ public class Debugger : MonoBehaviour
     public void Construct(Bootstrap bootstrap, GameStateManager gameState, LevelFlowController levels,
         LevelService levelService, ResourceManager resources, ScoreManager score, RepairTokensManager tokens,
         DiceRoller roller, DiceTableController table, TurnFlowController turn, CodeLockService locks,
-        CharmsService charms, CharmsConveyorService conveyor, DiceRepairService repair, DiceUpgradeService upgrade)
+        CharmsService charms, CharmsConveyorService conveyor, DiceRepairService repair, DiceUpgradeService upgrade,
+        DiceDamageService damage, ActiveCombinationsService combinations, ResourceConfig resourceConfig,
+        DiceDataConfig diceConfig, DiceUpgradeConfig upgradeConfig, TokenRewardConfig rewardConfig, DiceRollConfig rollConfig)
     {
         _bootstrap = bootstrap; _gameState = gameState; _levels = levels; _levelService = levelService;
         _resources = resources; _score = score; _tokens = tokens; _roller = roller; _table = table;
         _turn = turn; _locks = locks; _charms = charms; _conveyor = conveyor; _repair = repair; _upgrade = upgrade;
+        _damage = damage; _combinations = combinations; _resourceConfig = resourceConfig; _diceConfig = diceConfig;
+        _upgradeConfig = upgradeConfig; _rewardConfig = rewardConfig; _rollConfig = rollConfig;
         if (!_enableDebug) return;
         _bootstrap.OnGameStarted += StartSession;
         _gameState.StateChanged += StateChanged;
@@ -56,7 +67,8 @@ public class Debugger : MonoBehaviour
         _levels.OnLevelWon += LevelWon;
         _roller.OnRollCompleted += Rolled;
         _turn.OnScoreCalculated += Scored;
-        _locks.OnAttemptEvaluated += LockAttempt;
+        _turn.OnLockAttempted += LockAttempt;
+        _damage.OnDegradationPrevented += DegradationPrevented;
         _conveyor.OnConveyorInitialized += Offered;
         _conveyor.OnConveyorMoved += ConveyorMoved;
         _conveyor.OnChoiceMade += CharmChosen;
@@ -77,7 +89,8 @@ public class Debugger : MonoBehaviour
         _levels.OnLevelWon -= LevelWon;
         _roller.OnRollCompleted -= Rolled;
         _turn.OnScoreCalculated -= Scored;
-        _locks.OnAttemptEvaluated -= LockAttempt;
+        _turn.OnLockAttempted -= LockAttempt;
+        _damage.OnDegradationPrevented -= DegradationPrevented;
         _conveyor.OnConveyorInitialized -= Offered;
         _conveyor.OnConveyorMoved -= ConveyorMoved;
         _conveyor.OnChoiceMade -= CharmChosen;
@@ -122,8 +135,10 @@ public class Debugger : MonoBehaviour
                 _observedDice.Add(data);
                 _previousDice[data.Id] = JsonUtility.ToJson(Snapshot(data));
                 data.OnDataChanged += DiceChanged;
+                data.OnLockChanged += DiceLockChanged;
             }
             Write("session_start", $"version={Application.version}; unity={Application.unityVersion}; platform={Application.platform}; incomplete_until_session_end=true");
+            RecordConfiguration();
             Debug.Log($"[Playtest] Recording to {_path}");
         }
         catch (Exception ex) { Fail(ex); }
@@ -131,7 +146,11 @@ public class Debugger : MonoBehaviour
 
     private void UnsubscribeDice()
     {
-        foreach (var dice in _observedDice) dice.OnDataChanged -= DiceChanged;
+        foreach (var dice in _observedDice)
+        {
+            dice.OnDataChanged -= DiceChanged;
+            dice.OnLockChanged -= DiceLockChanged;
+        }
         _observedDice.Clear();
         _previousDice.Clear();
     }
@@ -154,6 +173,8 @@ public class Debugger : MonoBehaviour
     private void LevelWon(LevelConfig level, TokenRewardData reward) => Write("level_won", $"level={level.name}; base_tokens={reward.LevelTokens}; throws_tokens={reward.ThrowsTokens}; rerolls_tokens={reward.RerollsTokens}; total_tokens={reward.TotalTokens}");
     private void Rolled(bool first, List<Dice> dice) => Write(first ? "throw" : "reroll", "", dice);
     private void LockAttempt(CombinationConfig required, CombinationConfig played, LockBreakResult result, IReadOnlyList<Dice> dice) => Write("lock_attempt", $"required={Name(required)}; played={Name(played)}; result={result}", dice);
+    private void DegradationPrevented(Dice dice, CharmBase charm) =>
+        Write("degradation_prevented", $"dice={dice.Data.Id}; charm={Name(charm.Config)}");
     private void Offered() => Write("charm_offers", string.Join("; ", _conveyor.Charms.Select(c => $"{Name(c)}={JsonUtility.ToJson(c)}")));
     private void ConveyorMoved(int index) => Write("conveyor_move", $"index={index}; charm={Name(_conveyor.CurrentCharm)}");
     private void CharmChosen(string action, CharmConfigBase selected, CharmConfigBase removed) => Write("charm_choice", $"action={action}; selected={Name(selected)}; removed={Name(removed)}");
@@ -175,6 +196,61 @@ public class Debugger : MonoBehaviour
         Write("score", $"combination={Name(plan.Combination)}; points={plan.TotalPoints}; multiplier={plan.TotalMultiplier}; score={plan.TotalScore}; triggers=[{string.Join("; ", steps)}]", dice);
     }
 
+    private void RecordConfiguration()
+    {
+        Write("configuration", $"resource={JsonUtility.ToJson(_resourceConfig)}; dice={JsonUtility.ToJson(_diceConfig)}; upgrade={JsonUtility.ToJson(_upgradeConfig)}; rewards={JsonUtility.ToJson(_rewardConfig)}; roll={JsonUtility.ToJson(_rollConfig)}");
+        foreach (var combination in _combinations.ActiveCombinations)
+            Write("combination_config", $"name={Name(combination)}; config={JsonUtility.ToJson(combination)}");
+        foreach (var section in _levelService.SectionsList)
+            foreach (var level in section.Levels)
+                Write("level_config", $"name={Name(level)}; quota={level.ScoreQuota}; reward={level.TokensReward}; locks=[{string.Join(",", level.LockCombinationsPool.Select(Name))}]");
+        RecordProjectFingerprint();
+    }
+
+    private void RecordProjectFingerprint()
+    {
+#if UNITY_EDITOR
+        try
+        {
+            var assets = Application.dataPath;
+            var project = Directory.GetParent(assets).FullName;
+            var paths = new List<string>();
+            foreach (var directory in new[] { "Scripts", "!Configs", "Scenes", "Prefabs" })
+                paths.AddRange(Directory.GetFiles(Path.Combine(assets, directory), "*", SearchOption.AllDirectories));
+            paths.AddRange(Directory.GetFiles(Path.Combine(project, "ProjectSettings"), "*", SearchOption.AllDirectories));
+            foreach (var file in new[] { "Packages/manifest.json", "Packages/packages-lock.json" })
+            {
+                var path = Path.Combine(project, file);
+                if (File.Exists(path)) paths.Add(path);
+            }
+            paths.Sort(StringComparer.Ordinal);
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            using var manifest = new MemoryStream();
+            using (var writer = new StreamWriter(manifest, new System.Text.UTF8Encoding(false), 1024, true))
+            {
+                foreach (var path in paths)
+                {
+                    using var stream = File.OpenRead(path);
+                    var hash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+                    writer.WriteLine($"{path.Substring(project.Length + 1).Replace('\\', '/')}:{hash}");
+                }
+            }
+            manifest.Position = 0;
+            var fingerprint = BitConverter.ToString(sha.ComputeHash(manifest)).Replace("-", "");
+            var scene = gameObject.scene;
+            Write("project_fingerprint", $"algorithm=sha256; value={fingerprint}; file_count={paths.Count}; scope=Assets/Scripts,!Configs,Scenes,Prefabs;ProjectSettings;Packages/manifest.json,packages-lock.json; scene={scene.path}; scene_dirty={scene.isDirty}; source=disk; runtime_and_unsaved_assets_unverified=true");
+        }
+        catch (Exception ex)
+        {
+            Write("project_fingerprint", $"unavailable={ex.GetType().Name}: {ex.Message}");
+        }
+#else
+        Write("project_fingerprint", "unavailable=player_build; runtime_and_unsaved_assets_unverified=true");
+#endif
+    }
+
+    private void DiceLockChanged(bool _) => DiceChanged();
+
     private void DiceChanged()
     {
         if (!_active) return;
@@ -191,7 +267,7 @@ public class Debugger : MonoBehaviour
     private static string Name(UnityEngine.Object obj) => obj == null ? "none" : obj.name;
     private static DiceSnapshot Snapshot(DiceData d) => new DiceSnapshot
     {
-        id = d.Id, value = d.RolledValue, face = d.RolledFaceIndex, durability = d.CurrentDurability,
+        id = d.Id, value = d.RolledValue, face = d.RolledFaceIndex, locked = d.IsLocked, durability = d.CurrentDurability,
         maxDurability = d.MaxDurability, damage = d.DamageLevel, upgrades = d.UpgradeCount,
         faceBonuses = Enumerable.Range(0, 6).Select(d.GetFaceBonus).ToArray()
     };
@@ -225,6 +301,7 @@ public class Debugger : MonoBehaviour
     [Serializable] private class DiceSnapshot
     {
         public int id, value, face, durability, maxDurability, damage, upgrades;
+        public bool locked;
         public int[] faceBonuses;
     }
     [Serializable] private class LogEntry

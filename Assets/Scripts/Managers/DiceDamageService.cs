@@ -10,6 +10,8 @@ namespace _Scripts.Managers
     public class DiceDamageService
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== 
+        public event System.Action<Dice, CharmBase> OnDegradationPrevented;
+
         private readonly CharmsService _charmsService;
 
         [Inject]
@@ -75,7 +77,12 @@ namespace _Scripts.Managers
             var degradeContext = new DiceDegradeContext(dice);
 
             foreach (var charm in _charmsService.ActiveCharms)
+            {
+                var wasCancelled = degradeContext.IsCancelled;
                 charm.OnDiceDegrading(degradeContext);
+                if (!wasCancelled && degradeContext.IsCancelled)
+                    OnDegradationPrevented?.Invoke(dice, charm);
+            }
 
             if (degradeContext.IsCancelled)
                 return false;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelConfig (06)
   m_EditorClassIdentifier: Game::_Scripts.Configs.LevelConfig
   <ScoreQuota>k__BackingField: 6000
-  <TokensReward>k__BackingField: 6
+  <TokensReward>k__BackingField: 7
   OrderIndex: 6
   <LockCombinationsPool>k__BackingField:
   - {fileID: 11400000, guid: 0182dcb8b237f4240a93269089258913, type: 2}

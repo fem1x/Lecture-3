@@ -20,7 +20,6 @@ namespace _Scripts.Managers
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         public event Action<CombinationConfig> OnLockSet;
         public event Action OnLockBroken;
-        public event Action<CombinationConfig, CombinationConfig, LockBreakResult, IReadOnlyList<Dice>> OnAttemptEvaluated;
         
         public CombinationConfig CurrentLock { get; private set; }
         public bool IsActive => CurrentLock != null;
@@ -44,7 +43,6 @@ namespace _Scripts.Managers
         {
             var result = playedCombo == CurrentLock ? LockBreakResult.Success :
                 dices.Count == 5 ? LockBreakResult.Forced : LockBreakResult.None;
-            OnAttemptEvaluated?.Invoke(CurrentLock, playedCombo, result, dices);
             return result;
         }
 

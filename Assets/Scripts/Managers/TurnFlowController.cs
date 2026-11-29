@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using _Scripts.Combinations;
 using _Scripts.Data_Transfer.Contexts;
 using _Scripts.Dices;
 using _Scripts.Interfaces;
@@ -28,6 +29,7 @@ namespace _Scripts.Managers
         private bool _isScoring;
         
         public event Action<ScoreSequencePlan, List<Dice>> OnScoreCalculated;
+        public event Action<CombinationConfig, CombinationConfig, LockBreakResult, IReadOnlyList<Dice>> OnLockAttempted;
         
         #region DI
         private DiceTableController _tableController;
@@ -251,6 +253,7 @@ namespace _Scripts.Managers
         {
             var combination = _evaluator.Evaluate(selectedDices);
             var result = _codeLockService.EvaluateAttempt(selectedDices, combination);
+            OnLockAttempted?.Invoke(_codeLockService.CurrentLock, combination, result, selectedDices);
             if (result == LockBreakResult.None)
             {
                 Debug.LogWarning("Invalid unlock attempt!");
