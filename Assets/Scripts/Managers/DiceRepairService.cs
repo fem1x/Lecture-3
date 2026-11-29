@@ -7,6 +7,7 @@ namespace _Scripts.Managers
     public class DiceRepairService
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+        public event System.Action<int, int> OnRepaired;
         private const int RepairCost = 1;
         
         private readonly RepairTokensManager _tokensManager;
@@ -39,6 +40,7 @@ namespace _Scripts.Managers
 
             var targetDice = _tableController.GetDiceById(dice.Id);
             targetDice.Data.Repair();
+            OnRepaired?.Invoke(dice.Id, RepairCost);
             _sfxPlayer.Play("Repair");            
             return true;
         }

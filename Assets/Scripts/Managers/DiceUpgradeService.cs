@@ -8,6 +8,7 @@ namespace _Scripts.Managers
     public class DiceUpgradeService
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+        public event System.Action<int, int, int, int> OnFaceUpgraded;
         private readonly DiceUpgradeConfig _config;
         private readonly RepairTokensManager _tokensManager;
 
@@ -34,6 +35,7 @@ namespace _Scripts.Managers
 
             bonus = GenerateBonus();
             diceData.AddFaceBonus(faceIndex, bonus);
+            OnFaceUpgraded?.Invoke(diceData.Id, faceIndex, bonus, cost);
 
             return true;
         }

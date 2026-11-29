@@ -10,6 +10,8 @@ namespace _Scripts.Managers
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         public event Action<TokenRewardData> OnLevelCompleted;
+        public event Action<LevelConfig> OnLevelStarted;
+        public event Action<LevelConfig, TokenRewardData> OnLevelWon;
 
         private LevelConfig _currentLevel;
         
@@ -74,6 +76,7 @@ namespace _Scripts.Managers
             _tableController.SetPendingDices(allDices);
             
             _codeLockService.SetLock(_currentLevel);
+            OnLevelStarted?.Invoke(_currentLevel);
             
             _diceRoller.SetCanRoll(true);
             _musicPlayer.PlayGameplay();
@@ -94,6 +97,7 @@ namespace _Scripts.Managers
             _diceRoller.SetCanRoll(false);
             var rewardData = _rewardCalculator.GetTokenRewards(_currentLevel.TokensReward);
             _repairTokensManager.AddTokens(rewardData.TotalTokens);
+            OnLevelWon?.Invoke(_currentLevel, rewardData);
             
             if (_levelService.TrySelectNextLevel())
                 OnLevelCompleted?.Invoke(rewardData);

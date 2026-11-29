@@ -314,7 +314,9 @@ function chooseReroll(state, active, top, lock, build, policy, rerolls, throws, 
   let bestMask = 0;
   let bestValue = lock ? .12 : (top?.value ?? 0) + (policy === 'economy' ? 18 : 45) * Math.max(1, (throws / 3 + 1) / rerolls);
   if (!lock && build.set.has('PictureOfYou') && rerolls === 1) bestValue *= .87;
-  for (const mask of targets(state, active, top, lock, build)) {
+  // Evaluate every possible reroll subset using the current build's score.
+  // This covers charm-specific targets without prescribing one target per charm.
+  for (let mask = active; mask > 0; mask = (mask - 1) & active) {
     let value = 0;
     for (const draws of samples) {
       roll(state, mask, draws);

@@ -18,6 +18,7 @@ namespace _Scripts.Charms
         public event Action<int> OnConveyorMoved;
         public event Action OnStateChanged;
         public event Action OnChoiceCompleted;
+        public event Action<string, CharmConfigBase, CharmConfigBase> OnChoiceMade;
         
         public int CurrentIndex { get; private set; }
         public List<CharmConfigBase> Charms { get; private set; } = new();
@@ -81,6 +82,7 @@ namespace _Scripts.Charms
             if (!_charmsService.TryAddCharm(config, out createdCharm))
                 return false;
 
+            OnChoiceMade?.Invoke("claim", config, null);
             CompleteChoice();
             return true;
         }
@@ -91,6 +93,7 @@ namespace _Scripts.Charms
 
             _isChoiceOpen = false;
             _tokensManager.AddTokens(ScrapReward);
+            OnChoiceMade?.Invoke("scrap", config, null);
             OnChoiceCompleted?.Invoke();
             return true;
         }
@@ -98,6 +101,7 @@ namespace _Scripts.Charms
         public CharmBase Replace(CharmBase oldCharm, CharmConfigBase newCharmConfig)
         {
             var newCharm = _charmsService.ReplaceCharm(oldCharm, newCharmConfig);
+            OnChoiceMade?.Invoke("replace", newCharmConfig, oldCharm.Config);
             CompleteChoice();
             return newCharm;
         }

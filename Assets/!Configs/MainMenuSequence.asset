@@ -27,6 +27,6 @@ MonoBehaviour:
   DiceRevealEase: 15
   ElementsDelay: 3.1
   ElementsDuration: 3.18
-  ElementsStagger: 0.07
+  ElementsStagger: 0.05
   ElementsFadeEase: 12
   ElementsScaleEase: 18
