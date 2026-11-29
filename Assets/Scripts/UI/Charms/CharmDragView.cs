@@ -19,15 +19,12 @@ namespace _Scripts.UI.Charms
         [SerializeField] private float _returnTweenTime = 0.35f;
         [SerializeField] private Ease _returnEase = Ease.OutCubic;
         
-        [Header("Revealing")]
-        [SerializeField] private Sprite _unrevealedSprite;
+        [field: SerializeField] public CharmRevealView RevealView { get; private set; }
 
         public event Action<CharmConfigBase> OnClicked;
 
         private Vector3 _defaultScale;
         private bool _isPending;
-        private bool _isRevealed;
-        private Sprite _revealedSprite;
         private CharmConfigBase _config;
         
         private RectTransform _cellHolder;
@@ -66,16 +63,7 @@ namespace _Scripts.UI.Charms
             _cellHolder = cellHolder;
             
             GeneralView.Setup(config);
-            _revealedSprite = config.Icon;
-            
-            SetRevealed(false);
-        }
-
-        public void SetRevealed(bool isRevealed)
-        {
-            _isRevealed = isRevealed;
-            var sprite = _isRevealed ? _revealedSprite : _unrevealedSprite;
-            GeneralView.SetIconSprite(sprite);
+            RevealView.Setup();
         }
 
         public void SetDraggable(bool isDraggable)
@@ -89,14 +77,14 @@ namespace _Scripts.UI.Charms
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.dragging) return;
-            if (!_isRevealed) return;
+            if (!RevealView.IsRevealed) return;
 
             OnClicked?.Invoke(_config);
         }
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (!_isDraggable || _isPending || _dragPointerId.HasValue) return;
+            if (!_isDraggable || !RevealView.IsRevealed || _isPending || _dragPointerId.HasValue) return;
             if (!_dragState.TryBegin(this)) return;
 
             _sfxPlayer.PlayUI("CharmGrab", _rectTransform);

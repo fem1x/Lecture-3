@@ -259,6 +259,6 @@ namespace _Scripts.UI
             _shutter.Close();
         }
 
-        private void RevealCharm(int charmIndex) => _spawnedCellsList[charmIndex].CurrentCharm.SetRevealed(true);
+        private void RevealCharm(int charmIndex) => _spawnedCellsList[charmIndex].CurrentCharm.RevealView.Reveal();
     }
 }

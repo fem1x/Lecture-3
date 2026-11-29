@@ -10,6 +10,7 @@ namespace _Scripts.UI.Charms
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         [SerializeField] private Image _iconImage;
         public CharmConfigBase Config { get; private set; }
+        public Image IconImage => _iconImage;
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         
         public void Setup(CharmConfigBase config)
