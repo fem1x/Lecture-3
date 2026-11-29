@@ -20,7 +20,7 @@ MonoBehaviour:
   BackgroundDuration: 0.8
   BackgroundEase: 18
   DiceRevealStartScale: 0.81
-  DiceRevealRotationStrength: 80
+  DiceRevealRotationStrength: 135
   DiceRevealRotationDuration: 1.96
   DiceRevealRotationEase: 18
   DiceRevealDuration: 1

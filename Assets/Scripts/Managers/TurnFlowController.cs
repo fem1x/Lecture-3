@@ -118,7 +118,7 @@ namespace _Scripts.Managers
         }
         public bool CanPerformRoll => !SettingsMenuView.BlocksGameplayInput && _diceRoller.CanRoll &&
             !_diceRoller.IsRolling && !_isScoring &&
-            (IsThrowAction || (_tableController.HasUnlockedDices && _resourceManager.CanReroll));
+            (IsThrowAction || (_tableController.HasSelectedDices && _resourceManager.CanReroll));
 
         public void OnRollButtonClicked()
         {
@@ -135,15 +135,19 @@ namespace _Scripts.Managers
             }
             else
             {
-                if (!_tableController.HasUnlockedDices)
+                var selectedDices = _tableController.GetSelectedDices();
+                if (selectedDices.Count == 0)
                 {
-                    Debug.LogWarning("All dices are locked!");
+                    Debug.LogWarning("No dice selected for reroll!");
                     return;
                 }
 
                 if (!_resourceManager.TryUseReroll()) return;
 
-                await _diceRoller.RerollAsync(_tableController.GetUnlockedDices());
+                foreach (var dice in selectedDices)
+                    dice.Data.SetLock(false);
+
+                await _diceRoller.RerollAsync(selectedDices);
             }
         }
 
