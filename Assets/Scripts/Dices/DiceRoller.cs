@@ -6,6 +6,7 @@ using _Scripts.Managers;
 using _Scripts.Utility;
 using Cysharp.Threading.Tasks;
 using VContainer;
+using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace _Scripts.Dices
@@ -80,13 +81,42 @@ namespace _Scripts.Dices
             OnRollCompleted?.Invoke(spendDice, dices);
         }
 
-        private static async UniTask ResolveValueWhenStoppedAsync(Dice dice)
+        private async UniTask ResolveValueWhenStoppedAsync(Dice dice)
         {
-            if (dice != null && !dice.IsStopped)
-                await UniTask.WaitUntil(() => dice == null || dice.IsStopped);
+            var attempts = 0;
+            var stableTime = 0f;
 
-            if (dice != null)
-                dice.UpdateValue();
+            while (dice != null)
+            {
+                await UniTask.Yield(PlayerLoopTiming.FixedUpdate);
+                if (dice == null) return;
+
+                if (!dice.IsStopped)
+                {
+                    stableTime = 0f;
+                    continue;
+                }
+
+                stableTime += Time.fixedDeltaTime;
+                if (stableTime < _config.StableDuration) continue;
+
+                if (dice.IsTopFaceAligned(_config.MaxFaceAngle))
+                {
+                    dice.UpdateValue();
+                    return;
+                }
+
+                if (attempts >= _config.CorrectionAttempts)
+                {
+                    dice.AlignTopFace(_config.CorrectionLiftHeight);
+                    dice.UpdateValue();
+                    return;
+                }
+
+                dice.NudgeForSettling(_config.CorrectionUpwardImpulse, _config.CorrectionTorqueImpulse);
+                attempts++;
+                stableTime = 0f;
+            }
         }
 
         private void DiceThrow(Dice dice, DiceThrowSettings settings)

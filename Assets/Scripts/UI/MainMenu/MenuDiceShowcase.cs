@@ -230,9 +230,8 @@ namespace _Scripts.UI.MainMenu
 
         internal Tween PlayRoll()
         {
-            _entrance?.Kill();
             _roll?.Kill();
-            _roll = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+            _roll = DOTween.Sequence().SetUpdate(true).SetLink(gameObject).Pause();
             for (var i = 0; i < _dice.Length; i++)
             {
                 var roll = _dice[i].Roll;
@@ -246,6 +245,7 @@ namespace _Scripts.UI.MainMenu
                 _roll.Insert(start, roll.DOLocalMoveY(_rollLift, _rollDuration * 0.5f)
                     .SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).SetUpdate(true).SetLink(gameObject));
             }
+            _roll.Play();
             return _roll;
         }
 

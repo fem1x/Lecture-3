@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98d1dc9211ba468c910d8e7ece340d9f, type: 3}
   m_Name: DiceRollConfig
   m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Configs.DiceRollConfig
+  <StableDuration>k__BackingField: 0.25
+  <MaxFaceAngle>k__BackingField: 10
+  <CorrectionAttempts>k__BackingField: 3
+  <CorrectionUpwardImpulse>k__BackingField: 0.25
+  <CorrectionTorqueImpulse>k__BackingField: 0.25
+  <CorrectionLiftHeight>k__BackingField: 0.1
   <FirstRollSettings>k__BackingField:
     Direction: {x: 0, y: 0.7, z: 1}
     DirectionRandomize: 0

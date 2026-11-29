@@ -18,7 +18,7 @@ MonoBehaviour:
     m_Value: 0
   threshold:
     m_OverrideState: 1
-    m_Value: 0.34
+    m_Value: 0.4
   intensity:
     m_OverrideState: 1
     m_Value: 0.67
@@ -345,7 +345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cb35c219cf54e2598107d27c1cf25a1, type: 3}
   m_Name: CRTVolumeComponent
   m_EditorClassIdentifier: Assembly-CSharp::CRTVolumeComponent
-  active: 1
+  active: 0
   enabled:
     m_OverrideState: 1
     m_Value: 1
@@ -426,7 +426,7 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: -0.06
   contrast:
     m_OverrideState: 1
     m_Value: 2

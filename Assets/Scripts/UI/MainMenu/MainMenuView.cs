@@ -208,6 +208,11 @@ namespace _Scripts.UI.MainMenu
             _musicPlayer.FadeOutMenu(_inTime);
             SetActionsEnabled(false);
             Select(null);
+
+            // Finish the reveal before its timeline can overwrite the roll pose.
+            _menuEntrance?.Complete(withCallbacks: false);
+            _menuEntrance?.Kill();
+            _showcase.PlayRoll();
             PlayAsync().Forget();
         }
 
@@ -216,7 +221,6 @@ namespace _Scripts.UI.MainMenu
             var token = this.GetCancellationTokenOnDestroy();
             var game = _bootstrap;
             var fade = _screenFade;
-            _showcase.PlayRoll();
             await fade.FadeInAsync(time: _inTime, ease: _inEase);
             if (token.IsCancellationRequested) return;
             if (isActiveAndEnabled && _gameStateManager.CurrentState == GameState.MainMenu)

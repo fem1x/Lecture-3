@@ -147,6 +147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac52b52b63aa4663b1a3ff78ac56dba2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.UI.HoverScaleView
+  _scaleTarget: {fileID: 0}
   _insideLayoutGroup: 0
   _hoverScale: 1.15
   _duration: 0.14

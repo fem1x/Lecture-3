@@ -207,23 +207,51 @@ namespace _Scripts.Dices
             _cameraShaker.DoShake(_rollShake);
         }
 
-        public void UpdateValue()
+        private int GetTopFaceIndex(out float alignment)
         {
             var bestFaceIndex = -1;
-            var maxDot = -1f;
+            alignment = -1f;
 
             for (int i = 0; i < 6; i++)
             {
-                var worldDirection = transform.TransformDirection(Data.GetFaceDirection(i));
+                var worldDirection = (_rb.rotation * Data.GetFaceDirection(i)).normalized;
                 var dot = Vector3.Dot(worldDirection, Vector3.up);
 
-                if (dot > maxDot)
+                if (dot > alignment)
                 {
-                    maxDot = dot;
+                    alignment = dot;
                     bestFaceIndex = i;
                 }
             }
 
+            return bestFaceIndex;
+        }
+
+        internal bool IsTopFaceAligned(float maxAngle)
+        {
+            GetTopFaceIndex(out var alignment);
+            return alignment >= Mathf.Cos(maxAngle * Mathf.Deg2Rad);
+        }
+
+        internal void NudgeForSettling(float upwardImpulse, float torqueImpulse)
+        {
+            _rb.AddForce(Vector3.up * upwardImpulse, ForceMode.Impulse);
+            _rb.AddTorque(UnityEngine.Random.onUnitSphere * torqueImpulse, ForceMode.Impulse);
+        }
+
+        internal void AlignTopFace(float liftHeight)
+        {
+            var faceIndex = GetTopFaceIndex(out _);
+            var faceDirection = _rb.rotation * Data.GetFaceDirection(faceIndex);
+            _rb.linearVelocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+            _rb.position += Vector3.up * liftHeight;
+            _rb.rotation = Quaternion.FromToRotation(faceDirection, Vector3.up) * _rb.rotation;
+        }
+
+        public void UpdateValue()
+        {
+            var bestFaceIndex = GetTopFaceIndex(out _);
             if (bestFaceIndex >= 0)
                 Data.SetRolledFace(bestFaceIndex);
 

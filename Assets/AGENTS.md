@@ -15,6 +15,7 @@ This Unity project is a dice game. Before changing behavior that depends on Insp
 
 ## Working conventions
 
+- Ask focused questions in small batches until the task can be restated with at least 98% confidence. Routine low-level implementation details do not require human approval. An explicit instruction such as "Choose this yourself" resolves that decision and gives the agent the authority to select a reasonable option.
 - Reuse existing architecture, components, and utilities. Keep changes focused; avoid unrelated refactoring and unnecessary abstractions.
 - Skip generated directories such as `Library`, `Temp`, `Logs`, `obj`, and build outputs unless the task requires them.
 - Prefer targeted validation when sufficient. Follow the existing restriction on running checks in Unity.
