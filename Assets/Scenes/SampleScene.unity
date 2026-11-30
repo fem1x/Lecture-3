@@ -15876,17 +15876,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1071.1998, y: 985.1001}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1828934339743549457 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4343313692448542467, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-  m_PrefabInstance: {fileID: 8682384689680058344}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9545eb8b441a4ea9bbf7e7c8bad870fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game::_Scripts.UI.Tooltips.CharmTooltipView
 --- !u!114 &1845618383275540031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25265,7 +25254,6 @@ RectTransform:
   - {fileID: 4583547239806378189}
   - {fileID: 3071107046138591914}
   - {fileID: 8785576866718752154}
-  - {fileID: 6044970692426239461}
   - {fileID: 1321656064399790051}
   - {fileID: 603186521110947631}
   - {fileID: 1596471778614167788}
@@ -27712,11 +27700,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!224 &6044970692426239461 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-  m_PrefabInstance: {fileID: 8682384689680058344}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6048636219472417401
 GameObject:
   m_ObjectHideFlags: 0
@@ -36189,103 +36172,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!1001 &8682384689680058344
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 5172114655225139958}
-    m_Modifications:
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 410.2998
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 140.99146
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 665637690038334729, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6475193844729027301, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
-      propertyPath: m_Name
-      value: (Tooltip) Charm
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a99566481310beb45b9c6f1c11b287f7, type: 3}
 --- !u!1 &8689464122158239582
 GameObject:
   m_ObjectHideFlags: 0
@@ -38630,7 +38516,6 @@ MonoBehaviour:
   _lockSequenceController: {fileID: 809512014}
   _pointsWidgetView: {fileID: 7491051643829521457}
   _diceStatePanelView: {fileID: 7221284854192429880}
-  _charmTooltipView: {fileID: 1828934339743549457}
   _screenFlashView: {fileID: 5725871085734653573}
   _charmReplaceView: {fileID: 1194541816266313521}
   _mapLevelPointerView: {fileID: 1659530025831587049}

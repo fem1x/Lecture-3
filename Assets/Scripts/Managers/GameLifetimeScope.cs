@@ -47,7 +47,6 @@ public class GameLifetimeScope : LifetimeScope
     [SerializeField] private LockSequenceController _lockSequenceController;
     [SerializeField] private PointsWidgetView _pointsWidgetView;
     [SerializeField] private DiceStatePanelView _diceStatePanelView;
-    [SerializeField] private CharmTooltipView _charmTooltipView;
     [SerializeField] private ScreenFlashView _screenFlashView;
     [SerializeField] private CharmReplaceView _charmReplaceView;
     [SerializeField] private MapLevelPointerView _mapLevelPointerView;
@@ -95,7 +94,6 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponent(_lockSequenceController);
         builder.RegisterComponent(_pointsWidgetView);
         builder.RegisterComponent(_diceStatePanelView);
-        builder.RegisterComponent(_charmTooltipView);
         builder.RegisterComponent(_screenFlashView);
         builder.RegisterComponent(_charmReplaceView);
         builder.RegisterComponent(_mapLevelPointerView);
