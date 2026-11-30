@@ -16,6 +16,7 @@ namespace _Scripts.UI.MainMenu
         [Min(0f)] public float BackgroundDelay = 0.35f;
         [Min(0f)] public float BackgroundDuration = 0.8f;
         public Ease BackgroundEase = Ease.OutQuad;
+        [Min(0f)] public float FlashDelay;
         [Header("Dice Reveal Impact")]
         [Range(0.5f, 1f)] public float DiceRevealStartScale = 0.9f;
         [Min(0f)] public float DiceRevealRotationStrength = 12f;

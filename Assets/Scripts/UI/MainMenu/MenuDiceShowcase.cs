@@ -29,6 +29,7 @@ namespace _Scripts.UI.MainMenu
 
         [SerializeField] private RawImage _output;
         [SerializeField] private CanvasGroup _backgroundBlackout;
+        [SerializeField] private ScreenFlashView _screenFlash;
         [SerializeField] private GameObject _studio;
         [SerializeField] private Camera _camera;
         [SerializeField] private MenuDiceStudioLighting _lighting;
@@ -190,6 +191,7 @@ namespace _Scripts.UI.MainMenu
                 .SetEase(config.BackgroundEase).SetUpdate(true).SetLink(gameObject);
             _entrance.Insert(config.BackgroundDelay, _backgroundReveal);
             _entrance.Insert(config.BackgroundDelay, _lighting.PrepareReveal(config.BackgroundDuration, config.BackgroundEase));
+            _entrance.InsertCallback(config.BackgroundDelay + config.FlashDelay, _screenFlash.FlashConfigured);
             for (var i = 0; i < _dice.Length; i++)
             {
                 var die = _dice[i];

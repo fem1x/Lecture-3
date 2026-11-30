@@ -19,6 +19,7 @@ MonoBehaviour:
   BackgroundDelay: 3.3
   BackgroundDuration: 0.8
   BackgroundEase: 18
+  FlashDelay: 0
   DiceRevealStartScale: 0.81
   DiceRevealRotationStrength: 135
   DiceRevealRotationDuration: 1.6
