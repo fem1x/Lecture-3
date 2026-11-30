@@ -22,9 +22,6 @@ namespace _Scripts.UI.Workshop
         [SerializeField] private List<FaceUpgradeButtonView> _faceButtons = new();
         [SerializeField] private float _rotateDuration = 0.25f;
         [SerializeField] private Ease _rotateEase = Ease.OutQuart;
-        [Header("Bonus Rarity")]
-        [SerializeField, Range(0f, 1f)] private float _unluckyThreshold = 0.33f;
-        [SerializeField, Range(0f, 1f)] private float _luckyThreshold = 0.67f;
 
         private readonly LocalizedString _diceTitle = new("String Table", "upgrade_die_name");
 
@@ -33,6 +30,10 @@ namespace _Scripts.UI.Workshop
         private Tween _scaleTween;
 
         internal StaggeredReveal FaceReveal { get; private set; }
+        internal System.Action<FaceUpgradeRarity> OnBonusRolled;
+
+        private float _unluckyThreshold = 0.33f;
+        private float _luckyThreshold = 0.67f;
 
         #region DI
         private DiceUpgradeService _upgradeService;
@@ -85,6 +86,12 @@ namespace _Scripts.UI.Workshop
                 _faceButtons[i].OnFaceUnhovered -= HandleFaceUnhovered;
                 _faceButtons[i].OnFaceClicked -= HandleFaceClicked;
             }
+        }
+
+        internal void SetRarityThresholds(float unluckyThreshold, float luckyThreshold)
+        {
+            _unluckyThreshold = unluckyThreshold;
+            _luckyThreshold = luckyThreshold;
         }
 
         public void Bind(DiceData data)
@@ -162,6 +169,7 @@ namespace _Scripts.UI.Workshop
                 _sfxPlayer.PlayUI("DiceFaceUpgrade", (RectTransform)_faceButtons[faceIndex].transform);
                 var rarity = GetRarity(bonus);
                 _faceButtons[faceIndex].ShowFeedback(bonus, rarity);
+                OnBonusRolled?.Invoke(rarity);
                 _sfxPlayer.Play(rarity switch
                 {
                     FaceUpgradeRarity.Unlucky => "FaceUpgradeUnlucky",

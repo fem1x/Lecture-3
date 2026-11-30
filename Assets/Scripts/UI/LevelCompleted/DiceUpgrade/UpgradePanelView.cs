@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading;
 using _Scripts.Dices;
+using _Scripts.UI;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
@@ -12,6 +13,17 @@ namespace _Scripts.UI.Workshop
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         [SerializeField] private List<UpgradeSectionView> _sections = new();
+
+        [Header("Bonus Rarity")]
+        [SerializeField, Range(0f, 1f)] private float _unluckyThreshold = 0.33f;
+        [SerializeField, Range(0f, 1f)] private float _luckyThreshold = 0.67f;
+
+        [Header("Lucky Screen Flash")]
+        [SerializeField] private ScreenFlashView _screenFlashView;
+        [SerializeField] private Color _luckyFlashColor = new(1f, 0.82f, 0.55f);
+        [SerializeField, Range(0f, 1f)] private float _luckyFlashAlpha = 0.12f;
+        [SerializeField, Min(0f)] private float _luckyFlashInTime = 0.04f;
+        [SerializeField, Min(0f)] private float _luckyFlashOutTime = 0.28f;
 
         [Header("Section Reveal Animation")]
         [SerializeField, Range(0f, 100f)]
@@ -43,7 +55,12 @@ namespace _Scripts.UI.Workshop
             var count = Mathf.Min(_sections.Count, dices.Count);
 
             for (var i = 0; i < count; i++)
+            {
+                _sections[i].SetRarityThresholds(_unluckyThreshold, _luckyThreshold);
+                _sections[i].OnBonusRolled -= HandleBonusRolled;
+                _sections[i].OnBonusRolled += HandleBonusRolled;
                 _sections[i].Bind(dices[i].Data);
+            }
         }
 
         internal async UniTask RevealSectionsAsync(float slideDuration, CancellationToken ct)
@@ -56,6 +73,12 @@ namespace _Scripts.UI.Workshop
             var delay = slideDuration * (_revealStartPercent / 100f);
             await _sectionReveal.Show(delay, insertChildReveal: InsertFaceReveal)
                 .ToUniTask(TweenCancelBehaviour.KillAndCancelAwait, ct);
+        }
+
+        private void HandleBonusRolled(FaceUpgradeRarity rarity)
+        {
+            if (rarity == FaceUpgradeRarity.Lucky)
+                _screenFlashView.DoFlash(_luckyFlashColor, _luckyFlashAlpha, _luckyFlashInTime, _luckyFlashOutTime);
         }
 
         private void InsertFaceReveal(Sequence sequence, int sectionIndex, float sectionStart)

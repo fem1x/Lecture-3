@@ -1,4 +1,4 @@
-﻿using DG.Tweening;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,13 +27,13 @@ namespace _Scripts.UI
 
         public void FlashConfigured()
         {
-            gameObject.SetActive(true);
             DoFlash(_colorDefault, _alpha, _inTime, _outTime, true);
         }
         
         public void DoFlash(Color color=default, float alpha=0.5f, float inTime=0.02f, float outTime=0.75f, bool unscaledTime=false)
         {
             _flash?.Kill();
+            gameObject.SetActive(true);
             var flashColor = color == default ? _colorDefault : color;
             flashColor.a = 0;
             _image.color = flashColor;

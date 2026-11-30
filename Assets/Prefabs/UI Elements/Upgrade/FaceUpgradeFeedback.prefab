@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.69803923}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.9019608}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -265,9 +265,11 @@ MonoBehaviour:
   _rectTransform: {fileID: 54934067826594621}
   _text: {fileID: 4084909529917040963}
   _background: {fileID: 700000000000000003}
+  _includePointsText: 1
   _unluckyColor: {r: 0.50040054, g: 0.51775545, b: 0.6132076, a: 1}
   _normalColor: {r: 1, g: 1, b: 1, a: 1}
   _luckyColor: {r: 1, g: 0.87843144, b: 0.50980395, a: 1}
+  _luckyScaleMultiplier: 1.3
   _startY: 17
   _travel: {x: 0, y: 65}
   _travelDuration: 1
@@ -285,5 +287,7 @@ MonoBehaviour:
   _tiltShakeAmplitude: 0
   _tiltShakeFrequency: 1.4
   _fadeDelay: 0.25
-  _fadeDuration: 0.4
+  _fadeDuration: 0.45
   _fadeEase: 5
+  _scaleOutMultiplier: 0
+  _scaleOutEase: 8

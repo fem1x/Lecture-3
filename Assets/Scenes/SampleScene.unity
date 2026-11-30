@@ -239,6 +239,13 @@ MonoBehaviour:
   - {fileID: 1887069037}
   - {fileID: 1651493686}
   - {fileID: 1613519638}
+  _unluckyThreshold: 0.32
+  _luckyThreshold: 0.67
+  _screenFlashView: {fileID: 5725871085734653573}
+  _luckyFlashColor: {r: 1, g: 0.82, b: 0.55, a: 1}
+  _luckyFlashAlpha: 0.1
+  _luckyFlashInTime: 0.04
+  _luckyFlashOutTime: 0.77
   _revealStartPercent: 8.1
   _sectionReveal: {fileID: 8900000000000000101}
   _faceRevealDelay: 0.05

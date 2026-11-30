@@ -769,8 +769,6 @@ MonoBehaviour:
   - {fileID: 2169334717184882591}
   _rotateDuration: 0.5
   _rotateEase: 12
-  _unluckyThreshold: 0.33
-  _luckyThreshold: 0.67
 --- !u!1 &5527828501264235365
 GameObject:
   m_ObjectHideFlags: 0

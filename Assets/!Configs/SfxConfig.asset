@@ -730,9 +730,9 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 617fcaac0d9570744a52589cb8f8c76b, type: 3}
       volume: 0.892
       pitch: 0.85
-    volume: 0.55
-    pitch: 1.35
-    pitchRandomize: 0.05
+    volume: 0.6
+    pitch: 1.33
+    pitchRandomize: 0
     is3D: 0
     useGlobalSpatialBlend: 0
     customSpatialBlend: 0

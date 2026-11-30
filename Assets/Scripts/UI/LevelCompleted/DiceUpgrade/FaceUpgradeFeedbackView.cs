@@ -14,10 +14,14 @@ namespace _Scripts.UI.Workshop
         [SerializeField] private RectTransform _rectTransform;
         [SerializeField] private TMP_Text _text;
         [SerializeField] private Image _background;
+        [Tooltip("Показывать локализованное обозначение очков после значения.")]
+        [SerializeField] private bool _includePointsText = true;
         [Header("Rarity Colors")]
         [SerializeField] private Color _unluckyColor = new(0.7f, 0.72f, 0.85f);
         [SerializeField] private Color _normalColor = new(1f, 0.85f, 0.55f);
         [SerializeField] private Color _luckyColor = new(1f, 0.42f, 0.2f);
+        [Tooltip("Множитель размера текста и плашки для удачного результата. 1 — обычный размер.")]
+        [SerializeField, Min(0f)] private float _luckyScaleMultiplier = 1.3f;
         [Header("Movement")]
         [Tooltip("Начальное смещение текста по вертикали от центра грани в единицах UI: положительное значение — вверх, отрицательное — вниз.")]
         [SerializeField] private float _startY;
@@ -67,6 +71,10 @@ namespace _Scripts.UI.Workshop
         [SerializeField, Min(0.01f)] private float _fadeDuration = 0.4f;
         [Tooltip("Кривая скорости исчезновения.")]
         [SerializeField] private Ease _fadeEase = Ease.InQuad;
+        [Tooltip("Конечный множитель размера во время Fade Out: 0 полностью сжимает эффект, 1 сохраняет размер.")]
+        [SerializeField, Min(0f)] private float _scaleOutMultiplier = 0f;
+        [Tooltip("Кривая скорости сжатия во время Fade Out.")]
+        [SerializeField] private Ease _scaleOutEase = Ease.InBack;
 
         private static readonly System.Random RotationRandom = new();
         private readonly LocalizedString _format = new("String Table", "upgrade_face_bonus_feedback");
@@ -82,13 +90,14 @@ namespace _Scripts.UI.Workshop
             gameObject.SetActive(true);
             origin.y += _startY;
             _rectTransform.localPosition = origin;
-            _rectTransform.localScale = Vector3.one * _startScale;
+            var scaleMultiplier = rarity == FaceUpgradeRarity.Lucky ? _luckyScaleMultiplier : 1f;
+            _rectTransform.localScale = Vector3.one * (_startScale * scaleMultiplier);
             var startRotation = ((float)RotationRandom.NextDouble() * 2f - 1f) * _rotationStrength;
             _rectTransform.localRotation = Quaternion.Euler(0f, 0f, startRotation);
             var backgroundColor = _background.color;
             backgroundColor.a = _backgroundAlpha;
             _background.color = backgroundColor;
-            _text.text = _format.GetLocalizedString(bonus);
+            _text.text = _includePointsText ? _format.GetLocalizedString(bonus) : $"+{bonus}";
             _text.color = rarity switch
             {
                 FaceUpgradeRarity.Unlucky => _unluckyColor,
@@ -106,10 +115,11 @@ namespace _Scripts.UI.Workshop
                     * _tiltShakeAmplitude * (1f - progress);
                 _rectTransform.localRotation = Quaternion.Euler(0f, 0f, rotation + shake);
             }).SetEase(Ease.Linear).SetLink(gameObject));
-            _sequence.Insert(0f, _rectTransform.DOScale(_peakScale, _popDuration).SetEase(_popEase).SetLink(gameObject));
-            _sequence.Insert(_popDuration, _rectTransform.DOScale(_endScale, _settleDuration).SetEase(_settleEase).SetLink(gameObject));
+            _sequence.Insert(0f, _rectTransform.DOScale(_peakScale * scaleMultiplier, _popDuration).SetEase(_popEase).SetLink(gameObject));
+            _sequence.Insert(_popDuration, _rectTransform.DOScale(_endScale * scaleMultiplier, _settleDuration).SetEase(_settleEase).SetLink(gameObject));
             _sequence.Insert(_fadeDelay, _text.DOFade(0f, _fadeDuration).SetEase(_fadeEase).SetLink(gameObject));
             _sequence.Insert(_fadeDelay, _background.DOFade(0f, _fadeDuration).SetEase(_fadeEase).SetLink(gameObject));
+            _sequence.Insert(_fadeDelay, _rectTransform.DOScale(_endScale * scaleMultiplier * _scaleOutMultiplier, _fadeDuration).SetEase(_scaleOutEase).SetLink(gameObject));
             _sequence.OnComplete(() => gameObject.SetActive(false));
         }
 
