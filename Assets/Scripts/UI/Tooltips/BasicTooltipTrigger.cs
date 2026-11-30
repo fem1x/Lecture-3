@@ -3,6 +3,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
+using VContainer;
+using VContainer.Unity;
 
 namespace _Scripts.UI.Tooltips
 {
@@ -40,8 +42,12 @@ namespace _Scripts.UI.Tooltips
         private bool _hideOnPointerDown;
         private bool _suppressedUntilExit;
         private Coroutine _hoverRoutine;
+        private IObjectResolver _resolver;
 
         public BasicTooltipView Prefab => _prefab;
+
+        [Inject]
+        public void Construct(IObjectResolver resolver) => _resolver = resolver;
 
         public void Configure(BasicTooltipView prefab, LocalizedString text)
         {
@@ -245,7 +251,7 @@ namespace _Scripts.UI.Tooltips
             if (_view == null)
             {
                 var canvas = GetComponentInParent<Canvas>().rootCanvas;
-                _view = Instantiate(_prefab, canvas.transform, false);
+                _view = _resolver.Instantiate(_prefab, canvas.transform);
                 _view.DismissRequested += DismissAutoTooltip;
             }
 

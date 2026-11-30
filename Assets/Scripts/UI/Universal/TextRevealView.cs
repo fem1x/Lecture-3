@@ -1,6 +1,7 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using VContainer;
 
 namespace _Scripts.UI
 {
@@ -8,7 +9,12 @@ namespace _Scripts.UI
     public sealed class TextRevealView : MonoBehaviour
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+        private enum RevealTiming { Duration, CharactersPerSecond }
+
         [SerializeField] private TMP_Text _text;
+        [SerializeField] private RevealTiming _showTiming = RevealTiming.Duration;
+        [SerializeField, Min(0.01f), Tooltip("Average TMP characters per second, including spaces and sprite characters. Text tags are excluded.")]
+        private float _charactersPerSecond = 30f;
         [SerializeField, Min(0f), Tooltip("Total time in seconds for all characters to appear and settle.")]
         private float _showDuration = 1f;
         [SerializeField, Tooltip("Controls the pace of the whole reveal from the first character to the last.")]
@@ -27,8 +33,11 @@ namespace _Scripts.UI
         private float _startScale = 0.25f;
         [SerializeField, Tooltip("Controls the rise and scale of each individual character. OutBack briefly overshoots before settling.")]
         private Ease _characterEase = Ease.OutBack;
+        [Header("Sound")]
+        [SerializeField, Tooltip("SFX name for visible characters. Leave empty to disable.")]
+        private string _typeSfx = "";
 
-        public float ShowDuration => _showDuration;
+        public float ShowDuration => GetShowDuration();
         public float HideDuration => _hideDuration;
 
         private int _originalVisibleCharacters;
@@ -36,8 +45,14 @@ namespace _Scripts.UI
         private float _revealProgress;
         private TMP_MeshInfo[] _originalMesh;
         private bool _isInitialized;
+        private ISfxPlayer _sfxPlayer;
+        private int _nextSoundCharacter;
+        private int _visibleCharactersSinceSound;
 
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+        [Inject]
+        public void Construct(ISfxPlayer sfxPlayer) => _sfxPlayer = sfxPlayer;
+
         private void Awake() => EnsureInitialized();
 
         private void EnsureInitialized()
@@ -55,12 +70,24 @@ namespace _Scripts.UI
             Restore();
             _isRevealing = true;
             _revealProgress = 0f;
+            _nextSoundCharacter = 0;
+            _visibleCharactersSinceSound = 0;
             _text.OnPreRenderText += PrepareRevealMesh;
             _text.ForceMeshUpdate();
 
-            return DOVirtual.Float(0f, 1f, duration ?? _showDuration, UpdateReveal)
-                .SetEase(_showEase).SetUpdate(true).SetLink(gameObject)
+            var showDuration = duration ?? GetShowDuration();
+            var ease = duration.HasValue || _showTiming == RevealTiming.Duration ? _showEase : Ease.Linear;
+            return DOVirtual.Float(0f, 1f, showDuration, UpdateReveal)
+                .SetEase(ease).SetUpdate(true).SetLink(gameObject)
                 .OnComplete(Restore);
+        }
+
+        private float GetShowDuration()
+        {
+            if (_showTiming == RevealTiming.Duration) return _showDuration;
+            EnsureInitialized();
+            _text.ForceMeshUpdate();
+            return Mathf.Min(_text.textInfo.characterCount, _originalVisibleCharacters) / Mathf.Max(0.01f, _charactersPerSecond);
         }
 
         public Tween Hide(float? duration = null)
@@ -104,8 +131,31 @@ namespace _Scripts.UI
             _revealProgress = Mathf.Clamp01(progress);
             if (_originalMesh == null) return;
 
+            PlayCharacterSound(_text.textInfo);
             ApplyReveal(_text.textInfo);
             _text.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices | TMP_VertexDataUpdateFlags.Colors32);
+        }
+
+        private void PlayCharacterSound(TMP_TextInfo info)
+        {
+            var count = Mathf.Min(info.characterCount, _originalVisibleCharacters);
+            var duration = count > 1 ? _characterDurationFraction : 1f;
+            var stagger = count > 1 ? (1f - duration) / (count - 1) : 0f;
+            var shouldPlay = false;
+            while (_nextSoundCharacter < count && _revealProgress > _nextSoundCharacter * stagger)
+            {
+                var character = info.characterInfo[_nextSoundCharacter++];
+                if (character.isVisible && !char.IsWhiteSpace(character.character))
+                {
+                    _visibleCharactersSinceSound++;
+                    if (_visibleCharactersSinceSound < 2) continue;
+                    _visibleCharactersSinceSound = 0;
+                    shouldPlay = true;
+                }
+            }
+
+            if (shouldPlay && !string.IsNullOrEmpty(_typeSfx))
+                _sfxPlayer.PlayUI(_typeSfx, _text.rectTransform);
         }
 
         private void ApplyReveal(TMP_TextInfo info)

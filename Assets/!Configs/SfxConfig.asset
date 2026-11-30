@@ -536,6 +536,26 @@ MonoBehaviour:
     isLooped: 0
     audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
     source: {fileID: 0}
+  - name: CharmCardOpen
+    layers:
+    - clips:
+      - {fileID: 8300000, guid: 4fe2e0b75b9f3424c904fe2792b6cb74, type: 3}
+      volume: 1
+      pitch: 1
+    - clips:
+      - {fileID: 8300000, guid: 84c6f4af42784da19a491f1a9494307a, type: 3}
+      volume: 0.682
+      pitch: 1
+    volume: 0.442
+    pitch: 1
+    pitchRandomize: 0
+    is3D: 0
+    useGlobalSpatialBlend: 0
+    customSpatialBlend: 0
+    allowOverlap: 0
+    isLooped: 0
+    audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
+    source: {fileID: 0}
   - name: Confirm
     layers:
     - clips:
@@ -776,6 +796,38 @@ MonoBehaviour:
     is3D: 0
     useGlobalSpatialBlend: 0
     customSpatialBlend: 0
+    allowOverlap: 0
+    isLooped: 0
+    audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
+    source: {fileID: 0}
+  - name: TextType
+    layers:
+    - clips:
+      - {fileID: 8300000, guid: 30a2f55e619e438dadf76387c7dcf2cf, type: 3}
+      volume: 1
+      pitch: 1
+    volume: 0.35
+    pitch: 0.26
+    pitchRandomize: 0.1
+    is3D: 1
+    useGlobalSpatialBlend: 0
+    customSpatialBlend: 0.75
+    allowOverlap: 0
+    isLooped: 0
+    audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
+    source: {fileID: 0}
+  - name: TextTypeLite
+    layers:
+    - clips:
+      - {fileID: 8300000, guid: d12ed24e323215a44840cee6438021b1, type: 3}
+      volume: 1
+      pitch: 1
+    volume: 0.15
+    pitch: 0.89
+    pitchRandomize: 0.1
+    is3D: 1
+    useGlobalSpatialBlend: 0
+    customSpatialBlend: 0.75
     allowOverlap: 0
     isLooped: 0
     audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
