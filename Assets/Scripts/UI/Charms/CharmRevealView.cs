@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +28,8 @@ namespace _Scripts.UI.Charms
         [SerializeField] private Ease _revealSettleEase = Ease.OutCubic;
 
         public bool IsRevealed { get; private set; }
+        public bool IsRevealShakeFinished { get; private set; }
+        public event Action OnRevealShakeFinished;
 
         private bool _revealStarted;
         private Vector2 _revealDefaultSize;
@@ -70,6 +73,7 @@ namespace _Scripts.UI.Charms
             _revealDefaultSize = _revealVisual.sizeDelta;
             _revealDefaultRotation = _revealVisual.localRotation;
             IsRevealed = false;
+            IsRevealShakeFinished = false;
             _revealStarted = false;
             var color = _unrevealedImage.color;
             color.a = 1f;
@@ -95,6 +99,8 @@ namespace _Scripts.UI.Charms
             {
                 StopRiser();
                 _sfxPlayer.PlayUI("CharmRevealEnd", (RectTransform)transform);
+                IsRevealShakeFinished = true;
+                OnRevealShakeFinished?.Invoke();
             });
             _revealTween.Append(_unrevealedImage.DOFade(0f, _revealFadeDuration).SetEase(_revealFadeEase));
             _revealTween.Insert(_revealShakeDuration,
@@ -168,6 +174,7 @@ namespace _Scripts.UI.Charms
             iconColor.a = 1f;
             _generalView.IconImage.color = iconColor;
             IsRevealed = true;
+            IsRevealShakeFinished = true;
         }
     }
 }

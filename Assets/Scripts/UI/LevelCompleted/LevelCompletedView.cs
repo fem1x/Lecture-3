@@ -88,7 +88,7 @@ public class LevelCompletedView : MonoBehaviour
             _workshopView.PrepareOpening();
             await UniTask.WhenAll(
                 MorphIntoWorkshopAsync(opening.Token),
-                _workshopView.RevealContentsAsync(_workshopTransition.Duration, opening.Token));
+                _workshopView.RevealContentsAsync(opening.Token));
             opening.Token.ThrowIfCancellationRequested();
             _workshopView.ShowOpeningTooltips();
         }

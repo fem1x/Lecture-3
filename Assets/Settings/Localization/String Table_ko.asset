@@ -647,6 +647,11 @@ MonoBehaviour:
     m_Localized: "<style=\"base\">\uC870\uD569 \uAE30\uBCF8 <style=\"accent\">\uBC30\uC218</style></style>"
     m_Metadata:
       m_Items: []
+  - m_Id: 15210682189340672
+    m_Localized: "+{0}\uC810"
+    m_Metadata:
+      m_Items:
+      - rid: 420518586740899945
   references:
     version: 2
     RefIds:
@@ -671,3 +676,4 @@ MonoBehaviour:
         - id: 418204264288286
         - id: 418204264288288
         - id: 14783402233290752
+        - id: 15210682189340672

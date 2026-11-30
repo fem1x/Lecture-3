@@ -107,7 +107,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -306,6 +306,9 @@ MonoBehaviour:
   outlineLayer:
     serializedVersion: 0
     m_Bits: 0
+  hoverOutlineLayer:
+    serializedVersion: 0
+    m_Bits: 0
 --- !u!1 &8853876347799020270
 GameObject:
   m_ObjectHideFlags: 0
@@ -380,8 +383,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aae2fa4201ae4be4ac0eb7d31b957738, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.Utility.ModelRotator
-  _sensitivity: 55
-  _damping: 2.5
+  _sensitivity: 45
+  _damping: 7
   _camera: {fileID: 8655430861855195253}
 --- !u!114 &6149571069532084864
 MonoBehaviour:

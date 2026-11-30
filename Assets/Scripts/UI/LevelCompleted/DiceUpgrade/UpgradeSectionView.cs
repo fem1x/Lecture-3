@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using _Scripts.Configs;
 using _Scripts.Dices;
@@ -22,6 +22,9 @@ namespace _Scripts.UI.Workshop
         [SerializeField] private List<FaceUpgradeButtonView> _faceButtons = new();
         [SerializeField] private float _rotateDuration = 0.25f;
         [SerializeField] private Ease _rotateEase = Ease.OutQuart;
+        [Header("Bonus Rarity")]
+        [SerializeField, Range(0f, 1f)] private float _unluckyThreshold = 0.33f;
+        [SerializeField, Range(0f, 1f)] private float _luckyThreshold = 0.67f;
 
         private readonly LocalizedString _diceTitle = new("String Table", "upgrade_die_name");
 
@@ -35,6 +38,7 @@ namespace _Scripts.UI.Workshop
         private DiceUpgradeService _upgradeService;
         private RepairTokensManager _tokensManager;
         private DiceAtlasConfig _atlasConfig;
+        private DiceUpgradeConfig _upgradeConfig;
         private ISfxPlayer _sfxPlayer;
 
         [Inject]
@@ -42,11 +46,13 @@ namespace _Scripts.UI.Workshop
             DiceUpgradeService upgradeService,
             RepairTokensManager tokensManager,
             DiceAtlasConfig atlasConfig,
+            DiceUpgradeConfig upgradeConfig,
             ISfxPlayer sfxPlayer)
         {
             _upgradeService = upgradeService;
             _tokensManager = tokensManager;
             _atlasConfig = atlasConfig;
+            _upgradeConfig = upgradeConfig;
             _sfxPlayer = sfxPlayer;
         }
         #endregion
@@ -151,13 +157,34 @@ namespace _Scripts.UI.Workshop
 
         private void HandleFaceClicked(int faceIndex)
         {
-            if (_upgradeService.TryUpgradeFace(_data, faceIndex, out _))
+            if (_upgradeService.TryUpgradeFace(_data, faceIndex, out var bonus))
             {
                 _sfxPlayer.PlayUI("DiceFaceUpgrade", (RectTransform)_faceButtons[faceIndex].transform);
+                var rarity = GetRarity(bonus);
+                _faceButtons[faceIndex].ShowFeedback(bonus, rarity);
+                _sfxPlayer.Play(rarity switch
+                {
+                    FaceUpgradeRarity.Unlucky => "FaceUpgradeUnlucky",
+                    FaceUpgradeRarity.Lucky => "FaceUpgradeLucky",
+                    _ => "FaceUpgradeNormal"
+                });
                 _scaleTween?.Kill();
                 _scaleTween = _previewSlot.DisplayView.transform.DoScalePop(killExistingTweens: false, scaleMult: 1.5f);
                 Refresh();
             }
+        }
+
+        private FaceUpgradeRarity GetRarity(int bonus)
+        {
+            if (_upgradeConfig.MinBonus == _upgradeConfig.MaxBonus)
+                return FaceUpgradeRarity.Normal;
+
+            var fraction = Mathf.InverseLerp(_upgradeConfig.MinBonus, _upgradeConfig.MaxBonus, bonus);
+            if (fraction <= _unluckyThreshold)
+                return FaceUpgradeRarity.Unlucky;
+            return fraction >= Mathf.Max(_unluckyThreshold, _luckyThreshold)
+                ? FaceUpgradeRarity.Lucky
+                : FaceUpgradeRarity.Normal;
         }
 
         private void Unbind()

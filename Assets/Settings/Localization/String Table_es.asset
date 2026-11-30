@@ -655,6 +655,11 @@ MonoBehaviour:
     m_Localized: "<style=\"base\"><style=\"accent\">Multiplicador</style> base de la combinaci\xF3n</style>"
     m_Metadata:
       m_Items: []
+  - m_Id: 15210682189340672
+    m_Localized: +{0} pts.
+    m_Metadata:
+      m_Items:
+      - rid: 420518586740899946
   references:
     version: 2
     RefIds:
@@ -679,3 +684,4 @@ MonoBehaviour:
         - id: 418204264288286
         - id: 418204264288288
         - id: 14783402233290752
+        - id: 15210682189340672

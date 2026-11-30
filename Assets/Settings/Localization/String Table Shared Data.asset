@@ -627,6 +627,10 @@ MonoBehaviour:
     m_Key: tooltip_combination_base_multiplier
     m_Metadata:
       m_Items: []
+  - m_Id: 15210682189340672
+    m_Key: upgrade_face_bonus_feedback
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

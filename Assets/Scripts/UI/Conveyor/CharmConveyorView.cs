@@ -93,6 +93,8 @@ namespace _Scripts.UI
             _conveyorService.OnConveyorInitialized -= InitializeConveyorView;
             _conveyorService.OnChoiceCompleted -= CloseConveyor;
             _dragState.OnDragChanged -= HandleDragChanged;
+            if (_hintCell != null && _hintCell.CurrentCharm != null)
+                _hintCell.CurrentCharm.RevealView.OnRevealShakeFinished -= HandleRevealShakeFinished;
             _moveTween?.Kill();
         }
         #endregion
@@ -184,16 +186,29 @@ namespace _Scripts.UI
         private void ShowHintsFor(int charmIndex)
         {
             _hintCell = _spawnedCellsList[charmIndex];
+            _hintCell.CurrentCharm.RevealView.OnRevealShakeFinished += HandleRevealShakeFinished;
             HandleDragChanged(_dragState.IsDragging);
         }
 
         private void HideHints()
         {
-            _hintCell?.SetHintsVisible(false);
+            if (_hintCell == null) return;
+            _hintCell.CurrentCharm.RevealView.OnRevealShakeFinished -= HandleRevealShakeFinished;
+            _hintCell.SetHintsVisible(false);
             _hintCell = null;
         }
 
-        private void HandleDragChanged(bool isDragging) => _hintCell?.SetHintsVisible(!isDragging);
+        private void HandleRevealShakeFinished()
+        {
+            if (!_dragState.IsDragging)
+                _hintCell.SetHintsVisible(true, false);
+        }
+
+        private void HandleDragChanged(bool isDragging)
+        {
+            if (_hintCell != null)
+                _hintCell.SetHintsVisible(!isDragging && _hintCell.CurrentCharm.RevealView.IsRevealShakeFinished);
+        }
 
         private void UpdateIndicators(int activeIndex)
         {

@@ -31,7 +31,7 @@ public class GameLifetimeScope : LifetimeScope
     [SerializeField] private GameSpeedConfig _gameSpeedConfig;
     [SerializeField] private DiceUpgradeConfig _diceUpgradeConfig;
     [SerializeField] private DiceAtlasConfig _diceAtlasConfig;
-    
+
     [Header("Dice Tooltips")]
     [SerializeField] private RectTransform _diceTooltipsHolder;
     [SerializeField] private RectTransform[] _diceTooltipUiObstacles = new RectTransform[0];
@@ -61,11 +61,12 @@ public class GameLifetimeScope : LifetimeScope
     
     protected override void Configure(IContainerBuilder builder)
     {
+        builder.RegisterComponentInHierarchy<StartGameImmediatelySettings>();
         RegisterConfigs(builder);
         RegisterSceneObjects(builder);
         RegisterServices(builder);
     }
-    
+
     private void RegisterConfigs(IContainerBuilder builder)
     {
         builder.RegisterInstance(_diceRollConfig);

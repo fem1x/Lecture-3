@@ -17013,8 +17013,8 @@ MonoBehaviour:
   _diceRepairPanel: {fileID: 6930939574239212050}
   _charmConveyor: {fileID: 3085717410000845724}
   _upgradePanel: {fileID: 7928083}
-  _conveyorOpenDelay: 0.9
-  _ropeShowDelay: 1.81
+  _conveyorOpenDelay: 0.87
+  _ropeShowDelay: 2.35
   _conveyorTooltip: {fileID: 9200000000000000901}
   _repairTooltip: {fileID: 9200000000000000902}
   _upgradeTooltip: {fileID: 9200000000000000903}
@@ -18733,6 +18733,7 @@ GameObject:
   - component: {fileID: 8892290245594086092}
   - component: {fileID: 8892290245594086093}
   - component: {fileID: 8892290245594086094}
+  - component: {fileID: 8892290245594086095}
   m_Layer: 0
   m_Name: GameLifetimeScope
   m_TagString: Untagged
@@ -37342,12 +37343,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.UI.ScreenFlashView
   _image: {fileID: 8872000000000000204}
-  _inEase: 9
-  _outEase: 15
+  _inEase: 5
+  _outEase: 12
   _colorDefault: {r: 1, g: 1, b: 1, a: 1}
   _alpha: 0.5
   _inTime: 0.02
-  _outTime: 0.75
+  _outTime: 1
 --- !u!114 &8872000000000000210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38047,6 +38048,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::_Scripts.Charms.InitialCharmsSetup
   _initialCharms: []
   _slotsContainer: {fileID: 5010807627678007663}
+--- !u!114 &8892290245594086095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2844902575706336721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a3d4bbfa0cb4801b74e98c312f9017a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::_Scripts.Managers.StartGameImmediatelySettings
+  _startImmediatelyInGameState: 1
 --- !u!114 &8899864740757615839
 MonoBehaviour:
   m_ObjectHideFlags: 0

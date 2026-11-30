@@ -4,6 +4,7 @@ using _Scripts.Charms;
 using _Scripts.Configs;
 using _Scripts.Dices;
 using _Scripts.UI;
+using Cysharp.Threading.Tasks;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using VContainer;
@@ -11,7 +12,7 @@ using VContainer.Unity;
 
 namespace _Scripts.Managers
 {
-    public class Bootstrap : IInitializable
+    public class Bootstrap : IInitializable, IStartable
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         private readonly DiceSpawner _diceSpawner;
@@ -24,6 +25,8 @@ namespace _Scripts.Managers
         private readonly ResourceManager _resourceManager;
         private readonly ScoreManager _scoreManager;
         private readonly DiceRoller _diceRoller;
+        private readonly StartGameImmediatelySettings _startGameSettings;
+        private readonly ScreenFadeView _screenFadeView;
 
         public event Action OnGameStarted;
 
@@ -38,7 +41,9 @@ namespace _Scripts.Managers
             GameStateManager gameStateManager,
             ResourceManager resourceManager,
             ScoreManager scoreManager,
-            DiceRoller diceRoller)
+            DiceRoller diceRoller,
+            StartGameImmediatelySettings startGameSettings,
+            ScreenFadeView screenFadeView)
         {
             _diceSpawner = diceSpawner;
             _diceTableController = diceTableController;
@@ -50,13 +55,25 @@ namespace _Scripts.Managers
             _resourceManager = resourceManager;
             _scoreManager = scoreManager;
             _diceRoller = diceRoller;
+            _startGameSettings = startGameSettings;
+            _screenFadeView = screenFadeView;
         }
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         
         public void Initialize()
         {
-            _gameStateManager.EnterMenuState();
             _sfxPlayer.Initialize();
+
+            if (!_startGameSettings.ShouldStartImmediately)
+                _gameStateManager.EnterMenuState();
+        }
+
+        public void Start()
+        {
+            if (!_startGameSettings.ShouldStartImmediately) return;
+
+            StartGame();
+            _screenFadeView.FadeOutAsync().Forget();
         }
 
         public void StartGame()

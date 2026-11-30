@@ -98,12 +98,12 @@ namespace _Scripts.UI
             _slidingPanel.ShowInstant();
         }
 
-        internal UniTask RevealContentsAsync(float openingDuration, CancellationToken ct)
+        internal UniTask RevealContentsAsync(CancellationToken ct)
         {
             return UniTask.WhenAll(
                 _sequenceController.ShowMainAsync(_diceRepairPanel, ct),
-                InitConveyorAfterDelayAsync(Mathf.Min(_conveyorOpenDelay, openingDuration * 0.72f), ct),
-                ShowRopeAfterDelayAsync(Mathf.Min(_ropeShowDelay, openingDuration * 0.88f), ct)).AttachExternalCancellation(ct);
+                InitConveyorAfterDelayAsync(_conveyorOpenDelay, ct),
+                ShowRopeAfterDelayAsync(_ropeShowDelay, ct)).AttachExternalCancellation(ct);
         }
 
         internal void ShowOpeningTooltips()

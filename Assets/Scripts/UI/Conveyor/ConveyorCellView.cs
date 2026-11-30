@@ -55,15 +55,16 @@ namespace _Scripts.UI
                 CurrentCharm.SetDraggable(isDraggable);
         }
 
-        public void SetHintsVisible(bool visible)
+        public void SetHintsVisible(bool visible, bool useShowDelay = true)
         {
             _hintTween?.Kill();
 
             var alpha = visible ? 1f : 0f;
-            var delay = visible ? _hintShowDelay : 0f;
+            var delay = visible && useShowDelay ? _hintShowDelay : 0f;
             var duration = visible ? _hintShowDuration : _hintHideDuration;
             var ease = visible ? _hintShowEase : _hintHideEase;
             _hintTween = DOTween.Sequence()
+                .SetLink(gameObject)
                 .Insert(delay, _inspectHintRect.DOAnchorPosX(visible ? _inspectHintShownX : 0f, duration).SetEase(ease))
                 .Insert(delay, _dragHintRect.DOAnchorPosX(visible ? _dragHintShownX : 0f, duration).SetEase(ease))
                 .Insert(delay, _inspectHint.DOFade(alpha, duration))
