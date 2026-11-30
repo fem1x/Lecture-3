@@ -31,6 +31,7 @@ namespace _Scripts.UI
         private GameStateManager _gameState;
         private SettingsMenuView _settings;
         private TransitionService _transitionService;
+        private AudioFilterController _audioFilterController;
         private CancellationTokenSource _animation;
         private Tween _timeTween;
         private Sequence _entranceTween;
@@ -42,11 +43,12 @@ namespace _Scripts.UI
 
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         [Inject]
-        public void Construct(GameStateManager gameState, SettingsMenuView settings, TransitionService transitionService)
+        public void Construct(GameStateManager gameState, SettingsMenuView settings, TransitionService transitionService, AudioFilterController audioFilterController)
         {
             _gameState = gameState;
             _settings = settings;
             _transitionService = transitionService;
+            _audioFilterController = audioFilterController;
         }
 
         private void Start()
@@ -97,6 +99,7 @@ namespace _Scripts.UI
         {
             gameObject.SetActive(true);
             _paused = true;
+            _audioFilterController.ToggleFilter(true);
             SettingsMenuView.PauseBlocksGameplayInput = true;
             _previousSelection = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             _settings.ShowBackdrop();
@@ -118,6 +121,7 @@ namespace _Scripts.UI
             if (!_paused || _settingsActive || _leaving) return;
 
             _paused = false;
+            _audioFilterController.ToggleFilter(false);
             _settings.HideBackdrop();
             AnimateTime(1f, _resumeTime, _resumeEase);
             FinishResumeAsync(RestartAnimation()).Forget();
@@ -203,6 +207,7 @@ namespace _Scripts.UI
             ResetEntrance();
             _timeTween?.Kill();
             Time.timeScale = 1f;
+            _audioFilterController.ToggleFilter(false);
             _slide.HideInstant();
             if (_settings)
             {

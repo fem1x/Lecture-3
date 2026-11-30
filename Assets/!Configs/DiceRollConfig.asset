@@ -15,8 +15,8 @@ MonoBehaviour:
   <StableDuration>k__BackingField: 0.25
   <MaxFaceAngle>k__BackingField: 10
   <CorrectionAttempts>k__BackingField: 3
-  <CorrectionUpwardImpulse>k__BackingField: 0.25
-  <CorrectionTorqueImpulse>k__BackingField: 0.25
+  <CorrectionUpwardImpulse>k__BackingField: 0.15
+  <CorrectionTorqueImpulse>k__BackingField: 0.15
   <CorrectionLiftHeight>k__BackingField: 0.1
   <FirstRollSettings>k__BackingField:
     Direction: {x: 0, y: 0.7, z: 1}

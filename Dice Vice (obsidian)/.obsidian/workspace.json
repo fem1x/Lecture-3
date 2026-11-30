@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Roadmap.md",
+                "file": "Идеи/Разгон значений.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Roadmap"
+              "title": "Разгон значений"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Roadmap.md",
+                "file": "Идеи/Разгон значений.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -188,16 +188,17 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "87485020f17f6469",
+  "active": "459b1103089a48e7",
   "lastOpenFiles": [
+    "Идеи/Чармы - концепты.md",
+    "Roadmap.md",
+    "Идеи/Скидка на грань.md",
     "Основное/Наблюдения за балансом.md",
     "Механики/Скидка на закалку граней.md",
     "Механики/Конвейер чармов.md",
-    "Идеи/Скидка на грань.md",
     "Основное/План плейтестов баланса.md",
     "Основное/Баланс комбинаций.md",
     "Основное/База комбинаций.md",
-    "Roadmap.md",
     "Механики/«Оверклок».md",
     "Механики/«Кодовый Замок».md"
   ]
