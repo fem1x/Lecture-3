@@ -33,6 +33,7 @@ namespace _Scripts.UI.MainMenu
         [SerializeField] private GameObject _studio;
         [SerializeField] private Camera _camera;
         [SerializeField] private MenuDiceStudioLighting _lighting;
+        [SerializeField] private ParticleSystemRenderer _mistRenderer;
         [SerializeField] private Die[] _dice;
         [SerializeField, Range(0f, 2f)] private float _cursorParallaxStrength = 1f;
         [SerializeField, Min(0.01f)] private float _dragSensitivity = 0.42f;
@@ -58,6 +59,13 @@ namespace _Scripts.UI.MainMenu
         [SerializeField, Min(0f)] private float _shakeStrength = 1f;
 
         private static readonly Bounds DieBounds = new(Vector3.zero, Vector3.one * 1.04f);
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private MaterialPropertyBlock _mistProperties;
+        private Color _mistBaseColor;
+        private float _mistAlpha;
+        private RenderTexture _originalRenderTexture;
+        private Texture _originalOutputTexture;
+        private RenderTexture _showcaseRenderTexture;
         private Sequence _roll;
         private Sequence _entrance;
         private Tween _backgroundReveal;
@@ -81,6 +89,15 @@ namespace _Scripts.UI.MainMenu
 
         private void OnEnable()
         {
+            _mistProperties ??= new MaterialPropertyBlock();
+            _mistBaseColor = _mistRenderer.sharedMaterial.GetColor(BaseColorId);
+            SetMistAlpha(0f);
+            _originalRenderTexture = _camera.targetTexture;
+            _originalOutputTexture = _output.texture;
+            _showcaseRenderTexture = new RenderTexture(_originalRenderTexture);
+            _camera.targetTexture = _showcaseRenderTexture;
+            _output.texture = _showcaseRenderTexture;
+            ResizeRenderTexture();
             _studio.SetActive(true);
             _output.enabled = true;
             foreach (var die in _dice)
@@ -97,9 +114,56 @@ namespace _Scripts.UI.MainMenu
             ReleaseDie();
             foreach (var tween in _touchTweens) tween?.Kill();
             _backgroundReveal?.Kill();
+            SetMistAlpha(1f);
             _hoveredDie = -1;
             _output.enabled = false;
             if (_studio != null) _studio.SetActive(false);
+            _camera.targetTexture = _originalRenderTexture;
+            _camera.ResetAspect();
+            _output.texture = _originalOutputTexture;
+            _showcaseRenderTexture.Release();
+            Destroy(_showcaseRenderTexture);
+            _showcaseRenderTexture = null;
+        }
+
+        private void OnRectTransformDimensionsChange()
+        {
+            if (_showcaseRenderTexture != null)
+                ResizeRenderTexture();
+        }
+
+        private void ResizeRenderTexture()
+        {
+            var rect = _output.rectTransform.rect;
+            if (rect.width <= 0f || rect.height <= 0f) return;
+
+            var aspect = rect.width / rect.height;
+            _camera.aspect = aspect;
+            var height = Mathf.Min(_originalRenderTexture.height,
+                Mathf.Max(1, Mathf.FloorToInt(SystemInfo.maxTextureSize / aspect)));
+            var width = Mathf.Clamp(Mathf.RoundToInt(height * aspect), 1, SystemInfo.maxTextureSize);
+            if (_showcaseRenderTexture.IsCreated() && _showcaseRenderTexture.width == width &&
+                _showcaseRenderTexture.height == height) return;
+
+            _showcaseRenderTexture.Release();
+            _showcaseRenderTexture.width = width;
+            _showcaseRenderTexture.height = height;
+            _showcaseRenderTexture.Create();
+        }
+
+        private void SetMistAlpha(float alpha)
+        {
+            if (_mistProperties == null)
+            {
+                _mistProperties = new MaterialPropertyBlock();
+                _mistBaseColor = _mistRenderer.sharedMaterial.GetColor(BaseColorId);
+            }
+            _mistAlpha = alpha;
+            var color = _mistBaseColor;
+            color.a *= alpha;
+            _mistRenderer.GetPropertyBlock(_mistProperties);
+            _mistProperties.SetColor(BaseColorId, color);
+            _mistRenderer.SetPropertyBlock(_mistProperties);
         }
 
         private void LateUpdate()
@@ -185,12 +249,15 @@ namespace _Scripts.UI.MainMenu
             _camera.transform.localPosition = new Vector3(0f, 0f, -9f);
             _backgroundBlackout.alpha = 1f;
             _backgroundReveal?.Kill();
+            SetMistAlpha(0f);
             _entrance = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
             _backgroundReveal = _backgroundBlackout
                 .DOFade(0f, config.BackgroundDuration)
                 .SetEase(config.BackgroundEase).SetUpdate(true).SetLink(gameObject);
             _entrance.Insert(config.BackgroundDelay, _backgroundReveal);
             _entrance.Insert(config.BackgroundDelay, _lighting.PrepareReveal(config.BackgroundDuration, config.BackgroundEase));
+            _entrance.Insert(config.BackgroundDelay, DOTween.To(() => _mistAlpha, SetMistAlpha, 1f, config.BackgroundDuration)
+                .SetEase(config.BackgroundEase).SetUpdate(true).SetLink(gameObject));
             _entrance.InsertCallback(config.BackgroundDelay + config.FlashDelay, _screenFlash.FlashConfigured);
             for (var i = 0; i < _dice.Length; i++)
             {
