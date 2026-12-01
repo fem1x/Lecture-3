@@ -660,6 +660,30 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
+  - m_Id: 15315472202326016
+    m_Localized: Intacto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103232
+    m_Localized: Sin Grietas ni Desgaste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103233
+    m_Localized: Grietas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103234
+    m_Localized: Un dado obtiene una Grieta al jugarlo. Tras 3 Grietas, obtiene +1 de Desgaste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103235
+    m_Localized: Desgaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103236
+    m_Localized: Cada punto de Desgaste reduce en 1 el valor de todas las caras.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

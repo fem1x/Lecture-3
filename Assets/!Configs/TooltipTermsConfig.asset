@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dba957fb82741caaad38f11f94065f2, type: 3}
+  m_Name: TooltipTermsConfig
+  m_EditorClassIdentifier: 
+  <Prefab>k__BackingField: {fileID: 7818079974194006116, guid: 75c85f37a95a49749a987660dfc944cc, type: 3}
+  <Terms>k__BackingField:
+  - Style: intact
+    TitleKey: tooltip_term_intact_title
+    DescriptionKey: tooltip_term_intact_description
+  - Style: cracks
+    TitleKey: tooltip_term_cracks_title
+    DescriptionKey: tooltip_term_cracks_description
+  - Style: wear
+    TitleKey: tooltip_term_wear_title
+    DescriptionKey: tooltip_term_wear_description
+  <Width>k__BackingField: 250
+  <ShowDelay>k__BackingField: 0.4
+  <Gap>k__BackingField: 8
+  <ScreenPadding>k__BackingField: 12

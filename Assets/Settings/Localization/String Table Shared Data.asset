@@ -631,6 +631,30 @@ MonoBehaviour:
     m_Key: upgrade_face_bonus_feedback
     m_Metadata:
       m_Items: []
+  - m_Id: 15315472202326016
+    m_Key: tooltip_term_intact_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103232
+    m_Key: tooltip_term_intact_description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103233
+    m_Key: tooltip_term_cracks_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103234
+    m_Key: tooltip_term_cracks_description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103235
+    m_Key: tooltip_term_wear_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103236
+    m_Key: tooltip_term_wear_description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

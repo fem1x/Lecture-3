@@ -174,6 +174,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.UI.TextRevealView
   _text: {fileID: 8055616531025026879}
+  _showTiming: 0
+  _charactersPerSecond: 30
   _showDuration: 1.25
   _showEase: 12
   _hideDuration: 0.2
@@ -182,6 +184,7 @@ MonoBehaviour:
   _riseInGlyphHeights: 0.6
   _startScale: 0.25
   _characterEase: 27
+  _typeSfx: TextTypeLite
 --- !u!1 &1143692756706698070
 GameObject:
   m_ObjectHideFlags: 0
@@ -356,6 +359,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.UI.TextRevealView
   _text: {fileID: 8055616531025026880}
+  _showTiming: 0
+  _charactersPerSecond: 30
   _showDuration: 0.94
   _showEase: 9
   _hideDuration: 0.2
@@ -364,6 +369,7 @@ MonoBehaviour:
   _riseInGlyphHeights: 1.02
   _startScale: 0.185
   _characterEase: 27
+  _typeSfx: 
 --- !u!1 &4527028972801063995
 GameObject:
   m_ObjectHideFlags: 0
@@ -563,6 +569,7 @@ MonoBehaviour:
   _textReveal: {fileID: 7818079974194006118}
   _arrow: {fileID: 6856804226874233607}
   _canvasGroup: {fileID: 7818079974194006117}
+  _termsConfig: {fileID: 11400000, guid: d3c84a1f2c29409bb3af235c41abcc20, type: 2}
   _showDuration: 0.52
   _showSlideEase: 18
   _showFadeEase: 6

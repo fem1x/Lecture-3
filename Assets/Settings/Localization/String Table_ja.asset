@@ -652,6 +652,30 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
+  - m_Id: 15315472202326016
+    m_Localized: "\u7121\u50B7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103232
+    m_Localized: "\u3072\u3073\u3068\u6469\u8017\u304C\u306A\u3044\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103233
+    m_Localized: "\u3072\u3073"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103234
+    m_Localized: "\u30C0\u30A4\u30B9\u3092\u51FA\u3059\u3068\u3072\u3073\u304C1\u3064\u5165\u308B\u3002\u3072\u3073\u304C3\u3064\u306B\u306A\u308B\u3068\u3001\u6469\u8017\u304C+1\u3055\u308C\u308B\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103235
+    m_Localized: "\u6469\u8017"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103236
+    m_Localized: "\u6469\u80171\u306B\u3064\u304D\u3001\u3059\u3079\u3066\u306E\u9762\u306E\u5024\u304C1\u6E1B\u308B\u3002"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

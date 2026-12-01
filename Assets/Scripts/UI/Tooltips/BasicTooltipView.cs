@@ -1,9 +1,14 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
 
 namespace _Scripts.UI.Tooltips
 {
@@ -22,6 +27,7 @@ namespace _Scripts.UI.Tooltips
         [SerializeField] private TextRevealView _textReveal;
         [SerializeField] private RectTransform _arrow;
         [SerializeField] private CanvasGroup _canvasGroup;
+        [SerializeField] private TooltipTermsConfig _termsConfig;
 
         [Header("Show Animation")]
         [SerializeField, Min(0f)] private float _showDuration = 0.22f;
@@ -42,6 +48,13 @@ namespace _Scripts.UI.Tooltips
         private Tween _textTransition;
         private Tween _titleTransition;
         private bool _isShowing;
+        private bool _isTermTooltip;
+        private bool _termsReady;
+        private Coroutine _termShowRoutine;
+        private readonly List<BasicTooltipView> _termViews = new();
+        private readonly List<TooltipTermsConfig.Term> _activeTerms = new();
+        private static readonly Regex StyleTag = new(@"<style\s*=\s*[""']?([^""'\s>]+)[""']?\s*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private readonly Vector3[] _corners = new Vector3[4];
 
         internal event Action DismissRequested;
 
@@ -64,9 +77,33 @@ namespace _Scripts.UI.Tooltips
                 InitializeSpriteAssets(fallback, initialized);
         }
 
+        private void OnEnable() => LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+
+        private void OnDestroy()
+        {
+            foreach (var view in _termViews)
+                if (view != null) Destroy(view.gameObject);
+        }
+
+        private void LateUpdate()
+        {
+            if (_isShowing && !_isTermTooltip && _activeTerms.Count > 0)
+                PositionTermViews();
+        }
+
+        private void OnLocaleChanged(Locale locale)
+        {
+            if (!_isTermTooltip && _isShowing)
+                RefreshTermText();
+        }
+
         private void OnDisable()
         {
             _isShowing = false;
+            CancelTermShow();
+            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+            foreach (var view in _termViews)
+                view.HideImmediately();
             SetDismissible(false);
             _transition?.Kill();
             _transition = null;
@@ -89,6 +126,7 @@ namespace _Scripts.UI.Tooltips
         public void SetContent(string text, Vector2 direction)
         {
             _content.text = text;
+            if (!_isTermTooltip) UpdateTerms(text);
             _direction = direction;
 
             var nearEdge = (Vector2.one - direction) * 0.5f;
@@ -118,6 +156,7 @@ namespace _Scripts.UI.Tooltips
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
             _isShowing = true;
+            ScheduleTermShow();
             _textTransition?.Kill();
             _textTransition = _textReveal.Show().OnComplete(() => _textTransition = null);
             if (_titleReveal != null)
@@ -144,7 +183,7 @@ namespace _Scripts.UI.Tooltips
             }
 
             _transition?.Kill();
-            var animation = DOTween.Sequence().SetUpdate(true)
+            var animation = DOTween.Sequence().SetLink(gameObject).SetUpdate(true)
                 .Join(DOTween.To(() => _slideOffset, SetSlideOffset, 0f, _showDuration).SetEase(_showSlideEase))
                 .Join(_canvasGroup.DOFade(1f, _showDuration * ShowFadeDurationRatio).SetEase(_showFadeEase));
 
@@ -159,6 +198,12 @@ namespace _Scripts.UI.Tooltips
             if (!_isShowing) return;
 
             _isShowing = false;
+            CancelTermShow();
+            foreach (var view in _termViews)
+            {
+                if (view._isShowing) view.Hide();
+                else view.HideImmediately();
+            }
             SetDismissible(false);
             _textTransition?.Kill();
             _textTransition = null;
@@ -174,7 +219,7 @@ namespace _Scripts.UI.Tooltips
             }
 
             _transition?.Kill();
-            _transition = DOTween.Sequence().SetUpdate(true)
+            _transition = DOTween.Sequence().SetLink(gameObject).SetUpdate(true)
                 .Join(transform.DOScale(_restScale * 0.93f, _hideDuration).SetEase(_hideScaleEase))
                 .Join(DOTween.To(() => _slideOffset, SetSlideOffset, HideSlideDistance, _hideDuration).SetEase(_hideSlideEase))
                 .Join(_canvasGroup.DOFade(0f, _hideDuration).SetEase(_hideFadeEase))
@@ -186,6 +231,166 @@ namespace _Scripts.UI.Tooltips
         }
 
         public void HideImmediately() => gameObject.SetActive(false);
+
+        private void UpdateTerms(string text)
+        {
+            _activeTerms.Clear();
+            foreach (Match match in StyleTag.Matches(text))
+            {
+                foreach (var term in _termsConfig.Terms)
+                {
+                    if (!string.Equals(term.Style, match.Groups[1].Value, StringComparison.OrdinalIgnoreCase) ||
+                        _activeTerms.Contains(term)) continue;
+                    _activeTerms.Add(term);
+                    break;
+                }
+            }
+
+            while (_termViews.Count < _activeTerms.Count)
+            {
+                var view = Instantiate(_termsConfig.Prefab, transform.parent);
+                view._isTermTooltip = true;
+                view.GetComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+                ((RectTransform)view.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _termsConfig.Width);
+                _termViews.Add(view);
+            }
+
+            RefreshTermText();
+            for (var i = _activeTerms.Count; i < _termViews.Count; i++)
+                _termViews[i].Hide();
+            if (_isShowing)
+            {
+                if (_termsReady) ShowTermViews();
+                else ScheduleTermShow();
+            }
+        }
+
+        private void ScheduleTermShow()
+        {
+            if (_isTermTooltip || _activeTerms.Count == 0 || _termShowRoutine != null) return;
+            if (_termsConfig.ShowDelay <= 0f)
+            {
+                _termsReady = true;
+                ShowTermViews();
+                return;
+            }
+            _termShowRoutine = StartCoroutine(ShowTermsAfterDelay());
+        }
+
+        private IEnumerator ShowTermsAfterDelay()
+        {
+            yield return new WaitForSecondsRealtime(_termsConfig.ShowDelay);
+            _termShowRoutine = null;
+            _termsReady = true;
+            ShowTermViews();
+        }
+
+        private void ShowTermViews()
+        {
+            if (_activeTerms.Count == 0) return;
+            PositionTermViews();
+            for (var i = 0; i < _activeTerms.Count; i++)
+                _termViews[i].Show();
+        }
+
+        private void CancelTermShow()
+        {
+            if (_termShowRoutine != null)
+            {
+                StopCoroutine(_termShowRoutine);
+                _termShowRoutine = null;
+            }
+            _termsReady = false;
+        }
+
+        private void RefreshTermText()
+        {
+            for (var i = 0; i < _activeTerms.Count; i++)
+            {
+                var term = _activeTerms[i];
+                var view = _termViews[i];
+                view.gameObject.SetActive(true);
+                if (!view._isShowing) view._canvasGroup.alpha = 0f;
+                var title = new LocalizedString("String Table", term.TitleKey).GetLocalizedString();
+                view.SetTitle($"<style={term.Style}>{title}</style>");
+                view.SetContent(new LocalizedString("String Table", term.DescriptionKey).GetLocalizedString(), Vector2.right);
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)view.transform);
+            }
+        }
+
+        private void PositionTermViews()
+        {
+            var parent = (RectTransform)transform.parent;
+            var canvas = parent.GetComponent<Canvas>();
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, Vector2.zero, camera, out var screenMin);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, new Vector2(Screen.width, Screen.height), camera, out var screenMax);
+            var padding = _termsConfig.ScreenPadding;
+            screenMin += Vector2.one * padding;
+            screenMax -= Vector2.one * padding;
+
+            var main = (RectTransform)transform;
+            main.GetWorldCorners(_corners);
+            var mainMin = (Vector2)parent.InverseTransformPoint(_corners[0]);
+            var mainMax = (Vector2)parent.InverseTransformPoint(_corners[2]);
+            var width = 0f;
+            var height = _termsConfig.Gap * (_activeTerms.Count - 1);
+            for (var i = 0; i < _activeTerms.Count; i++)
+            {
+                var size = ((RectTransform)_termViews[i].transform).rect.size;
+                width = Mathf.Max(width, size.x);
+                height += size.y;
+            }
+
+            var gap = _termsConfig.Gap;
+            var right = mainMax.x + gap;
+            var left = mainMin.x - gap - width;
+            var preferLeft = _direction.x < 0f;
+            var preferredX = preferLeft ? left : right;
+            var otherX = preferLeft ? right : left;
+            var preferredFits = preferredX >= screenMin.x && preferredX + width <= screenMax.x;
+            var aboveFits = mainMax.y + gap + height <= screenMax.y;
+            var belowFits = mainMin.y - gap - height >= screenMin.y;
+            float x;
+            float top;
+            Vector2 termDirection;
+
+            if (belowFits || aboveFits)
+            {
+                x = Mathf.Clamp((mainMin.x + mainMax.x - width) * 0.5f,
+                    screenMin.x, Mathf.Max(screenMin.x, screenMax.x - width));
+                top = belowFits ? mainMin.y - gap : mainMax.y + gap + height;
+                termDirection = belowFits ? Vector2.down : Vector2.up;
+            }
+            else
+            {
+                var otherFits = otherX >= screenMin.x && otherX + width <= screenMax.x;
+                var fallbackX = preferredFits || !otherFits ? preferredX : otherX;
+                x = Mathf.Clamp(fallbackX, screenMin.x, Mathf.Max(screenMin.x, screenMax.x - width));
+                termDirection = fallbackX < mainMin.x ? Vector2.left : Vector2.right;
+                top = Mathf.Clamp(mainMax.y, Mathf.Min(screenMax.y, screenMin.y + height), screenMax.y);
+            }
+            for (var i = 0; i < _activeTerms.Count; i++)
+            {
+                var view = _termViews[i];
+                var rect = (RectTransform)view.transform;
+                var showArrow = termDirection.y == 0f ||
+                                (termDirection.y > 0f ? i == _activeTerms.Count - 1 : i == 0);
+                view.SetTermArrow(termDirection, showArrow);
+                view.SetPosition(new Vector2(x, top - rect.rect.height * 0.5f));
+                top -= rect.rect.height + _termsConfig.Gap;
+            }
+        }
+
+        private void SetTermArrow(Vector2 direction, bool visible)
+        {
+            _arrow.gameObject.SetActive(visible);
+            var nearEdge = (Vector2.one - direction) * 0.5f;
+            _arrow.anchorMin = nearEdge;
+            _arrow.anchorMax = nearEdge;
+            _arrow.anchoredPosition = Vector2.zero;
+            _arrow.localRotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Vector2.up, -direction));
+        }
 
         private void SetSlideOffset(float offset)
         {

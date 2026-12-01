@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using VContainer;
 using VContainer.Unity;
 
@@ -96,7 +97,18 @@ namespace _Scripts.UI.Tooltips
                 UpdatePosition();
         }
 
-        protected virtual void OnDisable() => HideImmediately();
+        protected virtual void OnEnable() => LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+
+        protected virtual void OnDisable()
+        {
+            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+            HideImmediately();
+        }
+
+        private void OnLocaleChanged(Locale locale)
+        {
+            if (ContentProvider != null) RefreshContent();
+        }
 
         protected virtual void OnDestroy()
         {

@@ -383,6 +383,7 @@ MonoBehaviour:
   _textReveal: {fileID: 7818079974194006118}
   _arrow: {fileID: 6856804226874233607}
   _canvasGroup: {fileID: 7818079974194006117}
+  _termsConfig: {fileID: 11400000, guid: d3c84a1f2c29409bb3af235c41abcc20, type: 2}
   _showDuration: 0.52
   _showSlideEase: 18
   _showFadeEase: 6

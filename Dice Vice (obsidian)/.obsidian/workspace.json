@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Идеи/Разгон значений.md",
+                "file": "Основное/Глоссарий терминов.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Разгон значений"
+              "title": "Глоссарий терминов"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Идеи/Разгон значений.md",
+                "file": "Основное/Глоссарий терминов.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,6 +190,7 @@
   },
   "active": "459b1103089a48e7",
   "lastOpenFiles": [
+    "Идеи/Разгон значений.md",
     "Идеи/Чармы - концепты.md",
     "Roadmap.md",
     "Идеи/Скидка на грань.md",

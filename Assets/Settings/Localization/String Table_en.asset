@@ -660,6 +660,30 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
+  - m_Id: 15315472202326016
+    m_Localized: Intact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103232
+    m_Localized: No Cracks or Wear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103233
+    m_Localized: Cracks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103234
+    m_Localized: A die gains a Crack when played. After 3 Cracks, it gains +1 Wear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103235
+    m_Localized: Wear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15315472219103236
+    m_Localized: Each Wear reduces the value of every face by 1.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
