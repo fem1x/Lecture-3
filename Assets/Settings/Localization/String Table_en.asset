@@ -665,7 +665,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103232
-    m_Localized: No Cracks or Wear.
+    m_Localized: No <style=cracks>Cracks</style> or <style=wear>Wear</style>.
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103233
@@ -673,7 +673,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103234
-    m_Localized: A die gains a Crack when played. After 3 Cracks, it gains +1 Wear.
+    m_Localized: A die gains a <style=cracks>Crack</style> when played. After 3 <style=cracks>Cracks</style>, it gains <style=wear>+1 Wear</style>.
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103235
@@ -681,7 +681,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103236
-    m_Localized: Each Wear reduces the value of every face by 1.
+    m_Localized: Each <style=wear>Wear</style> reduces the value of every face by 1.
     m_Metadata:
       m_Items: []
   references:

@@ -23,6 +23,7 @@ namespace _Scripts.UI.Tooltips
         private readonly DiceAtlasConfig _atlas;
         private readonly DiceTableController _table;
         private readonly GameLifetimeScope _scope;
+        private readonly ISfxPlayer _sfxPlayer;
         private readonly List<(Dice Dice, Rect Bounds)> _projectedDice = new();
         private readonly List<Rect> _placedTooltips = new();
         private readonly List<Rect> _damageIndicatorBounds = new();
@@ -47,7 +48,7 @@ namespace _Scripts.UI.Tooltips
         public bool AutoShow => _scope.AutoShowDiceTooltips;
 
         public DiceHoverTooltip(Camera camera, RectTransform holder, RectTransform[] uiObstacles,
-            DiceAtlasConfig atlas, DiceTableController table, GameLifetimeScope scope)
+            DiceAtlasConfig atlas, DiceTableController table, GameLifetimeScope scope, ISfxPlayer sfxPlayer)
         {
             _camera = camera;
             _holder = holder;
@@ -56,6 +57,7 @@ namespace _Scripts.UI.Tooltips
             _atlas = atlas;
             _table = table;
             _scope = scope;
+            _sfxPlayer = sfxPlayer;
             RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
             Camera.onPreCull += OnPreCull;
         }
@@ -83,6 +85,7 @@ namespace _Scripts.UI.Tooltips
         {
             var view = Object.Instantiate(prefab, _holder, false);
             view.gameObject.name = $"Dice Tooltip ({diceId})";
+            view.InitializeSfx(_sfxPlayer);
             foreach (var graphic in view.GetComponentsInChildren<Graphic>(true))
                 graphic.raycastTarget = false;
 
@@ -97,6 +100,7 @@ namespace _Scripts.UI.Tooltips
             foreach (var graphic in indicator.GetComponentsInChildren<Graphic>(true))
                 graphic.raycastTarget = false;
             var view = indicator.GetComponent<DiceDamageIndicatorView>();
+            view.InitializeSfx(_sfxPlayer);
             view.InitializeHidden();
             return view;
         }

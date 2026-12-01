@@ -9,6 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
+using VContainer;
 
 namespace _Scripts.UI.Tooltips
 {
@@ -50,13 +51,22 @@ namespace _Scripts.UI.Tooltips
         private bool _isShowing;
         private bool _isTermTooltip;
         private bool _termsReady;
+        private int _shownTermCount;
         private Coroutine _termShowRoutine;
         private readonly List<BasicTooltipView> _termViews = new();
         private readonly List<TooltipTermsConfig.Term> _activeTerms = new();
         private static readonly Regex StyleTag = new(@"<style\s*=\s*[""']?([^""'\s>]+)[""']?\s*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private readonly Vector3[] _corners = new Vector3[4];
+        [Header("SFX")]
+        [SerializeField] private string _openSfx = "TooltipOpen";
+        [SerializeField] private string _closeSfx = "TooltipClose";
+
+        private ISfxPlayer _sfxPlayer;
 
         internal event Action DismissRequested;
+
+        [Inject]
+        public void Construct(ISfxPlayer sfxPlayer) => _sfxPlayer = sfxPlayer;
 
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 
@@ -153,6 +163,8 @@ namespace _Scripts.UI.Tooltips
         {
             if (_isShowing) return;
 
+            _sfxPlayer.PlayUI(_openSfx, (RectTransform)transform);
+
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
             _isShowing = true;
@@ -196,6 +208,8 @@ namespace _Scripts.UI.Tooltips
         public void Hide()
         {
             if (!_isShowing) return;
+
+            _sfxPlayer.PlayUI(_closeSfx, (RectTransform)transform);
 
             _isShowing = false;
             CancelTermShow();
@@ -246,9 +260,30 @@ namespace _Scripts.UI.Tooltips
                 }
             }
 
+            var directTermCount = _activeTerms.Count;
+            for (var i = 0; i < directTermCount; i++)
+            {
+                foreach (var dependency in _activeTerms[i].Dependencies)
+                {
+                    var found = false;
+                    foreach (var term in _termsConfig.Terms)
+                    {
+                        if (!string.Equals(term.Style, dependency, StringComparison.OrdinalIgnoreCase)) continue;
+                        if (!_activeTerms.Contains(term))
+                            _activeTerms.Add(term);
+                        found = true;
+                        break;
+                    }
+
+                    if (!found)
+                        throw new InvalidOperationException($"Unknown tooltip term dependency: {dependency}");
+                }
+            }
+
             while (_termViews.Count < _activeTerms.Count)
             {
                 var view = Instantiate(_termsConfig.Prefab, transform.parent);
+                view.Construct(_sfxPlayer);
                 view._isTermTooltip = true;
                 view.GetComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
                 ((RectTransform)view.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _termsConfig.Width);
@@ -258,39 +293,38 @@ namespace _Scripts.UI.Tooltips
             RefreshTermText();
             for (var i = _activeTerms.Count; i < _termViews.Count; i++)
                 _termViews[i].Hide();
+            _shownTermCount = Mathf.Min(_shownTermCount, _activeTerms.Count);
             if (_isShowing)
-            {
-                if (_termsReady) ShowTermViews();
-                else ScheduleTermShow();
-            }
+                ScheduleTermShow();
         }
 
         private void ScheduleTermShow()
         {
-            if (_isTermTooltip || _activeTerms.Count == 0 || _termShowRoutine != null) return;
-            if (_termsConfig.ShowDelay <= 0f)
-            {
-                _termsReady = true;
-                ShowTermViews();
-                return;
-            }
+            if (_isTermTooltip || _shownTermCount >= _activeTerms.Count || _termShowRoutine != null) return;
             _termShowRoutine = StartCoroutine(ShowTermsAfterDelay());
         }
 
         private IEnumerator ShowTermsAfterDelay()
         {
-            yield return new WaitForSecondsRealtime(_termsConfig.ShowDelay);
-            _termShowRoutine = null;
-            _termsReady = true;
-            ShowTermViews();
-        }
+            if (!_termsReady)
+            {
+                yield return new WaitForSecondsRealtime(_termsConfig.ShowDelay);
+                _termsReady = true;
+            }
+            else
+            {
+                yield return null;
+            }
 
-        private void ShowTermViews()
-        {
-            if (_activeTerms.Count == 0) return;
-            PositionTermViews();
-            for (var i = 0; i < _activeTerms.Count; i++)
-                _termViews[i].Show();
+            while (_shownTermCount < _activeTerms.Count)
+            {
+                PositionTermViews();
+                _termViews[_shownTermCount].Show();
+                _shownTermCount++;
+                if (_shownTermCount < _activeTerms.Count && _termsConfig.Stagger > 0f)
+                    yield return new WaitForSecondsRealtime(_termsConfig.Stagger);
+            }
+            _termShowRoutine = null;
         }
 
         private void CancelTermShow()
@@ -301,6 +335,7 @@ namespace _Scripts.UI.Tooltips
                 _termShowRoutine = null;
             }
             _termsReady = false;
+            _shownTermCount = 0;
         }
 
         private void RefreshTermText()

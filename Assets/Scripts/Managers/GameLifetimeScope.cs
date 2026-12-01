@@ -114,8 +114,8 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<AudioFilterController>(Lifetime.Singleton);
         builder.Register<CameraShaker>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
         builder.Register<DiceHoverTooltip>(
-            _ => new DiceHoverTooltip(_mainCamera, _diceTooltipsHolder, _diceTooltipUiObstacles,
-                _diceAtlasConfig, _diceTableController, this),
+            resolver => new DiceHoverTooltip(_mainCamera, _diceTooltipsHolder, _diceTooltipUiObstacles,
+                _diceAtlasConfig, _diceTableController, this, resolver.Resolve<ISfxPlayer>()),
             Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
         builder.Register<ResourceManager>(Lifetime.Singleton);
         builder.Register<DiceSpawner>(Lifetime.Singleton);

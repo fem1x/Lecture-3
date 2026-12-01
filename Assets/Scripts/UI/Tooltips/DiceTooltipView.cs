@@ -40,10 +40,17 @@ namespace _Scripts.UI.Tooltips
         private Vector2 _anchorPosition;
         private Vector2 _moveOffset;
         private int _lastBonus = int.MinValue;
+        [Header("SFX")]
+        [SerializeField] private string _openSfx = "TooltipOpen";
+        [SerializeField] private string _closeSfx = "TooltipClose";
+
+        private ISfxPlayer _sfxPlayer;
 
         public Vector3 RestScale { get; private set; }
         public bool IsShowing => _showing;
         public Vector2 LayoutPosition { get; private set; }
+
+        public void InitializeSfx(ISfxPlayer sfxPlayer) => _sfxPlayer = sfxPlayer;
 
         public void InitializeHidden()
         {
@@ -56,6 +63,7 @@ namespace _Scripts.UI.Tooltips
         {
             if (_showing == visible) return;
             _showing = visible;
+            _sfxPlayer.PlayUI(visible ? _openSfx : _closeSfx, (RectTransform)transform);
             _animation?.Kill();
             if (!visible) StopMove();
 

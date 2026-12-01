@@ -888,3 +888,35 @@ MonoBehaviour:
     isLooped: 0
     audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
     source: {fileID: 0}
+  - name: TooltipOpen
+    layers:
+    - clips:
+      - {fileID: 8300000, guid: b6f539f7dc384f87b986539ab8972de1, type: 3}
+      volume: 1
+      pitch: 1
+    volume: 0.318
+    pitch: 1.15
+    pitchRandomize: 0.09
+    is3D: 1
+    useGlobalSpatialBlend: 0
+    customSpatialBlend: 0.7
+    allowOverlap: 1
+    isLooped: 0
+    audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
+    source: {fileID: 0}
+  - name: TooltipClose
+    layers:
+    - clips:
+      - {fileID: 8300000, guid: c4c9f21e72774a30b2d64697f68bc55d, type: 3}
+      volume: 1
+      pitch: 1
+    volume: 0.305
+    pitch: 0.79
+    pitchRandomize: 0.09
+    is3D: 1
+    useGlobalSpatialBlend: 0
+    customSpatialBlend: 0.7
+    allowOverlap: 0
+    isLooped: 0
+    audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
+    source: {fileID: 0}

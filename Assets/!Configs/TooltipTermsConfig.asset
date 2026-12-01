@@ -17,13 +17,20 @@ MonoBehaviour:
   - Style: intact
     TitleKey: tooltip_term_intact_title
     DescriptionKey: tooltip_term_intact_description
+    Dependencies:
+    - cracks
+    - wear
   - Style: cracks
     TitleKey: tooltip_term_cracks_title
     DescriptionKey: tooltip_term_cracks_description
+    Dependencies:
+    - wear
   - Style: wear
     TitleKey: tooltip_term_wear_title
     DescriptionKey: tooltip_term_wear_description
+    Dependencies: []
   <Width>k__BackingField: 250
   <ShowDelay>k__BackingField: 0.4
-  <Gap>k__BackingField: 8
+  <Stagger>k__BackingField: 0.2
+  <Gap>k__BackingField: 11
   <ScreenPadding>k__BackingField: 12

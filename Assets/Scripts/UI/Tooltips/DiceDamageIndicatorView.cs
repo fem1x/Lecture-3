@@ -30,8 +30,14 @@ namespace _Scripts.UI.Tooltips
         private Vector3 _restScale;
         private bool _showing;
         private int _lastDamage = int.MinValue;
+        [Header("SFX")]
+        [SerializeField] private string _openSfx = "TooltipOpen";
+        [SerializeField] private string _closeSfx = "TooltipClose";
+
+        private ISfxPlayer _sfxPlayer;
 
         public bool IsShowing => _showing;
+        public void InitializeSfx(ISfxPlayer sfxPlayer) => _sfxPlayer = sfxPlayer;
         public Vector2 MaximumSize => Vector2.Scale(((RectTransform)transform).rect.size,
             (Vector2)_restScale) * Mathf.Max(1f, _damagePopScale);
 
@@ -71,6 +77,7 @@ namespace _Scripts.UI.Tooltips
         {
             if (_showing == visible) return;
             _showing = visible;
+            _sfxPlayer.PlayUI(visible ? _openSfx : _closeSfx, (RectTransform)transform);
             if (!visible)
             {
                 _popAfterShow = false;

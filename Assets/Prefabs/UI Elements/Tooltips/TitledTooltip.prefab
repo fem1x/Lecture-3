@@ -577,6 +577,8 @@ MonoBehaviour:
   _hideScaleEase: 5
   _hideSlideEase: 8
   _hideFadeEase: 5
+  _openSfx: TooltipOpen
+  _closeSfx: TooltipClose
 --- !u!225 &7818079974194006117
 CanvasGroup:
   m_ObjectHideFlags: 0

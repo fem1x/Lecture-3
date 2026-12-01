@@ -657,7 +657,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103232
-    m_Localized: "\u6CA1\u6709\u88C2\u7EB9\u548C\u78E8\u635F\u3002"
+    m_Localized: "\u6CA1\u6709<style=cracks>\u88C2\u7EB9</style>\u548C<style=wear>\u78E8\u635F</style>\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103233
@@ -665,7 +665,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103234
-    m_Localized: "\u9AB0\u5B50\u6253\u51FA\u65F6\u83B7\u5F971\u9053\u88C2\u7EB9\u3002\u7D2F\u8BA13\u9053\u88C2\u7EB9\u540E\uFF0C\u83B7\u5F97+1\u78E8\u635F\u3002"
+    m_Localized: "\u9AB0\u5B50\u6253\u51FA\u65F6\u83B7\u5F971\u9053<style=cracks>\u88C2\u7EB9</style>\u3002\u7D2F\u8BA13\u9053<style=cracks>\u88C2\u7EB9</style>\u540E\uFF0C\u83B7\u5F97<style=wear>+1\u78E8\u635F</style>\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103235
@@ -673,7 +673,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103236
-    m_Localized: "\u6BCF\u70B9\u78E8\u635F\u4F7F\u6240\u6709\u9762\u7684\u70B9\u6570\u964D\u4F4E1\u3002"
+    m_Localized: "\u6BCF\u70B9<style=wear>\u78E8\u635F</style>\u4F7F\u6240\u6709\u9762\u7684\u70B9\u6570\u964D\u4F4E1\u3002"
     m_Metadata:
       m_Items: []
   references:
