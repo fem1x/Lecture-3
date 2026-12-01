@@ -1,5 +1,6 @@
 using System.Threading;
 using _Scripts.UI;
+using _Scripts.UI.Tooltips;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using TMPro;
@@ -22,6 +23,7 @@ namespace _Scripts.Charms
         [SerializeField] private CanvasGroup _containerCanvasGroup;
         [SerializeField] private TextRevealView _nameReveal;
         [SerializeField] private TextRevealView _descriptionReveal;
+        [SerializeField] private BasicTooltipView _termTooltips;
 
         [Header("UI Elements")]
         [SerializeField] private TMP_Text _nameText;
@@ -55,7 +57,11 @@ namespace _Scripts.Charms
         private ISfxPlayer _sfxPlayer;
 
         [Inject]
-        public void Construct(ISfxPlayer sfxPlayer) => _sfxPlayer = sfxPlayer;
+        public void Construct(ISfxPlayer sfxPlayer)
+        {
+            _sfxPlayer = sfxPlayer;
+            _termTooltips.Construct(sfxPlayer);
+        }
 
         private Sequence _sequence;
         private Tween _nameTween;
@@ -81,6 +87,7 @@ namespace _Scripts.Charms
         private void OnDisable()
         {
             _backdropButton.onClick.RemoveListener(HandleCloseClicked);
+            _termTooltips.HideExternalTerms();
             StopAnimation();
             SetHidden();
         }
@@ -90,6 +97,7 @@ namespace _Scripts.Charms
         {
             ct.ThrowIfCancellationRequested();
             StopAnimation();
+            _termTooltips.HideExternalTerms();
             if (_isHidden) _sfxPlayer.PlayUI("CharmCardOpen", (RectTransform)transform);
             _nameText.text = config.Name.GetLocalizedString();
             _descriptionText.text = config.GetDescription();
@@ -117,7 +125,12 @@ namespace _Scripts.Charms
             _sequence.Insert(_containerShowDelay, _containerCanvasGroup.DOFade(1f, _containerShowDuration).SetEase(_containerFadeShowEase).SetLink(gameObject));
             _sequence.Insert(_iconShowDelay, _iconImage.rectTransform.DOScale(_iconScale, _iconShowDuration).SetEase(_iconShowEase).SetLink(gameObject));
             _sequence.InsertCallback(_nameShowDelay, () => { _nameStarted = true; _nameTween = _nameReveal.Show(); });
-            _sequence.InsertCallback(_descriptionShowDelay, () => { _descriptionStarted = true; _descriptionTween = _descriptionReveal.Show(); });
+            _sequence.InsertCallback(_descriptionShowDelay, () =>
+            {
+                _descriptionStarted = true;
+                _descriptionTween = _descriptionReveal.Show();
+                _termTooltips.ShowExternalTerms(_descriptionText.text);
+            });
             await UniTask.Yield(PlayerLoopTiming.Update, ct);
         }
 
@@ -127,6 +140,7 @@ namespace _Scripts.Charms
             if (_isHidden) return;
 
             StopAnimation();
+            _termTooltips.HideExternalTerms();
             _sfxPlayer.PlayUI("WindowCloseWhoosh", (RectTransform)transform);
             _canvasGroup.interactable = false;
             if (_nameStarted) _nameTween = _nameReveal.Hide();

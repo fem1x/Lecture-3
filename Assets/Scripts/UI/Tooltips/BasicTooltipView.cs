@@ -29,6 +29,7 @@ namespace _Scripts.UI.Tooltips
         [SerializeField] private RectTransform _arrow;
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private TooltipTermsConfig _termsConfig;
+        [SerializeField] private RectTransform _externalTermAnchor;
 
         [Header("Show Animation")]
         [SerializeField, Min(0f)] private float _showDuration = 0.22f;
@@ -131,6 +132,23 @@ namespace _Scripts.UI.Tooltips
         {
             if (_canvasGroup.blocksRaycasts && eventData.button == PointerEventData.InputButton.Left)
                 DismissRequested?.Invoke();
+        }
+
+        public void ShowExternalTerms(string text)
+        {
+            _isShowing = true;
+            UpdateTerms(text);
+        }
+
+        public void HideExternalTerms()
+        {
+            _isShowing = false;
+            CancelTermShow();
+            foreach (var view in _termViews)
+            {
+                if (view._isShowing) view.Hide();
+                else view.HideImmediately();
+            }
         }
 
         public void SetContent(string text, Vector2 direction)
@@ -282,7 +300,10 @@ namespace _Scripts.UI.Tooltips
 
             while (_termViews.Count < _activeTerms.Count)
             {
-                var view = Instantiate(_termsConfig.Prefab, transform.parent);
+                var parent = _externalTermAnchor != null
+                    ? _externalTermAnchor.GetComponentInParent<Canvas>().rootCanvas.transform
+                    : transform.parent;
+                var view = Instantiate(_termsConfig.Prefab, parent);
                 view.Construct(_sfxPlayer);
                 view._isTermTooltip = true;
                 view.GetComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
@@ -355,7 +376,7 @@ namespace _Scripts.UI.Tooltips
 
         private void PositionTermViews()
         {
-            var parent = (RectTransform)transform.parent;
+            var parent = (RectTransform)_termViews[0].transform.parent;
             var canvas = parent.GetComponent<Canvas>();
             var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, Vector2.zero, camera, out var screenMin);
@@ -364,7 +385,7 @@ namespace _Scripts.UI.Tooltips
             screenMin += Vector2.one * padding;
             screenMax -= Vector2.one * padding;
 
-            var main = (RectTransform)transform;
+            var main = _externalTermAnchor != null ? _externalTermAnchor : (RectTransform)transform;
             main.GetWorldCorners(_corners);
             var mainMin = (Vector2)parent.InverseTransformPoint(_corners[0]);
             var mainMax = (Vector2)parent.InverseTransformPoint(_corners[2]);
@@ -390,7 +411,13 @@ namespace _Scripts.UI.Tooltips
             float top;
             Vector2 termDirection;
 
-            if (belowFits || aboveFits)
+            if (_externalTermAnchor != null)
+            {
+                x = left;
+                top = Mathf.Clamp((mainMin.y + mainMax.y + height) * 0.5f, Mathf.Min(screenMax.y, screenMin.y + height), screenMax.y);
+                termDirection = Vector2.left;
+            }
+            else if (belowFits || aboveFits)
             {
                 x = Mathf.Clamp((mainMin.x + mainMax.x - width) * 0.5f,
                     screenMin.x, Mathf.Max(screenMin.x, screenMax.x - width));

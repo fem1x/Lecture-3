@@ -414,6 +414,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7682012055367580817}
+  - {fileID: 7000000000000000101}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -536,6 +537,7 @@ MonoBehaviour:
   _containerCanvasGroup: {fileID: 7000000000000000001}
   _nameReveal: {fileID: 7000000000000000002}
   _descriptionReveal: {fileID: 7000000000000000003}
+  _termTooltips: {fileID: 7000000000000000103}
   _nameText: {fileID: 2438775136575811346}
   _descriptionText: {fileID: 5241925001092002271}
   _iconImage: {fileID: 379982594825086765}
@@ -1030,3 +1032,81 @@ MonoBehaviour:
   _startScale: 0.25
   _characterEase: 27
   _typeSfx: TextTypeLite
+--- !u!1 &7000000000000000100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7000000000000000101}
+  - component: {fileID: 7000000000000000102}
+  - component: {fileID: 7000000000000000103}
+  m_Layer: 5
+  m_Name: Term Tooltips
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7000000000000000101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000000000000100}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 101651704809273762}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &7000000000000000102
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000000000000100}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &7000000000000000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000000000000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d1ebe5b600471996d7bc108381d6a5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Game::_Scripts.UI.Tooltips.BasicTooltipView
+  _content: {fileID: 5241925001092002271}
+  _title: {fileID: 0}
+  _titleReveal: {fileID: 0}
+  _textReveal: {fileID: 0}
+  _arrow: {fileID: 0}
+  _canvasGroup: {fileID: 7000000000000000102}
+  _termsConfig: {fileID: 11400000, guid: d3c84a1f2c29409bb3af235c41abcc20, type: 2}
+  _externalTermAnchor: {fileID: 5868587206394866895}
+  _showDuration: 0.22
+  _showSlideEase: 6
+  _showFadeEase: 6
+  _hideDuration: 0.14
+  _hideScaleEase: 5
+  _hideSlideEase: 5
+  _hideFadeEase: 5
+  _openSfx: TooltipOpen
+  _closeSfx: TooltipClose

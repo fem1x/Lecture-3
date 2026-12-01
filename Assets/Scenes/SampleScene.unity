@@ -38310,10 +38310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f89eeb1f2ca1467da657577bf531aa35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.Charms.InitialCharmsSetup
-  _initialCharms:
-  - {fileID: 11400000, guid: 2a301ea3391928d438bda26d75315ad0, type: 2}
-  - {fileID: 11400000, guid: cde4ca64f2c6c984fa9d4048e76a89be, type: 2}
-  - {fileID: 11400000, guid: 195ba675ea333384ba94f38ae8498c6e, type: 2}
+  _initialCharms: []
   _slotsContainer: {fileID: 5010807627678007663}
 --- !u!114 &8892290245594086095
 MonoBehaviour:
@@ -38327,7 +38324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a3d4bbfa0cb4801b74e98c312f9017a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.Managers.StartGameImmediatelySettings
-  _startImmediatelyInGameState: 1
+  _startImmediatelyInGameState: 0
 --- !u!114 &8899864740757615839
 MonoBehaviour:
   m_ObjectHideFlags: 0
