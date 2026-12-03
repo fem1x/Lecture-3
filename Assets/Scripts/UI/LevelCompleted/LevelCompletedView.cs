@@ -24,13 +24,16 @@ public class LevelCompletedView : MonoBehaviour
     private LevelFlowController _levelFlowController;
     private MapService _mapService;
     private ISfxPlayer _sfxPlayer;
+    private GameStateManager _gameStateManager;
 
     [Inject]
-    public void Construct(LevelFlowController levelFlowController, MapService mapService, ISfxPlayer sfxPlayer)
+    public void Construct(LevelFlowController levelFlowController, MapService mapService, ISfxPlayer sfxPlayer,
+        GameStateManager gameStateManager)
     {
         _levelFlowController = levelFlowController;
         _mapService = mapService;
         _sfxPlayer = sfxPlayer;
+        _gameStateManager = gameStateManager;
     }
     #endregion
 
@@ -42,6 +45,7 @@ public class LevelCompletedView : MonoBehaviour
     private void OnEnable()
     {
         _levelFlowController.OnLevelCompleted += HandleLevelCompleted;
+        _gameStateManager.StateChanged += HandleGameStateChanged;
         _rewardsView.OnWorkshopRequested += HandleWorkshopRequested;
         _workshopView.OnNextLevelRequested += HandleNextLevelRequested;
     }
@@ -49,6 +53,7 @@ public class LevelCompletedView : MonoBehaviour
     private void OnDisable()
     {
         _levelFlowController.OnLevelCompleted -= HandleLevelCompleted;
+        _gameStateManager.StateChanged -= HandleGameStateChanged;
         _rewardsView.OnWorkshopRequested -= HandleWorkshopRequested;
         _workshopView.OnNextLevelRequested -= HandleNextLevelRequested;
         _workshopOpening?.Cancel();
@@ -62,6 +67,14 @@ public class LevelCompletedView : MonoBehaviour
 
     private void HandleWorkshopRequested() => SwitchToWorkshopAsync().Forget();
     private void HandleNextLevelRequested() => CompleteAndHideAsync().Forget();
+
+    private void HandleGameStateChanged(GameState state)
+    {
+        if (state != GameState.MainMenu) return;
+
+        _workshopOpening?.Cancel();
+        HideInstant();
+    }
 
     private async UniTaskVoid ShowFlowAsync()
     {

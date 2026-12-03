@@ -150,10 +150,11 @@ namespace _Scripts.UI
 
         public void HideInstant()
         {
+            ResetVisit();
             _isVisitOpen = false;
-            HidePanelTooltips();
             _upgradeRopeButton.gameObject.SetActive(false);
             _slidingPanel.HideInstant();
+            _sequenceController.HideMainInstant();
             _sequenceController.HideUpgradeInstant();
         }
 
