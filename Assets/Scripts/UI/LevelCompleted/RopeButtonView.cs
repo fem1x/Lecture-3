@@ -3,9 +3,13 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
+using VContainer;
 
 namespace _Scripts.UI.Workshop
 {
@@ -18,6 +22,14 @@ namespace _Scripts.UI.Workshop
         [SerializeField] private RectTransform _buttonRect;
         [SerializeField] private Button _button;
         [SerializeField] private Image _segmentPrefab;
+
+        [Header("Mode Indicator")]
+        [SerializeField] private RectTransform _arrow;
+        [SerializeField] private TMP_Text _label;
+        [SerializeField] private TextRevealView _labelReveal;
+        [SerializeField, Min(0)] private int _arrowFullTurns = 2;
+        [SerializeField, Min(0f)] private float _arrowDuration = 0.45f;
+        [SerializeField] private Ease _arrowEase = Ease.OutCubic;
 
         [Header("Rope Layout")]
         [SerializeField, Min(2)] private int _nodeCount = 16;
@@ -52,6 +64,12 @@ namespace _Scripts.UI.Workshop
         [SerializeField] private Ease _retractEase = Ease.InCubic;
         [SerializeField, Min(0f), Tooltip("Seconds to wait after retraction before deactivating the rope.")]
         private float _retractHideDelay = 0.25f;
+
+        [Header("Chain Sound")]
+        [SerializeField, Min(0f), Tooltip("Minimum relative speed between neighboring chain nodes, in UI units per second.")]
+        private float _chainSoundMinRelativeSpeed = 80f;
+        [SerializeField, Min(0f), Tooltip("Minimum time between chain sounds, in seconds.")]
+        private float _chainSoundInterval = 0.65f;
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         public event Action OnPulled;
 
@@ -71,10 +89,23 @@ namespace _Scripts.UI.Workshop
         private Vector2 _dragTarget;
         private Vector2 _dragVelocity;
         private Vector2 _dragSmoothVelocity;
+        private readonly LocalizedString _upgradeLabel = new("String Table", "workshop_face_tempering_button");
+        private readonly LocalizedString _backLabel = new("String Table", "main_menu_back");
+        private Quaternion _arrowRestRotation;
+        private float _arrowAngle;
+        private bool _isUpgradeMode;
+        private Tween _arrowTween;
+        private Tween _labelTween;
+        private ISfxPlayer _sfxPlayer;
+        private float _nextChainSoundTime;
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+        [Inject]
+        public void Construct(ISfxPlayer sfxPlayer) => _sfxPlayer = sfxPlayer;
+
         private void Awake()
         {
             _anchorStartPosition = _anchor.anchoredPosition;
+            _arrowRestRotation = _arrow.localRotation;
             BuildSegments();
             CollapseToAnchor();
         }
@@ -82,6 +113,7 @@ namespace _Scripts.UI.Workshop
         private void OnEnable()
         {
             _button.onClick.AddListener(HandleButtonClick);
+            LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
             _lastRootPos = _segmentsRoot.anchoredPosition;
             _lastRootWorldPos = _segmentsRoot.position;
         }
@@ -89,6 +121,9 @@ namespace _Scripts.UI.Workshop
         private void OnDisable()
         {
             _button.onClick.RemoveListener(HandleButtonClick);
+            LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+            _arrowTween?.Kill();
+            _labelTween?.Kill();
             CancelRetraction();
             EndDrag();
         }
@@ -116,6 +151,26 @@ namespace _Scripts.UI.Workshop
 
             StepVerlet(dt, rootDelta);
             SyncVisuals();
+            PlayChainMovementSound(dt);
+        }
+
+        private void PlayChainMovementSound(float dt)
+        {
+            if (Time.unscaledTime < _nextChainSoundTime) return;
+
+            var minDisplacement = _chainSoundMinRelativeSpeed * dt;
+            var minDisplacementSquared = minDisplacement * minDisplacement;
+            for (var i = 0; i < _nodeCount - 1; i++)
+            {
+                var firstMovement = _currentPositions[i] - _previousPositions[i];
+                var secondMovement = _currentPositions[i + 1] - _previousPositions[i + 1];
+                if ((secondMovement - firstMovement).sqrMagnitude <= minDisplacementSquared)
+                    continue;
+
+                _sfxPlayer.PlayUI("RopeChain", _segments[i]);
+                _nextChainSoundTime = Time.unscaledTime + _chainSoundInterval;
+                return;
+            }
         }
 
         private bool CanPreviewRope => Application.isPlaying && isActiveAndEnabled && !_isRetracting;
@@ -197,6 +252,44 @@ namespace _Scripts.UI.Workshop
                 }
                 retraction.Dispose();
             }
+        }
+
+        public void SetUpgradeMode(bool isUpgradeMode, bool animate)
+        {
+            _isUpgradeMode = isUpgradeMode;
+            _arrowTween?.Kill();
+            _labelTween?.Kill();
+            var targetAngle = isUpgradeMode ? -(360f * _arrowFullTurns + 180f) : 0f;
+            if (!animate)
+            {
+                SetArrowAngle(targetAngle);
+                _labelReveal.Restore();
+                UpdateLabel();
+                return;
+            }
+
+            _arrowTween = DOVirtual.Float(_arrowAngle, targetAngle, _arrowDuration, SetArrowAngle)
+                .SetEase(_arrowEase).SetUpdate(true).SetLink(gameObject);
+            _labelTween = _labelReveal.Hide().OnComplete(() =>
+            {
+                UpdateLabel();
+                _labelTween = _labelReveal.Show();
+            });
+        }
+
+        private void SetArrowAngle(float angle)
+        {
+            _arrowAngle = angle;
+            _arrow.localRotation = _arrowRestRotation * Quaternion.Euler(0f, 0f, angle);
+        }
+
+        private void UpdateLabel() => _label.text = (_isUpgradeMode ? _backLabel : _upgradeLabel).GetLocalizedString();
+
+        private void HandleLocaleChanged(Locale locale)
+        {
+            _labelTween?.Kill();
+            _labelReveal.Restore();
+            UpdateLabel();
         }
 
         private void CancelRetraction()

@@ -1,5 +1,7 @@
 using _Scripts.Charms;
+using _Scripts.UI.Tooltips;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
@@ -12,6 +14,8 @@ namespace _Scripts.UI.Charms
     public class CharmScrapView : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+        [SerializeField] private TMP_Text _rewardText;
+
         [Header("Highlight")]
         [SerializeField] private Color _dragTint = new(1f, 0.72f, 0.35f);
         [SerializeField] private Color _hoverTint = new(1f, 0.52f, 0.15f);
@@ -56,9 +60,11 @@ namespace _Scripts.UI.Charms
         private CharmDragState _dragState;
         private ISfxPlayer _sfxPlayer;
         private Image _image;
+        private BasicTooltipTrigger _tooltip;
         private Color _restColor;
         private Vector3 _restScale;
         private bool _isHovered;
+        private bool _rewardUpdatePending;
         private Tween _highlightTween;
         private Sequence _impactTween;
         private GameObject _fragmentRoot;
@@ -71,9 +77,16 @@ namespace _Scripts.UI.Charms
             _dragState = dragState;
             _sfxPlayer = sfxPlayer;
             _dragState.OnDragChanged += HandleDragChanged;
+            _conveyorService.OnScrapRewardChanged += HandleRewardChanged;
+            RefreshReward();
         }
 
-        private void Awake() => _image = GetComponent<Image>();
+        private void Awake()
+        {
+            _image = GetComponent<Image>();
+            _tooltip = GetComponent<BasicTooltipTrigger>();
+            _tooltip.TextFormatter = text => text.Replace("{reward}", _conveyorService.ScrapReward.ToString());
+        }
 
         private void OnEnable()
         {
@@ -85,6 +98,11 @@ namespace _Scripts.UI.Charms
         {
             _highlightTween?.Kill();
             _impactTween?.Kill();
+            if (_rewardUpdatePending)
+            {
+                _rewardUpdatePending = false;
+                RefreshReward();
+            }
             ClearFragments();
             _isHovered = false;
             _image.color = _restColor;
@@ -95,6 +113,22 @@ namespace _Scripts.UI.Charms
         {
             if (_dragState != null)
                 _dragState.OnDragChanged -= HandleDragChanged;
+            if (_conveyorService != null)
+                _conveyorService.OnScrapRewardChanged -= HandleRewardChanged;
+        }
+
+        private void HandleRewardChanged()
+        {
+            if (!_rewardUpdatePending)
+                RefreshReward();
+        }
+
+        private void RefreshReward() => _rewardText.text = $"+{_conveyorService.ScrapReward}";
+
+        private void RevealScrapReward()
+        {
+            _rewardUpdatePending = false;
+            RefreshReward();
         }
 
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
@@ -130,7 +164,12 @@ namespace _Scripts.UI.Charms
             if (!eventData.pointerDrag.TryGetComponent<CharmDragView>(out var dragView)) return;
             if (!dragView.IsDraggedBy(eventData.pointerId)) return;
 
-            if (!_conveyorService.TryScrap(dragView.GeneralView.Config)) return;
+            _rewardUpdatePending = true;
+            if (!_conveyorService.TryScrap(dragView.GeneralView.Config))
+            {
+                _rewardUpdatePending = false;
+                return;
+            }
 
             _sfxPlayer.PlayUI("CharmScrapPull", (RectTransform)dragView.transform);
             var target = _image.rectTransform.TransformPoint(_image.rectTransform.rect.center);
@@ -158,6 +197,7 @@ namespace _Scripts.UI.Charms
 
             var flashDuration = _impactDuration * 0.2f;
             _impactTween = DOTween.Sequence()
+                .InsertCallback(_pullDuration, RevealScrapReward)
                 .InsertCallback(_pullDuration, () => _sfxPlayer.PlayUI("CharmShatter", _image.rectTransform))
                 .Insert(_pullDuration, _image.DOColor(WithRestAlpha(_impactTint), flashDuration))
                 .Insert(_pullDuration + flashDuration, _image.DOColor(_restColor, _impactDuration - flashDuration))

@@ -6064,7 +6064,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -124.41955}
-  m_SizeDelta: {x: 173.1829, y: 142.0091}
+  m_SizeDelta: {x: 189.6155, y: 142.0091}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1431755844
 MonoBehaviour:
@@ -7421,10 +7421,10 @@ RectTransform:
   - {fileID: 2054860574}
   m_Father: {fileID: 1431755843}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 139.6929, y: 112.0765}
+  m_SizeDelta: {x: -34.3071, y: -29.9235}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1694647728
 MonoBehaviour:
@@ -8190,6 +8190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c478fb2dfb84af4b196f4be057b31ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.UI.Charms.CharmScrapView
+  _rewardText: {fileID: 1738118355}
   _dragTint: {r: 0.50980395, g: 0.10980393, b: 0.20784315, a: 1}
   _hoverTint: {r: 0.6037736, g: 0.15663938, b: 0.26593882, a: 1}
   _pullDuration: 0.8
@@ -10009,6 +10010,12 @@ MonoBehaviour:
   _buttonRect: {fileID: 1431755843}
   _button: {fileID: 1694647728}
   _segmentPrefab: {fileID: 8445291980991249535, guid: 7385e5981a15c234cb43c1478c63ac1c, type: 3}
+  _arrow: {fileID: 996421967}
+  _label: {fileID: 2054860577}
+  _labelReveal: {fileID: 2054860579}
+  _arrowFullTurns: 2
+  _arrowDuration: 0.8
+  _arrowEase: 15
   _nodeCount: 16
   _segmentLength: 52
   _segmentWidth: 13
@@ -10028,6 +10035,8 @@ MonoBehaviour:
   _retractDistance: 500
   _retractEase: 26
   _retractHideDelay: 0.8
+  _chainSoundMinRelativeSpeed: 140
+  _chainSoundInterval: 0.5
 --- !u!1001 &1864363057
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10847,6 +10856,7 @@ GameObject:
   - component: {fileID: 2054860577}
   - component: {fileID: 2054860576}
   - component: {fileID: 2054860575}
+  - component: {fileID: 2054860579}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -10981,7 +10991,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
   m_fontSizeMax: 0
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -11028,6 +11038,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2054860573}
   m_CullTransparentMesh: 1
+--- !u!114 &2054860579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054860573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc999df181c447e5baf5ad04b6406856, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::_Scripts.UI.TextRevealView
+  _text: {fileID: 2054860577}
+  _showTiming: 1
+  _charactersPerSecond: 25
+  _showDuration: 0.66
+  _showEase: 12
+  _hideDuration: 0.15
+  _hideEase: 8
+  _characterDurationFraction: 0.2
+  _riseInGlyphHeights: 0.35
+  _startScale: 0.25
+  _characterEase: 27
+  _typeSfx: TextType
 --- !u!1001 &2098947164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29550,11 +29584,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::_Scripts.UI.ButtonScaleView
   _button: {fileID: 3395555208805525664}
   _selectable: {fileID: 0}
-  _insideLayoutGroup: 0
+  _insideLayoutGroup: 1
   _hoverScale: 1.08
   _pressedScale: 0.92
   _squashAmount: 0.08
-  _pressDipY: 4
+  _pressDipY: 0
   _hoverTiltZ: 0
   _pressTiltZ: 0
   _hoverDuration: 0.15
@@ -38317,6 +38351,7 @@ MonoBehaviour:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects:
+  - {fileID: 1863023898}
   - {fileID: 8900000000000000001}
   - {fileID: 359502340}
   - {fileID: 9065641793903254921}
@@ -38400,7 +38435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a3d4bbfa0cb4801b74e98c312f9017a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.Managers.StartGameImmediatelySettings
-  _startImmediatelyInGameState: 0
+  _startImmediatelyInGameState: 1
 --- !u!114 &8899864740757615839
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13353517863403520
-    m_Localized: "\uBD80\uC801\uC744 \uC5EC\uAE30\uB85C \uB4DC\uB798\uADF8\uD558\uC138\uC694: <nobr>+3 <color=#FFB28D><sprite name=\"repair_token\" tint=1></color></nobr>. \uCEE8\uBCA0\uC774\uC5B4\uAC00 \uB2EB\uD799\uB2C8\uB2E4."
+    m_Localized: "\uBD80\uC801\uC744 \uC5EC\uAE30\uB85C \uB4DC\uB798\uADF8\uD558\uC138\uC694: <nobr>+{reward} <color=#FFB28D><sprite name=\"repair_token\" tint=1></color></nobr>. \uCEE8\uBCA0\uC774\uC5B4\uAC00 \uB2EB\uD799\uB2C8\uB2E4.\n\uBCF4\uC0C1\uC774 \uB9E4\uBC88 <nobr>1 <color=#FFB28D><sprite name=\"repair_token\" tint=1></color></nobr>\uC529 \uC99D\uAC00\uD569\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000125
@@ -674,6 +674,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15315472219103236
     m_Localized: "<style=wear>\uB9C8\uBAA8</style> 1\uB9C8\uB2E4 \uBAA8\uB4E0 \uBA74\uC758 \uAC12\uC774 1\uC529 \uAC10\uC18C\uD569\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16352946936602624
+    m_Localized: "\uC8FC\uC0AC\uC704 \uBA74\n\uAC15\uD654"
     m_Metadata:
       m_Items: []
   references:

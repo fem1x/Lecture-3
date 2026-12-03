@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13353517863403520
-    m_Localized: "Arrastra aqu\xED un amuleto: <nobr>+3 <color=#FFB28D><sprite name=\"repair_token\" tint=1></color></nobr>. La cinta se cerrar\xE1."
+    m_Localized: "Arrastra aqu\xED un amuleto: <nobr>+{reward} <color=#FFB28D><sprite name=\"repair_token\" tint=1></color></nobr>. La cinta se cerrar\xE1.\nLa recompensa aumenta en <nobr>1 <color=#FFB28D><sprite name=\"repair_token\" tint=1></color></nobr> cada vez."
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000125
@@ -682,6 +682,12 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15315472219103236
     m_Localized: Cada punto de <style=wear>Desgaste</style> reduce en 1 el valor de todas las caras.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16352946936602624
+    m_Localized: 'Temple
+
+      de caras'
     m_Metadata:
       m_Items: []
   references:

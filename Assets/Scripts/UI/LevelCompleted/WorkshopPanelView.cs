@@ -166,6 +166,7 @@ namespace _Scripts.UI
             ct.ThrowIfCancellationRequested();
 
             _upgradeRopeButton.gameObject.SetActive(true);
+            _upgradeRopeButton.SetUpgradeMode(_isUpgradeMode, animate: false);
             _upgradeRopeButton.CollapseToAnchor();
         }
 
@@ -206,6 +207,7 @@ namespace _Scripts.UI
         {
             HidePanelTooltips();
             _isUpgradeMode = !_isUpgradeMode;
+            _upgradeRopeButton.SetUpgradeMode(_isUpgradeMode, animate: true);
 
             try
             {

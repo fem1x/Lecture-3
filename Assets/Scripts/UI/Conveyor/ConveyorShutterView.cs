@@ -17,13 +17,13 @@ namespace _Scripts.UI
         private bool _isClosed = false;
         private RectTransform _rect;
         private float _openY;
+        private bool _hasCachedOpenPosition;
         private Tween _activeTween;
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 
         private void Awake()
         {
-            _rect = (RectTransform)transform;
-            _openY = _rect.anchoredPosition.y;
+            CacheOpenPosition();
         }
         
         private void OnDestroy() => _activeTween?.Kill();
@@ -34,7 +34,7 @@ namespace _Scripts.UI
             _isClosed = false;
             
             _activeTween?.Kill();
-            _activeTween = _rect.DOAnchorPosY(_openY, _openTime).SetEase(_openEase);
+            _activeTween = _rect.DOAnchorPosY(_openY, _openTime).SetEase(_openEase).SetLink(gameObject);
         }
 
         public void Close()
@@ -43,14 +43,24 @@ namespace _Scripts.UI
             _isClosed = true;
             
             _activeTween?.Kill();
-            _activeTween = _rect.DOAnchorPosY(0, _closeTime).SetEase(_closeEase);
+            _activeTween = _rect.DOAnchorPosY(0, _closeTime).SetEase(_closeEase).SetLink(gameObject);
         }
         
         public void InstantClose()
         {
+            CacheOpenPosition();
             _isClosed = true;
             _activeTween?.Kill();
             _rect.anchoredPosition = new Vector2(_rect.anchoredPosition.x, 0);
+        }
+
+        private void CacheOpenPosition()
+        {
+            _rect ??= (RectTransform)transform;
+            if (_hasCachedOpenPosition) return;
+
+            _openY = _rect.anchoredPosition.y;
+            _hasCachedOpenPosition = true;
         }
     }
 }

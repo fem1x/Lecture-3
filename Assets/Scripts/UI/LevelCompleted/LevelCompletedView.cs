@@ -66,7 +66,11 @@ public class LevelCompletedView : MonoBehaviour
     }
 
     private void HandleWorkshopRequested() => SwitchToWorkshopAsync().Forget();
-    private void HandleNextLevelRequested() => CompleteAndHideAsync().Forget();
+    private void HandleNextLevelRequested()
+    {
+        SetPanelInteraction(false);
+        CompleteAndHideAsync().Forget();
+    }
 
     private void HandleGameStateChanged(GameState state)
     {

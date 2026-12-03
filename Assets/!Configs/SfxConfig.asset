@@ -15,6 +15,25 @@ MonoBehaviour:
   <SfxObject>k__BackingField: {fileID: 2273233318674079421, guid: b91177306c5ccec42af47d387b1b49fc, type: 3}
   <GlobalSpatialBlend>k__BackingField: 1
   <Sounds>k__BackingField:
+  - name: RopeChain
+    layers:
+    - clips:
+      - {fileID: 8300000, guid: 8ef622f1d23360f4490334d6c4776459, type: 3}
+      - {fileID: 8300000, guid: 1e0bd999742a88345b2d544a98146c75, type: 3}
+      - {fileID: 8300000, guid: 2a08bf71e2cef8449804cc9641a096db, type: 3}
+      - {fileID: 8300000, guid: 231583cc85ddd064894c3c080c78f667, type: 3}
+      volume: 1
+      pitch: 1
+    volume: 0.65
+    pitch: 0.81
+    pitchRandomize: 0.04
+    is3D: 1
+    useGlobalSpatialBlend: 0
+    customSpatialBlend: 0.75
+    allowOverlap: 1
+    isLooped: 0
+    audioMixer: {fileID: -9158774617749725478, guid: 1470a324304038b4ab0db292ebdfc379, type: 2}
+    source: {fileID: 0}
   - name: DiceLock
     layers:
     - clips:
@@ -891,11 +910,11 @@ MonoBehaviour:
   - name: TooltipOpen
     layers:
     - clips:
-      - {fileID: 8300000, guid: b6f539f7dc384f87b986539ab8972de1, type: 3}
+      - {fileID: 8300000, guid: 72e1f7604126ef74f99ddd9dbc01f38d, type: 3}
       volume: 1
       pitch: 1
-    volume: 0.318
-    pitch: 1.15
+    volume: 0.403
+    pitch: 1.01
     pitchRandomize: 0.09
     is3D: 1
     useGlobalSpatialBlend: 0

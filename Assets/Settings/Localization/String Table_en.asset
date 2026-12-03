@@ -391,7 +391,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13353517863403520
-    m_Localized: 'Drag a charm here: <nobr>+3 <color=#FFB28D><sprite name="repair_token" tint=1></color></nobr>. The conveyor closes.'
+    m_Localized: 'Drag a charm here: <nobr>+{reward} <color=#FFB28D><sprite name="repair_token" tint=1></color></nobr>. The conveyor closes.
+
+      The reward increases by <nobr>1 <color=#FFB28D><sprite name="repair_token" tint=1></color></nobr> each time.'
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000125
@@ -682,6 +684,12 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15315472219103236
     m_Localized: Each <style=wear>Wear</style> reduces the value of every face by 1.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16352946936602624
+    m_Localized: 'Face
+
+      Tempering'
     m_Metadata:
       m_Items: []
   references:

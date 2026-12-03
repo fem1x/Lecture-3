@@ -32,9 +32,14 @@ namespace _Scripts.UI
         private bool _repairModeEnabled;
         private IReadOnlyDiceData _data;
         private DiceRepairService _repairService;
+        private RepairTokensManager _tokensManager;
 
         [Inject]
-        public void Construct(DiceRepairService repairService) => _repairService = repairService;
+        public void Construct(DiceRepairService repairService, RepairTokensManager tokensManager)
+        {
+            _repairService = repairService;
+            _tokensManager = tokensManager;
+        }
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         private void Awake()
         {
@@ -57,6 +62,7 @@ namespace _Scripts.UI
 
             _data.OnDataChanged += RefreshState;
             _data.OnValueChanged += RefreshDiceFace;
+            _tokensManager.OnTokensCountChange += HandleTokensChanged;
 
             RefreshStateInstant();
             _diceImage.sprite = GetFaceSprite(_data.RolledValue);
@@ -74,6 +80,7 @@ namespace _Scripts.UI
 
             _data.OnDataChanged -= RefreshState;
             _data.OnValueChanged -= RefreshDiceFace;
+            _tokensManager.OnTokensCountChange -= HandleTokensChanged;
             _data = null;
         }
 
@@ -86,7 +93,7 @@ namespace _Scripts.UI
 
             var shouldShow = _repairModeEnabled && (_data.IsDamaged || _data.CurrentDurability < _data.MaxDurability);
             _canvasGroup.blocksRaycasts = shouldShow;
-            _repairButton.interactable = shouldShow;
+            _repairButton.interactable = shouldShow && _repairService.CanRepair(_data);
 
             DoFadeTween(shouldShow);
         }
@@ -100,7 +107,7 @@ namespace _Scripts.UI
 
             var shouldShow = _repairModeEnabled && (_data.IsDamaged || _data.CurrentDurability < _data.MaxDurability);
             _canvasGroup.blocksRaycasts = shouldShow;
-            _repairButton.interactable = shouldShow;
+            _repairButton.interactable = shouldShow && _repairService.CanRepair(_data);
             _canvasGroup.alpha = shouldShow ? 1f : 0f;
         }
 
@@ -110,6 +117,9 @@ namespace _Scripts.UI
             _diceImage.sprite = GetFaceSprite(newValue);
         }
 
+        private void HandleTokensChanged(int _) =>
+            _repairButton.interactable = _repairModeEnabled && _repairService.CanRepair(_data);
+
         private void DoFadeTween(bool show)
         {
             var targetAlpha = show ? 1f : 0f;
@@ -117,7 +127,7 @@ namespace _Scripts.UI
             var ease = show ? _easeIn : _easeOut;
 
             _fadeTween?.Kill();
-            _fadeTween = _canvasGroup.DOFade(targetAlpha, duration).SetEase(ease);
+            _fadeTween = _canvasGroup.DOFade(targetAlpha, duration).SetEase(ease).SetLink(gameObject);
         }
 
         private void OnRepairClicked() => _repairService.TryRepair(_data);

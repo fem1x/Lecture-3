@@ -37,14 +37,14 @@ namespace _Scripts.UI
             if (_button == null)
                 _button = GetComponent<Button>();
 
-            _defaultAnchoredPos = _rectTransform.anchoredPosition;
             _defaultZRot = _rectTransform.localEulerAngles.z;
         }
 
         private void OnDisable()
         {
-            _shakeSeq?.Kill();
-            if (_rectTransform == null) return;
+            if (_shakeSeq == null || !_shakeSeq.IsActive()) return;
+
+            _shakeSeq.Kill();
 
             _rectTransform.localRotation = Quaternion.Euler(0f, 0f, _defaultZRot);
             if (!_insideLayoutGroup)
@@ -57,11 +57,15 @@ namespace _Scripts.UI
         {
             if (_button.interactable) return;
 
-            _shakeSeq?.Kill();
-            _rectTransform.localRotation = Quaternion.Euler(0f, 0f, _defaultZRot);
+            if (_shakeSeq != null && _shakeSeq.IsActive())
+            {
+                _shakeSeq.Kill();
+                if (!_insideLayoutGroup)
+                    _rectTransform.anchoredPosition = _defaultAnchoredPos;
+            }
 
-            if (!_insideLayoutGroup)
-                _rectTransform.anchoredPosition = _defaultAnchoredPos;
+            _defaultAnchoredPos = _rectTransform.anchoredPosition;
+            _rectTransform.localRotation = Quaternion.Euler(0f, 0f, _defaultZRot);
 
             _shakeSeq = DOTween.Sequence()
                 .SetUpdate(true)

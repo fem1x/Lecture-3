@@ -11,13 +11,14 @@ namespace _Scripts.Charms
         //Constants
         private const int MaxCharmsCount = 3;
         private const int ReverseCost = 1;
-        private const int ScrapReward = 3;
+        private const int InitialScrapReward = 3;
         
         //Events
         public event Action OnConveyorInitialized;
         public event Action<int> OnConveyorMoved;
         public event Action OnStateChanged;
         public event Action OnChoiceCompleted;
+        public event Action OnScrapRewardChanged;
         public event Action<string, CharmConfigBase, CharmConfigBase> OnChoiceMade;
         
         public int CurrentIndex { get; private set; }
@@ -25,6 +26,7 @@ namespace _Scripts.Charms
         public CharmConfigBase CurrentCharm => Charms[CurrentIndex];
 
         private bool _isChoiceOpen;
+        public int ScrapReward { get; private set; } = InitialScrapReward;
 
         #region DI
         private readonly RepairTokensManager _tokensManager;
@@ -47,6 +49,12 @@ namespace _Scripts.Charms
             
             OnConveyorInitialized?.Invoke();
             OnStateChanged?.Invoke();
+        }
+
+        public void ResetScrapReward()
+        {
+            ScrapReward = InitialScrapReward;
+            OnScrapRewardChanged?.Invoke();
         }
         
         #region Conveyor Movement
@@ -92,7 +100,9 @@ namespace _Scripts.Charms
             if (!_isChoiceOpen || config != CurrentCharm) return false;
 
             _isChoiceOpen = false;
-            _tokensManager.AddTokens(ScrapReward);
+            var reward = ScrapReward++;
+            _tokensManager.AddTokens(reward);
+            OnScrapRewardChanged?.Invoke();
             OnChoiceMade?.Invoke("scrap", config, null);
             OnChoiceCompleted?.Invoke();
             return true;

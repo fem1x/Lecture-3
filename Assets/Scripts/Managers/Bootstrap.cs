@@ -27,6 +27,7 @@ namespace _Scripts.Managers
         private readonly DiceRoller _diceRoller;
         private readonly StartGameImmediatelySettings _startGameSettings;
         private readonly ScreenFadeView _screenFadeView;
+        private readonly CharmsConveyorService _charmsConveyorService;
 
         public event Action OnGameStarted;
 
@@ -43,7 +44,8 @@ namespace _Scripts.Managers
             ScoreManager scoreManager,
             DiceRoller diceRoller,
             StartGameImmediatelySettings startGameSettings,
-            ScreenFadeView screenFadeView)
+            ScreenFadeView screenFadeView,
+            CharmsConveyorService charmsConveyorService)
         {
             _diceSpawner = diceSpawner;
             _diceTableController = diceTableController;
@@ -57,6 +59,7 @@ namespace _Scripts.Managers
             _diceRoller = diceRoller;
             _startGameSettings = startGameSettings;
             _screenFadeView = screenFadeView;
+            _charmsConveyorService = charmsConveyorService;
         }
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         
@@ -78,6 +81,7 @@ namespace _Scripts.Managers
 
         public void StartGame()
         {
+            _charmsConveyorService.ResetScrapReward();
             _gameStateManager.EnterGameState();
             
             _diceRoller.SetCanRoll(false);
