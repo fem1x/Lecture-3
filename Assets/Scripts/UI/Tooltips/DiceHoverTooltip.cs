@@ -13,7 +13,6 @@ namespace _Scripts.UI.Tooltips
         private const float ScreenMargin = 6f;
         private const float UiMargin = 8f;
         private const float EdgeTolerance = 8f;
-        private const float RepositionDistance = 32f;
         private const float OverlapTolerance = 2f;
 
         private readonly Camera _camera;
@@ -219,13 +218,7 @@ namespace _Scripts.UI.Tooltips
 
                 if (recalculate)
                 {
-                    Vector2? previous = placement.Valid ? desiredCenter : null;
-                    if (!TryChoosePosition(bounds, scaledFootprint.size, usableBounds, previous, out var position))
-                    {
-                        view.HideImmediately();
-                        placement.Valid = false;
-                        continue;
-                    }
+                    var position = ChoosePosition(bounds, scaledFootprint.size, usableBounds);
 
                     var origin = position - scaledFootprint.center;
                     var currentCenter = (Vector2)panel.localPosition + scaledFootprint.center;
@@ -280,59 +273,44 @@ namespace _Scripts.UI.Tooltips
             _previousHolderBounds = holderBounds;
         }
 
-        private bool TryChoosePosition(Rect dice, Vector2 size, Rect bounds, Vector2? previous, out Vector2 position)
+        private Vector2 ChoosePosition(Rect dice, Vector2 size, Rect bounds)
         {
             var half = size * 0.5f;
             var best = bounds.center;
             var bestOverlap = float.PositiveInfinity;
-            var bestDistance = float.PositiveInfinity;
-            var bestSide = int.MaxValue;
+            var foundValid = false;
+
             Consider(new Vector2(dice.center.x, dice.yMin - Gap - half.y));
-            Consider(new Vector2(dice.xMax + Gap + half.x, dice.center.y));
-            Consider(new Vector2(dice.xMin - Gap - half.x, dice.center.y));
             Consider(new Vector2(dice.center.x, dice.yMax + Gap + half.y));
-
-            // Keep the current position through small changes in overlap or distance.
-            if (previous is Vector2 current)
-            {
-                var rect = new Rect(current - half, size);
-                var aligned = Mathf.Abs(current.x - dice.center.x) < 0.1f ||
-                              Mathf.Abs(current.y - dice.center.y) < 0.1f;
-                if (aligned && rect.xMin >= bounds.xMin - 0.1f && rect.xMax <= bounds.xMax + 0.1f &&
-                    rect.yMin >= bounds.yMin - 0.1f && rect.yMax <= bounds.yMax + 0.1f &&
-                    !OverlapsUi(rect) && !OverlapsDice(rect) && !OverlapsDamage(rect))
-                {
-                    var overlap = GetOverlap(rect);
-                    var distance = Vector2.Distance(current, dice.center);
-                    var side = rect.yMax <= dice.yMin ? 0 : 1;
-                    if (side == bestSide && overlap <= bestOverlap + Mathf.Min(size.x, size.y) * OverlapTolerance &&
-                        distance <= bestDistance + RepositionDistance)
-                    {
-                        position = current;
-                        return true;
-                    }
-                }
-            }
-
-            position = best;
-            return bestOverlap < float.PositiveInfinity;
+            Consider(new Vector2(dice.xMin - Gap - half.x, dice.center.y));
+            Consider(new Vector2(dice.xMax + Gap + half.x, dice.center.y));
+            return best;
 
             void Consider(Vector2 candidate)
             {
-                var center = candidate;
-                var rect = new Rect(center - half, size);
-                if (rect.xMin < bounds.xMin || rect.xMax > bounds.xMax ||
-                    rect.yMin < bounds.yMin || rect.yMax > bounds.yMax) return;
-                if (OverlapsUi(rect) || OverlapsDice(rect) || OverlapsDamage(rect)) return;
+                if (foundValid) return;
+                var rect = new Rect(candidate - half, size);
+                if (rect.xMin >= bounds.xMin && rect.xMax <= bounds.xMax &&
+                    rect.yMin >= bounds.yMin && rect.yMax <= bounds.yMax &&
+                    !OverlapsUi(rect) && !OverlapsDice(rect) && !OverlapsDamage(rect) && GetOverlap(rect) == 0f)
+                {
+                    best = candidate;
+                    foundValid = true;
+                    return;
+                }
+
+                var center = new Vector2(
+                    size.x <= bounds.width ? Mathf.Clamp(candidate.x, bounds.xMin + half.x, bounds.xMax - half.x) : bounds.center.x,
+                    size.y <= bounds.height ? Mathf.Clamp(candidate.y, bounds.yMin + half.y, bounds.yMax - half.y) : bounds.center.y);
+                rect = new Rect(center - half, size);
                 var overlap = GetOverlap(rect);
-                var side = rect.yMax <= dice.yMin ? 0 : 1;
-                var distance = (center - dice.center).magnitude + (center - candidate).magnitude * 2f;
-                if (overlap > bestOverlap ||
-                    (overlap == bestOverlap && (side > bestSide || (side == bestSide && distance >= bestDistance)))) return;
+                foreach (var uiRect in _blockedUiRects)
+                    overlap += OverlapArea(rect, uiRect);
+                foreach (var damageBounds in _damageIndicatorBounds)
+                    overlap += OverlapArea(rect, damageBounds);
+                if (overlap >= bestOverlap) return;
                 best = center;
                 bestOverlap = overlap;
-                bestSide = side;
-                bestDistance = distance;
             }
         }
 
