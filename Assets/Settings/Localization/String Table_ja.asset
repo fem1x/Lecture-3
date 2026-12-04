@@ -697,6 +697,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
+  - m_Id: 16509703889608704
+    m_Localized: "\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u3092\u9001\u308B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16509703960911872
+    m_Localized: "Steam\u306E\u6700\u65B0\u60C5\u5831\u3092\u53D7\u3051\u53D6\u308B"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

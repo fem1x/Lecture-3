@@ -709,6 +709,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
+  - m_Id: 16509703889608704
+    m_Localized: Share feedback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16509703960911872
+    m_Localized: Get Steam updates
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
