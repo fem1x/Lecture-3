@@ -702,6 +702,11 @@ MonoBehaviour:
     m_Localized: Confirmar
     m_Metadata:
       m_Items: []
+  - m_Id: 16478352339623936
+    m_Localized: '{0} pts.'
+    m_Metadata:
+      m_Items:
+      - rid: 420518586740899946
   references:
     version: 2
     RefIds:
@@ -727,3 +732,4 @@ MonoBehaviour:
         - id: 418204264288288
         - id: 14783402233290752
         - id: 15210682189340672
+        - id: 16478352339623936

@@ -3,6 +3,8 @@ using _Scripts.Dices;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 namespace _Scripts.UI.Tooltips
@@ -32,6 +34,7 @@ namespace _Scripts.UI.Tooltips
         [SerializeField, Min(0f)] private float _moveDuration = 0.24f;
         [SerializeField] private Ease _moveEase = Ease.OutCubic;
 
+        private readonly LocalizedString _bonusFormat = new("String Table", "tooltip_die_bonus_points");
         private readonly Vector3[] _corners = new Vector3[4];
         private Tween _animation;
         private Tween _moveTween;
@@ -144,6 +147,19 @@ namespace _Scripts.UI.Tooltips
             gameObject.SetActive(false);
         }
 
+        private void OnEnable()
+        {
+            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+            if (_lastBonus != int.MinValue) UpdateBonusText();
+        }
+
+        private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+
+        private void OnLocaleChanged(Locale locale)
+        {
+            if (_lastBonus != int.MinValue) UpdateBonusText();
+        }
+
         private void OnDestroy()
         {
             StopMove();
@@ -209,7 +225,10 @@ namespace _Scripts.UI.Tooltips
             var bonus = data.RolledFaceBonus;
             if (_lastBonus == bonus) return;
             _lastBonus = bonus;
-            _bonusText.text = $"{bonus:+0;-0;+0} оч.";
+            UpdateBonusText();
         }
+
+        private void UpdateBonusText() =>
+            _bonusText.text = _bonusFormat.GetLocalizedString(_lastBonus.ToString("+0;-0;+0"));
     }
 }

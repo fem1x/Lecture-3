@@ -575,6 +575,9 @@ PlayerSettings:
   - serializedVersion: 3
     m_BuildTarget: Android
     m_Formats: 03000000i
+  - serializedVersion: 3
+    m_BuildTarget: WebGL
+    m_Formats: 05000000i
   playModeTestRunnerEnabled: 0
   runPlayModeTestAsEditModeTest: 0
   actionOnDotNetUnhandledException: 1
@@ -857,7 +860,7 @@ PlayerSettings:
     QNX: DOTWEEN;DOTWEEN_NOPHYSICS2D
     Standalone: DOTWEEN;UNITASK_DOTWEEN_SUPPORT;DOTWEEN_NOPHYSICS2D
     VisionOS: DOTWEEN;DOTWEEN_NOPHYSICS2D
-    WebGL: DOTWEEN;DOTWEEN_NOPHYSICS2D
+    WebGL: DOTWEEN;UNITASK_DOTWEEN_SUPPORT;DOTWEEN_NOPHYSICS2D
     Windows Store Apps: DOTWEEN;DOTWEEN_NOPHYSICS2D
     XboxOne: DOTWEEN;DOTWEEN_NOPHYSICS2D
     iPhone: DOTWEEN;DOTWEEN_NOPHYSICS2D

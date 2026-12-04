@@ -174,8 +174,8 @@ MonoBehaviour:
       - {fileID: 8300000, guid: ee396b086dda8df4f8c6fca9d456fa3b, type: 3}
       volume: 1
       pitch: 1
-    volume: 0.3
-    pitch: 0.88
+    volume: 0.19
+    pitch: 0.86
     pitchRandomize: 0.1
     is3D: 0
     useGlobalSpatialBlend: 0
@@ -210,8 +210,8 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 0ecf688c9c88dab439b37fcb89c0aded, type: 3}
       volume: 1
       pitch: 1
-    volume: 0.27
-    pitch: 1
+    volume: 0.19
+    pitch: 0.95
     pitchRandomize: 0.1
     is3D: 0
     useGlobalSpatialBlend: 0
@@ -353,7 +353,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 4ebfe9bdcbe7df74185e29e646a67e72, type: 3}
       volume: 1
       pitch: 1
-    volume: 0.241
+    volume: 0.2
     pitch: 1
     pitchRandomize: 0
     is3D: 0

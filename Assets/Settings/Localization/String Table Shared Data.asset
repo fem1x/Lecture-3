@@ -671,6 +671,10 @@ MonoBehaviour:
     m_Key: pause_confirm_action
     m_Metadata:
       m_Items: []
+  - m_Id: 16478352339623936
+    m_Key: tooltip_die_bonus_points
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
