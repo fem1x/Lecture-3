@@ -680,6 +680,18 @@ MonoBehaviour:
     m_Localized: "\u9AB0\u9762\u6DEC\u70BC"
     m_Metadata:
       m_Items: []
+  - m_Id: 16372838461071360
+    m_Localized: "\u91CD\u65B0\u5F00\u59CB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838482042880
+    m_Localized: "\u672C\u5C40\u5C06\u7ED3\u675F\uFF01"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838482042881
+    m_Localized: "\u786E\u8BA4"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

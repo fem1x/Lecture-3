@@ -19,6 +19,7 @@ namespace _Scripts.UI
         [SerializeField] private TextRevealView _title;
         [SerializeField] private StaggeredRevealView _buttonsReveal;
         [SerializeField] private Button _resumeButton;
+        [SerializeField] private Button _restartButton;
         [SerializeField] private Button _settingsButton;
         [SerializeField] private Button _mainMenuButton;
         [SerializeField, Min(0f)] private float _pauseTime = 0.3f;
@@ -27,10 +28,20 @@ namespace _Scripts.UI
         [SerializeField] private Ease _resumeEase = Ease.OutCubic;
 
         [SerializeField] private PauseSettingsTransition _settingsTransition;
+        [SerializeField] private GameObject _confirmation;
+        [SerializeField] private CanvasGroup _confirmationGroup;
+        [SerializeField] private RectTransform _confirmationCard;
+        [SerializeField] private Button _cancelButton;
+        [SerializeField] private Button _confirmButton;
 
         private GameStateManager _gameState;
         private SettingsMenuView _settings;
         private TransitionService _transitionService;
+        private ScreenFadeView _screenFade;
+        private Sequence _confirmationTween;
+        private Vector2 _confirmationPosition;
+        private Button _confirmationSource;
+        private bool _restartSelected;
         private AudioFilterController _audioFilterController;
         private CancellationTokenSource _animation;
         private Tween _timeTween;
@@ -43,19 +54,25 @@ namespace _Scripts.UI
 
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         [Inject]
-        public void Construct(GameStateManager gameState, SettingsMenuView settings, TransitionService transitionService, AudioFilterController audioFilterController)
+        public void Construct(GameStateManager gameState, SettingsMenuView settings, TransitionService transitionService, AudioFilterController audioFilterController, ScreenFadeView screenFade)
         {
             _gameState = gameState;
             _settings = settings;
             _transitionService = transitionService;
+            _screenFade = screenFade;
             _audioFilterController = audioFilterController;
         }
+
+        private void Awake() => _confirmationPosition = _confirmationCard.anchoredPosition;
 
         private void Start()
         {
             _resumeButton.onClick.AddListener(Resume);
+            _restartButton.onClick.AddListener(ConfirmRestart);
+            _cancelButton.onClick.AddListener(CancelConfirmation);
+            _confirmButton.onClick.AddListener(ConfirmLeave);
             _settingsButton.onClick.AddListener(OpenSettings);
-            _mainMenuButton.onClick.AddListener(ReturnToMenu);
+            _mainMenuButton.onClick.AddListener(ConfirmMainMenu);
             _settings.ClosingFromPause += ReturnFromSettings;
             _gameState.StateChanged += OnStateChanged;
         }
@@ -63,8 +80,11 @@ namespace _Scripts.UI
         private void OnDestroy()
         {
             _resumeButton.onClick.RemoveListener(Resume);
+            _restartButton.onClick.RemoveListener(ConfirmRestart);
+            _cancelButton.onClick.RemoveListener(CancelConfirmation);
+            _confirmButton.onClick.RemoveListener(ConfirmLeave);
             _settingsButton.onClick.RemoveListener(OpenSettings);
-            _mainMenuButton.onClick.RemoveListener(ReturnToMenu);
+            _mainMenuButton.onClick.RemoveListener(ConfirmMainMenu);
             _settings.ClosingFromPause -= ReturnFromSettings;
             _gameState.StateChanged -= OnStateChanged;
             ResetPause();
@@ -74,6 +94,12 @@ namespace _Scripts.UI
         public void HandleEscape()
         {
             if (_leaving) return;
+
+            if (_confirmation.activeSelf)
+            {
+                CancelConfirmation();
+                return;
+            }
 
             if (_settingsActive)
             {
@@ -118,7 +144,7 @@ namespace _Scripts.UI
 
         private void Resume()
         {
-            if (!_paused || _settingsActive || _leaving) return;
+            if (!_paused || _settingsActive || _leaving || _confirmation.activeSelf) return;
 
             _paused = false;
             _audioFilterController.ToggleFilter(false);
@@ -144,7 +170,7 @@ namespace _Scripts.UI
 
         private void OpenSettings()
         {
-            if (!_paused || _settingsActive || _leaving) return;
+            if (!_paused || _settingsActive || _leaving || _confirmation.activeSelf) return;
 
             _settingsActive = true;
             MorphSettingsAsync(opening: true).Forget();
@@ -180,14 +206,58 @@ namespace _Scripts.UI
             }
         }
 
-        private void ReturnToMenu()
-        {
-            if (!_paused || _settingsActive || _leaving) return;
+        private void ConfirmRestart() => ShowConfirmation(_restartButton, true);
+        private void ConfirmMainMenu() => ShowConfirmation(_mainMenuButton, false);
 
+        private void ShowConfirmation(Button source, bool restart)
+        {
+            if (!_paused || _settingsActive || _leaving || _confirmation.activeSelf) return;
+            _confirmationSource = source;
+            _restartSelected = restart;
+            _slide.Group.interactable = false;
+            _confirmation.SetActive(true);
+            _confirmationGroup.alpha = 0f;
+            _confirmationGroup.interactable = true;
+            _confirmationCard.anchoredPosition = _confirmationPosition + Vector2.down * 16f;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_cancelButton.gameObject);
+            _confirmationTween?.Kill();
+            _confirmationTween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject)
+                .Join(_confirmationGroup.DOFade(1f, 0.24f).SetEase(Ease.OutQuad).SetLink(gameObject))
+                .Join(_confirmationCard.DOAnchorPos(_confirmationPosition, 0.24f).SetEase(Ease.OutCubic).SetLink(gameObject));
+        }
+
+        private void CancelConfirmation()
+        {
+            if (!_confirmation.activeSelf || !_confirmationGroup.interactable) return;
+            _confirmationGroup.interactable = false;
+            _confirmationTween?.Kill();
+            _confirmationTween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject)
+                .Join(_confirmationGroup.DOFade(0f, 0.16f).SetEase(Ease.InQuad).SetLink(gameObject))
+                .Join(_confirmationCard.DOAnchorPos(_confirmationPosition + Vector2.down * 8f, 0.16f).SetEase(Ease.InQuad).SetLink(gameObject))
+                .OnComplete(() =>
+                {
+                    _confirmation.SetActive(false);
+                    _slide.Group.interactable = true;
+                    if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_confirmationSource.gameObject);
+                });
+        }
+
+        private void ConfirmLeave()
+        {
+            if (!_confirmationGroup.interactable || _leaving) return;
             _leaving = true;
+            _confirmationGroup.interactable = false;
             _timeTween?.Kill();
             Time.timeScale = 0f;
-            _transitionService.TransitionToStateAsync(GameState.MainMenu).Forget();
+            if (_restartSelected) RestartAsync().Forget();
+            else _transitionService.TransitionToStateAsync(GameState.MainMenu).Forget();
+        }
+
+        private async UniTaskVoid RestartAsync()
+        {
+            await _screenFade.FadeInAsync();
+            if (this == null) return;
+            Bootstrap.RestartScene();
         }
 
         private void OnStateChanged(GameState state)
@@ -201,6 +271,9 @@ namespace _Scripts.UI
             if (!_paused && !_leaving && !SettingsMenuView.PauseBlocksGameplayInput &&
                 (_timeTween == null || !_timeTween.IsActive())) return;
 
+            _confirmationTween?.Kill();
+            _confirmation.SetActive(false);
+            _slide.Group.interactable = true;
             _animation?.Cancel();
             _animation?.Dispose();
             _animation = null;
@@ -235,14 +308,14 @@ namespace _Scripts.UI
 
         private void PlayEntrance()
         {
-            _entranceTween = DOTween.Sequence().SetUpdate(true);
+            _entranceTween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
             _entranceTween.Insert(0.12f, _title.Show());
             _buttonsReveal.Show();
         }
 
         private void PlayTitleHide()
         {
-            _entranceTween = DOTween.Sequence().SetUpdate(true).Append(_title.Hide());
+            _entranceTween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject).Append(_title.Hide());
         }
 
         private void ResetEntrance()
@@ -257,7 +330,7 @@ namespace _Scripts.UI
         {
             _timeTween?.Kill();
             _timeTween = DOTween.To(() => Time.timeScale, value => Time.timeScale = value, target, duration)
-                .SetEase(ease).SetUpdate(true);
+                .SetEase(ease).SetUpdate(true).SetLink(gameObject);
         }
     }
 

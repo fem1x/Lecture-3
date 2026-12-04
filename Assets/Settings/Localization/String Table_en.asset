@@ -549,15 +549,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000143
-    m_Localized: STAY
+    m_Localized: Stay
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000144
-    m_Localized: DISCARD
+    m_Localized: Discard
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000145
-    m_Localized: SAVE
+    m_Localized: Save
     m_Metadata:
       m_Items: []
   - m_Id: 13833167742951424
@@ -690,6 +690,18 @@ MonoBehaviour:
     m_Localized: 'Face
 
       Tempering'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838461071360
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838482042880
+    m_Localized: The run will end!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838482042881
+    m_Localized: Confirm
     m_Metadata:
       m_Items: []
   references:

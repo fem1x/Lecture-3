@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using _Scripts.Charms;
 using _Scripts.Configs;
@@ -15,6 +15,8 @@ namespace _Scripts.Managers
     public class Bootstrap : IInitializable, IStartable
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+        private static bool _restartRequested;
+        private bool _restartOnStart;
         private readonly DiceSpawner _diceSpawner;
         private readonly DiceTableController _diceTableController;
         private readonly ISfxPlayer _sfxPlayer;
@@ -67,16 +69,24 @@ namespace _Scripts.Managers
         {
             _sfxPlayer.Initialize();
 
-            if (!_startGameSettings.ShouldStartImmediately)
+            _restartOnStart = _restartRequested;
+            _restartRequested = false;
+            if (!_restartOnStart && !_startGameSettings.ShouldStartImmediately)
                 _gameStateManager.EnterMenuState();
         }
 
         public void Start()
         {
-            if (!_startGameSettings.ShouldStartImmediately) return;
+            if (!_restartOnStart && !_startGameSettings.ShouldStartImmediately) return;
 
             StartGame();
             _screenFadeView.FadeOutAsync().Forget();
+        }
+
+        public static void RestartScene()
+        {
+            _restartRequested = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void StartGame()

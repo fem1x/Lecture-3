@@ -659,6 +659,18 @@ MonoBehaviour:
     m_Key: workshop_face_tempering_button
     m_Metadata:
       m_Items: []
+  - m_Id: 16372838461071360
+    m_Key: pause_restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838482042880
+    m_Key: pause_confirm_end_run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838482042881
+    m_Key: pause_confirm_action
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

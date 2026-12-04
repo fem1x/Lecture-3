@@ -547,15 +547,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000143
-    m_Localized: QUEDARSE
+    m_Localized: Quedarse
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000144
-    m_Localized: DESCARTAR
+    m_Localized: Descartar
     m_Metadata:
       m_Items: []
   - m_Id: 13400000000000145
-    m_Localized: GUARDAR
+    m_Localized: Guardar
     m_Metadata:
       m_Items: []
   - m_Id: 13833167742951424
@@ -688,6 +688,18 @@ MonoBehaviour:
     m_Localized: 'Temple
 
       de caras'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838461071360
+    m_Localized: Reiniciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838482042880
+    m_Localized: "\xA1La partida terminar\xE1!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16372838482042881
+    m_Localized: Confirmar
     m_Metadata:
       m_Items: []
   references:

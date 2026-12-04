@@ -153,6 +153,8 @@ namespace _Scripts.UI.MainMenu
 
         private void SetMistAlpha(float alpha)
         {
+            if (_mistRenderer == null) return;
+
             if (_mistProperties == null)
             {
                 _mistProperties = new MaterialPropertyBlock();
