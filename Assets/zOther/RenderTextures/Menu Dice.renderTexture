@@ -12,7 +12,7 @@ RenderTexture:
     Hash: 00000000000000000000000000000000
   m_IsAlphaChannelOptional: 0
   serializedVersion: 6
-  m_Width: 900
+  m_Width: 1422
   m_Height: 800
   m_AntiAliasing: 4
   m_MipCount: -1

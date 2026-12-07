@@ -219,6 +219,11 @@ namespace _Scripts.UI.Tooltips
                 if (recalculate)
                 {
                     var position = ChoosePosition(bounds, scaledFootprint.size, usableBounds);
+                    if (placement.Valid && view.IsShowing && !outside &&
+                        GetPlacementOverlap(desiredRect) <= GetPlacementOverlap(
+                            new Rect(position - scaledFootprint.size * 0.5f, scaledFootprint.size)) +
+                        Mathf.Min(scaledFootprint.size.x, scaledFootprint.size.y) * OverlapTolerance)
+                        position = desiredCenter;
 
                     var origin = position - scaledFootprint.center;
                     var currentCenter = (Vector2)panel.localPosition + scaledFootprint.center;
@@ -239,8 +244,8 @@ namespace _Scripts.UI.Tooltips
                 var target = bounds.center - (Vector2)panel.localPosition;
                 view.PointAt(new Vector2(target.x / scale.x, target.y / scale.y), body);
                 view.SetVisible(true);
-                var actualCenter = (Vector2)panel.localPosition + scaledFootprint.center;
-                _placedTooltips.Add(new Rect(actualCenter - scaledFootprint.size * 0.5f, scaledFootprint.size));
+                var targetCenter = view.LayoutPosition + scaledFootprint.center;
+                _placedTooltips.Add(new Rect(targetCenter - scaledFootprint.size * 0.5f, scaledFootprint.size));
             }
         }
 
@@ -342,6 +347,16 @@ namespace _Scripts.UI.Tooltips
                 overlap += OverlapArea(rect, diceBounds) * 2f;
             foreach (var tooltipBounds in _placedTooltips)
                 overlap += OverlapArea(rect, tooltipBounds);
+            return overlap;
+        }
+
+        private float GetPlacementOverlap(Rect rect)
+        {
+            var overlap = GetOverlap(rect);
+            foreach (var uiRect in _blockedUiRects)
+                overlap += OverlapArea(rect, uiRect);
+            foreach (var damageBounds in _damageIndicatorBounds)
+                overlap += OverlapArea(rect, damageBounds);
             return overlap;
         }
 

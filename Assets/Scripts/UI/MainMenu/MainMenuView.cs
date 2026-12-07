@@ -20,6 +20,7 @@ namespace _Scripts.UI.MainMenu
         [SerializeField] private Button _exitButton;
         [SerializeField] private StaggeredRevealView _entrance;
         [SerializeField] private MenuDiceShowcase _showcase;
+        [SerializeField] private CanvasGroup _fog;
         [SerializeField] private MainMenuSequenceConfig _sequenceConfig;
 
         [Header("Quit dialog")]
@@ -69,7 +70,11 @@ namespace _Scripts.UI.MainMenu
             _confirmExitButton.onClick.AddListener(Quit);
         }
 
-        private void Awake() => _quitCardPosition = _quitCard.anchoredPosition;
+        private void Awake()
+        {
+            _quitCardPosition = _quitCard.anchoredPosition;
+            _fog.alpha = 0f;
+        }
 
         private void OnDisable()
         {
@@ -155,12 +160,15 @@ namespace _Scripts.UI.MainMenu
         {
             _menuEntrance?.Kill();
             _menuStartTime = null;
+            _fog.alpha = 0f;
             _menuEntrance = DOTween.Sequence().SetUpdate(true).SetLink(gameObject)
                 .SetAutoKill(false).Pause().OnKill(() => _menuEntrance = null);
             _menuEntrance.Join(_showcase.Show(_sequenceConfig));
             _menuEntrance.Join(_entrance.Show(_sequenceConfig.ElementsDelay, OnElementReveal, duration: _sequenceConfig.ElementsDuration,
                 stagger: _sequenceConfig.ElementsStagger, fadeEase: _sequenceConfig.ElementsFadeEase,
                 scaleEase: _sequenceConfig.ElementsScaleEase));
+            _menuEntrance.Insert(_sequenceConfig.BackgroundDelay, _fog.DOFade(1f, _sequenceConfig.BackgroundDuration)
+                .SetEase(_sequenceConfig.BackgroundEase).SetUpdate(true).SetLink(_fog.gameObject));
             _menuScreenFade = _screenFade.CreateFadeOutTween().SetAutoKill(false).Pause()
                 .OnKill(() => _menuScreenFade = null);
         }

@@ -7,6 +7,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using VContainer;
+#if UNITY_EDITOR
+using UnityEngine.Rendering;
+#endif
 
 namespace _Scripts.UI.MainMenu
 {
@@ -66,6 +69,9 @@ namespace _Scripts.UI.MainMenu
         private RenderTexture _originalRenderTexture;
         private Texture _originalOutputTexture;
         private RenderTexture _showcaseRenderTexture;
+#if UNITY_EDITOR
+        private CommandBuffer _recorderCommands;
+#endif
         private Sequence _roll;
         private Sequence _entrance;
         private Tween _backgroundReveal;
@@ -98,6 +104,10 @@ namespace _Scripts.UI.MainMenu
             _camera.targetTexture = _showcaseRenderTexture;
             _output.texture = _showcaseRenderTexture;
             ResizeRenderTexture();
+#if UNITY_EDITOR
+            _recorderCommands = new CommandBuffer { name = "Copy Dice Showcase for Recorder" };
+            RenderPipelineManager.endCameraRendering += CopyShowcaseForRecorder;
+#endif
             _studio.SetActive(true);
             _output.enabled = true;
             foreach (var die in _dice)
@@ -106,6 +116,11 @@ namespace _Scripts.UI.MainMenu
 
         private void OnDisable()
         {
+#if UNITY_EDITOR
+            RenderPipelineManager.endCameraRendering -= CopyShowcaseForRecorder;
+            _recorderCommands.Release();
+            _recorderCommands = null;
+#endif
             _roll?.Kill();
             _entrance?.Kill();
             KillTweens(_idle);
@@ -125,6 +140,17 @@ namespace _Scripts.UI.MainMenu
             Destroy(_showcaseRenderTexture);
             _showcaseRenderTexture = null;
         }
+
+#if UNITY_EDITOR
+        private void CopyShowcaseForRecorder(ScriptableRenderContext context, Camera renderedCamera)
+        {
+            if (renderedCamera != _camera) return;
+
+            _recorderCommands.Clear();
+            _recorderCommands.Blit(_showcaseRenderTexture, _originalRenderTexture);
+            context.ExecuteCommandBuffer(_recorderCommands);
+        }
+#endif
 
         private void OnRectTransformDimensionsChange()
         {
