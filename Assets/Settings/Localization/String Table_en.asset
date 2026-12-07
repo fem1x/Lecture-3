@@ -204,47 +204,47 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288256
-    m_Localized: "Played dice do not gain <style=cracks>Cracks</style> if \u2264 {maxDicesThreshold} dice are played"
+    m_Localized: Protects played dice from <style=cracks>Cracks</style> if you play no more than {maxDicesThreshold} dice.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288258
-    m_Localized: Gives <style=xmult>{xMultiplierPerStep} X-Mult</style> for each <style=wear>Wear</style> on played dice if combination is <style=combo>Underload</style>
+    m_Localized: Gives <style=xmult>{xMultiplierPerStep} X-Mult</style> for each level of <style=wear>Wear</style> across all played dice when you play <style=combo>Underload</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288260
-    m_Localized: Gives <style=mult>+{bonusMultiplier} Mult</style> for each played die with <style=cracks>Cracks</style>
+    m_Localized: Gives <style=mult>+{bonusMultiplier} Mult</style> for each played die with <style=cracks>Cracks</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288262
-    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if played dice contain both a <style=die>1</style> and a <style=die>6</style>
+    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if the played dice show both a <style=die>1</style> and a <style=die>6</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288264
-    m_Localized: Dice showing <style=die>{immuneValue}</style> never gain <style=cracks>Cracks</style> and give <style=points>+{bonusPoints} Points</style> each when played
+    m_Localized: Gives <style=points>+{bonusPoints} Points</style> for each played die showing <style=die>{immuneValue}</style> and protects those dice from <style=cracks>Cracks</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288266
-    m_Localized: Each played <style=die>{targetValue}</style> gives <style=xmult>{xMultiplier} X-Mult</style>, but adds <style=wear>+1 Wear</style> to the die
+    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> for each played die showing <style=die>{targetValue}</style>, but that die immediately gains <style=wear>+1 Wear</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288268
-    m_Localized: <style=chance>{saveChance:0%}</style> chance to prevent <style=wear>Wear</style> and remove all <style=cracks>Cracks</style> from the die
+    m_Localized: <style=chance>{saveChance:0%}</style> chance to prevent <style=wear>Wear</style> and remove all <style=cracks>Cracks</style> from the die.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288270
-    m_Localized: "Gives <style=xmult>{xMultiplier} X-Mult</style> if \u2264 {maxDicesThreshold} dice are played"
+    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if you play no more than {maxDicesThreshold} dice.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288272
-    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if all played dice are <style=intact>Intact</style>
+    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if all played dice are <style=intact>Intact</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -325,7 +325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288276
-    m_Localized: Allows you to play <style=combo>Mono</style> with 4 dice instead of 5
+    m_Localized: Allows you to play <style=combo>Mono</style> with 4 dice instead of 5.
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288277
@@ -333,7 +333,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288278
-    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if all played dice have different values
+    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if all played dice have different values.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288280
-    m_Localized: "Triggers when all played dice have the same parity:\n\u2022 All even \u2014 <style=mult>+{evenBonusMultiplier} Mult</style> for each die.\n\u2022 All odd \u2014 <style=points>+{oddBonusPoints} Points</style> for each die."
+    m_Localized: "\u2022 If all played dice show even values, gives <style=mult>+{evenBonusMultiplier} Mult</style> per die.\n\u2022 If all played dice show odd values, gives <style=points>+{oddBonusPoints} Points</style> per die."
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288282
-    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if no rerolls remain
+    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> if no rerolls remain.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -360,7 +360,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288284
-    m_Localized: Gives <style=points>+{bonusPoints} Points</style> and <style=xmult>{xMultiplier} X-Mult</style> for each played die with 1 HP
+    m_Localized: Gives <style=points>+{bonusPoints} Points</style> and <style=xmult>{xMultiplier} X-Mult</style> for each played die with <style=cracks>Heavy Cracks</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -369,7 +369,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288286
-    m_Localized: Gives <style=xmult>{xMultiplierPerStep} X-Mult</style> for each point by which the sum exceeds {sumThreshold} when playing <style=combo>Overload</style>
+    m_Localized: Gives <style=xmult>{xMultiplierPerStep} X-Mult</style> for each point by which the sum exceeds {sumThreshold} when playing <style=combo>Overload</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -378,7 +378,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288288
-    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> for <style=combo>Triad</style>, <style=combo>Quad</style>, or <style=combo>Singularity</style>. Only one random die loses durability
+    m_Localized: Gives <style=xmult>{xMultiplier} X-Mult</style> when you play a <style=combo>Triad</style>, <style=combo>Quad</style>, or <style=combo>Singularity</style>. Only one randomly chosen played die gains a <style=cracks>Crack</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -387,7 +387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288290
-    m_Localized: Adds half the sum of played dice values, rounded down, to <style=mult>Mult</style> when playing <style=combo>Triad</style>, <style=combo>Quad</style>, or <style=combo>Singularity</style>
+    m_Localized: Adds the sum of the played dice values to <style=mult>Mult</style> when you play a <style=combo>Triad</style>, <style=combo>Quad</style>, or <style=combo>Singularity</style>.
     m_Metadata:
       m_Items: []
   - m_Id: 13353517863403520
@@ -675,7 +675,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103234
-    m_Localized: A die gains a <style=cracks>Crack</style> when played. After 3 <style=cracks>Cracks</style>, it gains <style=wear>+1 Wear</style>.
+    m_Localized: Playing a die gives it <style=cracks>Light Cracks</style> first, then <style=cracks>Heavy Cracks</style>. The third hit clears its Cracks and adds <style=wear>+1 Wear</style>.
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103235
@@ -755,6 +755,122 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17516723195338760
     m_Localized: '- Enjoying the game? -'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377522929664
+    m_Localized: How to Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427136
+    m_Localized: First Moves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427137
+    m_Localized: Throw the dice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427138
+    m_Localized: Meet the quota to clear the level.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427139
+    m_Localized: Reroll the dice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427140
+    m_Localized: Only the selected dice are rerolled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427141
+    m_Localized: Play a combo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427142
+    m_Localized: Select and play dice to score points.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427143
+    m_Localized: Cracks and Wear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427144
+    m_Localized: Cracks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427145
+    m_Localized: Played dice can develop cracks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427146
+    m_Localized: Wear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427147
+    m_Localized: When durability runs out, the die gains one level of Wear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427148
+    m_Localized: Face values
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427149
+    m_Localized: Each level lowers all faces by 1. Repair dice in the Workshop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427150
+    m_Localized: Workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427151
+    m_Localized: Charm conveyor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427152
+    m_Localized: Take a Charm or scrap it for Repair Tokens.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427153
+    m_Localized: Repair dice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427154
+    m_Localized: Spend a token to restore durability and remove one level of Wear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377598427155
+    m_Localized: Temper faces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377602621440
+    m_Localized: Spend tokens to add bonus points to a face.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377602621441
+    m_Localized: Code Lock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377602621442
+    m_Localized: Locked quota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377602621443
+    m_Localized: Unlock the quota first. Opening the lock awards no points.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377602621444
+    m_Localized: Match the code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377602621445
+    m_Localized: Play the combination shown on the lock.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377602621446
+    m_Localized: Force it open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778377602621447
+    m_Localized: Play all five dice to force it open. Each die gains one level of Wear.
     m_Metadata:
       m_Items: []
   references:

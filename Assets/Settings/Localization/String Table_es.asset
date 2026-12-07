@@ -204,47 +204,47 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288256
-    m_Localized: "Los dados jugados no reciben <style=cracks>Grietas</style> si se juegan \u2264 {maxDicesThreshold} dados"
+    m_Localized: "Protege los dados jugados de las <style=cracks>Grietas</style> si juegas como m\xE1ximo {maxDicesThreshold} dados."
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288258
-    m_Localized: "Otorga <style=xmult>{xMultiplierPerStep} X-Mult</style> por cada <style=wear>Desgaste</style> en los dados jugados si la combinaci\xF3n es <style=combo>Subcarga</style>"
+    m_Localized: Otorga <style=xmult>{xMultiplierPerStep} X-Mult</style> por cada nivel de <style=wear>Desgaste</style> acumulado entre todos los dados jugados al jugar una <style=combo>Subcarga</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288260
-    m_Localized: Otorga <style=mult>+{bonusMultiplier} Mult</style> por cada dado jugado con <style=cracks>Grietas</style>
+    m_Localized: Otorga <style=mult>+{bonusMultiplier} Mult</style> por cada dado jugado con <style=cracks>Grietas</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288262
-    m_Localized: Otorga <style=xmult>{xMultiplier} X-Mult</style> si los dados jugados contienen a la vez un <style=die>1</style> y un <style=die>6</style>
+    m_Localized: Otorga <style=xmult>{xMultiplier} X-Mult</style> si entre los dados jugados hay un <style=die>1</style> y un <style=die>6</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288264
-    m_Localized: Los dados con valor <style=die>{immuneValue}</style> nunca reciben <style=cracks>Grietas</style> y otorgan <style=points>+{bonusPoints} puntos</style> cada uno al jugarse
+    m_Localized: Otorga <style=points>+{bonusPoints} Puntos</style> por cada dado jugado que muestre <style=die>{immuneValue}</style> y protege esos dados de las <style=cracks>Grietas</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288266
-    m_Localized: "Cada <style=die>{targetValue}</style> jugado otorga <style=xmult>{xMultiplier} X-Mult</style>, pero a\xF1ade <style=wear>+1 Desgaste</style> al dado"
+    m_Localized: Otorga <style=xmult>{xMultiplier} X-Mult</style> por cada dado jugado que muestre <style=die>{targetValue}</style>, pero ese dado recibe de inmediato <style=wear>+1 de Desgaste</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288268
-    m_Localized: <style=chance>{saveChance:0%}</style> de probabilidad de evitar el <style=wear>Desgaste</style> y eliminar todas las <style=cracks>Grietas</style> del dado
+    m_Localized: <style=chance>{saveChance:0%}</style> de probabilidad de evitar el <style=wear>Desgaste</style> y eliminar todas las <style=cracks>Grietas</style> del dado.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288270
-    m_Localized: "Otorga <style=xmult>{xMultiplier} X-Mult</style> si se juegan \u2264 {maxDicesThreshold} dados"
+    m_Localized: "Otorga <style=xmult>{xMultiplier} X-Mult</style> si juegas como m\xE1ximo {maxDicesThreshold} dados."
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
   - m_Id: 418204264288272
-    m_Localized: "Otorga <style=xmult>{xMultiplier} X-Mult</style> si todos los dados jugados est\xE1n <style=intact>Intactos</style>"
+    m_Localized: "Otorga <style=xmult>{xMultiplier} X-Mult</style> si todos los dados jugados est\xE1n <style=intact>Intactos</style>."
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
@@ -325,7 +325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288276
-    m_Localized: Permite formar <style=combo>Mono</style> con 4 dados en vez de 5
+    m_Localized: Permite formar <style=combo>Mono</style> con 4 dados en vez de 5.
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288277
@@ -333,7 +333,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288278
-    m_Localized: Otorga <style=xmult>{xMultiplier} X-Mult</style> si todos los dados jugados tienen valores distintos
+    m_Localized: Otorga <style=xmult>{xMultiplier} X-Mult</style> si todos los dados jugados tienen valores distintos.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288280
-    m_Localized: "Se activa si todos los dados jugados tienen la misma paridad:\n\u2022 Todos pares \u2014 <style=mult>+{evenBonusMultiplier} Mult</style> por dado.\n\u2022 Todos impares \u2014 <style=points>+{oddBonusPoints} Puntos</style> por dado."
+    m_Localized: "\u2022 Si todos los dados jugados muestran valores pares, otorga <style=mult>+{evenBonusMultiplier} Mult</style> por dado.\n\u2022 Si todos los dados jugados muestran valores impares, otorga <style=points>+{oddBonusPoints} Puntos</style> por dado."
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288282
-    m_Localized: Otorga <style=xmult>{xMultiplier} X-Mult</style> si no quedan relanzamientos
+    m_Localized: Otorga <style=xmult>{xMultiplier} X-Mult</style> si no quedan relanzamientos.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
@@ -360,7 +360,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288284
-    m_Localized: Otorga <style=points>+{bonusPoints} Puntos</style> y <style=xmult>{xMultiplier} X-Mult</style> por cada dado jugado con 1 punto de durabilidad
+    m_Localized: Otorga <style=points>+{bonusPoints} Puntos</style> y <style=xmult>{xMultiplier} X-Mult</style> por cada dado jugado con <style=cracks>Grietas graves</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
@@ -369,7 +369,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288286
-    m_Localized: Otorga <style=xmult>{xMultiplierPerStep} X-Mult</style> por cada punto de la suma por encima de {sumThreshold} al jugar <style=combo>Sobrecarga</style>
+    m_Localized: Otorga <style=xmult>{xMultiplierPerStep} X-Mult</style> por cada punto de la suma por encima de {sumThreshold} al jugar <style=combo>Sobrecarga</style>.
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
@@ -378,7 +378,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288288
-    m_Localized: "Otorga <style=xmult>{xMultiplier} X-Mult</style> por <style=combo>Tr\xEDada</style>, <style=combo>Cuarteto</style> o <style=combo>Singularidad</style>. Solo un dado al azar pierde durabilidad"
+    m_Localized: "Otorga <style=xmult>{xMultiplier} X-Mult</style> al jugar una <style=combo>Tr\xEDada</style>, un <style=combo>Cuarteto</style> o una <style=combo>Singularidad</style>. Solo uno de los dados jugados, elegido al azar, recibe una <style=cracks>Grieta</style>."
     m_Metadata:
       m_Items:
       - rid: 420518586740899946
@@ -387,7 +387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288290
-    m_Localized: "A\xF1ade a <style=mult>Mult</style> la suma de los valores de los dados jugados al jugar <style=combo>Tr\xEDada</style>, <style=combo>Cuarteto</style> o <style=combo>Singularidad</style>"
+    m_Localized: "A\xF1ade a <style=mult>Mult</style> la suma de los valores de los dados jugados al jugar una <style=combo>Tr\xEDada</style>, un <style=combo>Cuarteto</style> o una <style=combo>Singularidad</style>."
     m_Metadata:
       m_Items: []
   - m_Id: 13353517863403520
@@ -673,7 +673,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103234
-    m_Localized: Un dado obtiene una <style=cracks>Grieta</style> al jugarlo. Tras 3 <style=cracks>Grietas</style>, obtiene <style=wear>+1 de Desgaste</style>.
+    m_Localized: "Al jugar un dado, le salen primero <style=cracks>Grietas leves</style> y luego <style=cracks>Grietas graves</style>. El tercer da\xF1o elimina las Grietas y a\xF1ade <style=wear>+1 de Desgaste</style>."
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103235

@@ -31,7 +31,6 @@ namespace _Scripts.UI.Tooltips
         private sealed class Placement
         {
             public bool Valid;
-            public Vector2 LastScreenCenter;
             public Vector3 LastWorldCenter;
             public Vector2 Offset;
             public int LastDamage = int.MinValue;
@@ -205,21 +204,22 @@ namespace _Scripts.UI.Tooltips
                 var center = bounds.center;
                 var worldCenter = dice.TooltipAnchorBounds.center;
                 var desiredCenter = center + placement.Offset;
+                var boundedCenter = ClampCenter(desiredCenter, scaledFootprint.size, usableBounds);
+                var outside = desiredCenter != boundedCenter;
+                desiredCenter = boundedCenter;
                 var desiredRect = new Rect(desiredCenter - scaledFootprint.size * 0.5f, scaledFootprint.size);
                 var movedFar = (worldCenter - placement.LastWorldCenter).sqrMagnitude > 0.0025f;
-                var outside = desiredRect.xMin < usableBounds.xMin || desiredRect.xMax > usableBounds.xMax ||
-                              desiredRect.yMin < usableBounds.yMin || desiredRect.yMax > usableBounds.yMax;
                 var blocked = OverlapsUi(desiredRect) || OverlapsDamage(desiredRect);
                 var overlapping = OverlapsDice(desiredRect) || GetOverlap(desiredRect) > placement.LastOverlap +
                     Mathf.Min(scaledFootprint.size.x, scaledFootprint.size.y) * OverlapTolerance;
                 var recalculate = !placement.Valid || !view.IsShowing || _obstaclesChanged || movedFar || outside || blocked || overlapping;
                 if (placement.Valid && view.IsShowing)
-                    view.Follow(center - placement.LastScreenCenter);
+                    view.Follow(desiredCenter - (view.LayoutPosition + scaledFootprint.center));
 
                 if (recalculate)
                 {
                     var position = ChoosePosition(bounds, scaledFootprint.size, usableBounds);
-                    if (placement.Valid && view.IsShowing && !outside &&
+                    if (placement.Valid && view.IsShowing &&
                         GetPlacementOverlap(desiredRect) <= GetPlacementOverlap(
                             new Rect(position - scaledFootprint.size * 0.5f, scaledFootprint.size)) +
                         Mathf.Min(scaledFootprint.size.x, scaledFootprint.size.y) * OverlapTolerance)
@@ -240,7 +240,6 @@ namespace _Scripts.UI.Tooltips
                     placement.Valid = true;
                 }
 
-                placement.LastScreenCenter = center;
                 var target = bounds.center - (Vector2)panel.localPosition;
                 view.PointAt(new Vector2(target.x / scale.x, target.y / scale.y), body);
                 view.SetVisible(true);
@@ -304,9 +303,7 @@ namespace _Scripts.UI.Tooltips
                     return;
                 }
 
-                var center = new Vector2(
-                    size.x <= bounds.width ? Mathf.Clamp(candidate.x, bounds.xMin + half.x, bounds.xMax - half.x) : bounds.center.x,
-                    size.y <= bounds.height ? Mathf.Clamp(candidate.y, bounds.yMin + half.y, bounds.yMax - half.y) : bounds.center.y);
+                var center = ClampCenter(candidate, size, bounds);
                 rect = new Rect(center - half, size);
                 var overlap = GetOverlap(rect);
                 foreach (var uiRect in _blockedUiRects)
@@ -317,6 +314,14 @@ namespace _Scripts.UI.Tooltips
                 best = center;
                 bestOverlap = overlap;
             }
+        }
+
+        private static Vector2 ClampCenter(Vector2 center, Vector2 size, Rect bounds)
+        {
+            var half = size * 0.5f;
+            return new Vector2(
+                size.x <= bounds.width ? Mathf.Clamp(center.x, bounds.xMin + half.x, bounds.xMax - half.x) : bounds.center.x,
+                size.y <= bounds.height ? Mathf.Clamp(center.y, bounds.yMin + half.y, bounds.yMax - half.y) : bounds.center.y);
         }
 
         private bool OverlapsUi(Rect rect)

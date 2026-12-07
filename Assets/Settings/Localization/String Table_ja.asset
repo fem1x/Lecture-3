@@ -204,47 +204,47 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288256
-    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u304C{maxDicesThreshold}\u500B\u4EE5\u4E0B\u306A\u3089\u3001\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306B<style=cracks>\u3072\u3073</style>\u304C\u5165\u3089\u306A\u3044"
+    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u304C{maxDicesThreshold}\u500B\u4EE5\u4E0B\u306A\u3089\u3001\u305D\u306E\u30C0\u30A4\u30B9\u306B<style=cracks>\u3072\u3073</style>\u304C\u5165\u308B\u306E\u3092\u9632\u3050\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288258
-    m_Localized: "<style=combo>\u30A2\u30F3\u30C0\u30FC\u30ED\u30FC\u30C9</style>\u3092\u51FA\u3059\u3068\u3001\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E<style=wear>\u6469\u8017</style>1\u3054\u3068\u306B<style=xmult>{xMultiplierPerStep} X-Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "<style=combo>\u30A2\u30F3\u30C0\u30FC\u30ED\u30FC\u30C9</style>\u3092\u51FA\u3059\u3068\u3001\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E<style=wear>\u6469\u8017</style>\u306E\u5408\u8A081\u306B\u3064\u304D<style=xmult>{xMultiplierPerStep} X-Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288260
-    m_Localized: "<style=cracks>\u3072\u3073</style>\u306E\u3042\u308B\u51FA\u3057\u305F\u30C0\u30A4\u30B91\u500B\u3054\u3068\u306B<style=mult>+{bonusMultiplier} Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "<style=cracks>\u3072\u3073</style>\u306E\u3042\u308B\u51FA\u3057\u305F\u30C0\u30A4\u30B91\u500B\u3054\u3068\u306B<style=mult>+{bonusMultiplier} Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288262
-    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306B<style=die>1</style>\u3068<style=die>6</style>\u306E\u4E21\u65B9\u304C\u3042\u308C\u3070<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306B<style=die>1</style>\u3068<style=die>6</style>\u306E\u4E21\u65B9\u304C\u3042\u308C\u3070\u3001<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288264
-    m_Localized: "\u76EE\u304C<style=die>{immuneValue}</style>\u306E\u30C0\u30A4\u30B9\u306B\u306F<style=cracks>\u3072\u3073</style>\u304C\u5165\u3089\u305A\u3001\u51FA\u3059\u30681\u500B\u306B\u3064\u304D<style=points>+{bonusPoints}\u30DD\u30A4\u30F3\u30C8</style>\u3092\u5F97\u308B"
+    m_Localized: "<style=die>{immuneValue}</style>\u306E\u76EE\u304C\u51FA\u305F\u30C0\u30A4\u30B9\u3092\u51FA\u3059\u3068\u30011\u500B\u306B\u3064\u304D<style=points>+{bonusPoints}\u30DD\u30A4\u30F3\u30C8</style>\u3092\u5F97\u3066\u3001\u305D\u306E\u30C0\u30A4\u30B9\u306B<style=cracks>\u3072\u3073</style>\u304C\u5165\u308B\u306E\u3092\u9632\u3050\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288266
-    m_Localized: "\u51FA\u3057\u305F<style=die>{targetValue}</style>\u3054\u3068\u306B<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u304C\u3001\u305D\u306E\u30C0\u30A4\u30B9\u306B<style=wear>+1 \u6469\u8017</style>\u3092\u4E0E\u3048\u308B"
+    m_Localized: "<style=die>{targetValue}</style>\u306E\u76EE\u304C\u51FA\u305F\u30C0\u30A4\u30B9\u3092\u51FA\u3059\u3068\u30011\u500B\u306B\u3064\u304D<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u304C\u3001\u305D\u306E\u30C0\u30A4\u30B9\u306F\u3059\u3050\u306B<style=wear>\u6469\u8017+1</style>\u3092\u53D7\u3051\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288268
-    m_Localized: "<style=chance>{saveChance:0%}</style>\u306E\u78BA\u7387\u3067\u30C0\u30A4\u30B9\u306E<style=wear>\u6469\u8017</style>\u3092\u9632\u304E\u3001\u3059\u3079\u3066\u306E<style=cracks>\u3072\u3073</style>\u3092\u53D6\u308A\u9664\u304F"
+    m_Localized: "<style=chance>{saveChance:0%}</style>\u306E\u78BA\u7387\u3067\u30C0\u30A4\u30B9\u306E<style=wear>\u6469\u8017</style>\u3092\u9632\u304E\u3001\u3059\u3079\u3066\u306E<style=cracks>\u3072\u3073</style>\u3092\u53D6\u308A\u9664\u304F\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288270
-    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u304C{maxDicesThreshold}\u500B\u4EE5\u4E0B\u306A\u3089<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u304C{maxDicesThreshold}\u500B\u4EE5\u4E0B\u306A\u3089\u3001<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
   - m_Id: 418204264288272
-    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u304C\u3059\u3079\u3066<style=intact>\u7121\u50B7</style>\u306A\u3089<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u304C\u3059\u3079\u3066<style=intact>\u7121\u50B7</style>\u306A\u3089<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -317,7 +317,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288274
-    m_Localized: "<style=combo>\u30B7\u30FC\u30B1\u30F3\u30B9</style>\u30925\u500B\u3067\u306F\u306A\u304F4\u500B\u306E\u30C0\u30A4\u30B9\u3067\u51FA\u305B\u308B"
+    m_Localized: "<style=combo>\u30B7\u30FC\u30B1\u30F3\u30B9</style>\u30925\u500B\u3067\u306F\u306A\u304F4\u500B\u306E\u30C0\u30A4\u30B9\u3067\u51FA\u305B\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288275
@@ -325,7 +325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288276
-    m_Localized: "<style=combo>\u30E2\u30CE</style>\u30925\u500B\u3067\u306F\u306A\u304F4\u500B\u306E\u30C0\u30A4\u30B9\u3067\u51FA\u305B\u308B"
+    m_Localized: "<style=combo>\u30E2\u30CE</style>\u30925\u500B\u3067\u306F\u306A\u304F4\u500B\u306E\u30C0\u30A4\u30B9\u3067\u51FA\u305B\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288277
@@ -333,7 +333,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288278
-    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E\u76EE\u304C\u3059\u3079\u3066\u7570\u306A\u308B\u306A\u3089<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E\u76EE\u304C\u3059\u3079\u3066\u7570\u306A\u308B\u306A\u3089<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288280
-    m_Localized: "\u767A\u52D5\u6761\u4EF6\uFF1A\u51FA\u3057\u305F\u30B5\u30A4\u30B3\u30ED\u306E\u5076\u5947\u304C\u3059\u3079\u3066\u540C\u3058\uFF1A\n\u2022 \u3059\u3079\u3066\u5076\u6570 \u2014 \u30B5\u30A4\u30B3\u30ED1\u500B\u306B\u3064\u304D<style=mult>+{evenBonusMultiplier} Mult</style>\u3002\n\u2022 \u3059\u3079\u3066\u5947\u6570 \u2014 \u30B5\u30A4\u30B3\u30ED1\u500B\u306B\u3064\u304D<style=points>+{oddBonusPoints}\u30DD\u30A4\u30F3\u30C8</style>\u3002"
+    m_Localized: "\u2022 \u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E\u76EE\u304C\u3059\u3079\u3066\u5076\u6570\u306A\u3089\u30011\u500B\u306B\u3064\u304D<style=mult>+{evenBonusMultiplier} Mult</style>\u3092\u5F97\u308B\u3002\n\u2022 \u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E\u76EE\u304C\u3059\u3079\u3066\u5947\u6570\u306A\u3089\u30011\u500B\u306B\u3064\u304D<style=points>+{oddBonusPoints}\u30DD\u30A4\u30F3\u30C8</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288282
-    m_Localized: "\u632F\u308A\u76F4\u3057\u56DE\u6570\u304C\u6B8B\u3063\u3066\u3044\u306A\u3051\u308C\u3070<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "\u632F\u308A\u76F4\u3057\u56DE\u6570\u304C\u6B8B\u3063\u3066\u3044\u306A\u3051\u308C\u3070<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -360,7 +360,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288284
-    m_Localized: "\u6B8B\u308A\u8010\u4E45\u304C1\u306E\u51FA\u3057\u305F\u30C0\u30A4\u30B91\u500B\u3054\u3068\u306B<style=points>+{bonusPoints} \u30DD\u30A4\u30F3\u30C8</style>\u3068<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "<style=cracks>\u6DF1\u3044\u3072\u3073</style>\u304C\u5165\u3063\u305F\u30C0\u30A4\u30B9\u3092\u51FA\u3059\u3068\u30011\u500B\u306B\u3064\u304D<style=points>+{bonusPoints} \u30DD\u30A4\u30F3\u30C8</style>\u3068<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -369,7 +369,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288286
-    m_Localized: "<style=combo>\u30AA\u30FC\u30D0\u30FC\u30ED\u30FC\u30C9</style>\u3092\u51FA\u3059\u3068\u3001\u76EE\u306E\u5408\u8A08\u304C{sumThreshold}\u30921\u8D85\u3048\u308B\u3054\u3068\u306B<style=xmult>{xMultiplierPerStep} X-Mult</style>\u3092\u5F97\u308B"
+    m_Localized: "<style=combo>\u30AA\u30FC\u30D0\u30FC\u30ED\u30FC\u30C9</style>\u3092\u51FA\u3059\u3068\u3001\u76EE\u306E\u5408\u8A08\u304C{sumThreshold}\u30921\u8D85\u3048\u308B\u3054\u3068\u306B<style=xmult>{xMultiplierPerStep} X-Mult</style>\u3092\u5F97\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -378,7 +378,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288288
-    m_Localized: "<style=combo>\u30C8\u30E9\u30A4\u30A2\u30C9</style>\u3001<style=combo>\u30AF\u30A2\u30C3\u30C9</style>\u3001\u307E\u305F\u306F<style=combo>\u30B7\u30F3\u30AE\u30E5\u30E9\u30EA\u30C6\u30A3</style>\u3067<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u3002\u30E9\u30F3\u30C0\u30E0\u306A\u30C0\u30A4\u30B91\u500B\u3060\u3051\u304C\u8010\u4E45\u3092\u5931\u3046"
+    m_Localized: "<style=combo>\u30C8\u30E9\u30A4\u30A2\u30C9</style>\u3001<style=combo>\u30AF\u30A2\u30C3\u30C9</style>\u3001<style=combo>\u30B7\u30F3\u30AE\u30E5\u30E9\u30EA\u30C6\u30A3</style>\u306E\u3044\u305A\u308C\u304B\u3092\u51FA\u3059\u3068\u3001<style=xmult>{xMultiplier} X-Mult</style>\u3092\u5F97\u308B\u3002\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E\u3046\u3061\u3001\u30E9\u30F3\u30C0\u30E0\u306B\u9078\u3070\u308C\u305F1\u500B\u3060\u3051\u306B<style=cracks>\u3072\u3073</style>\u304C1\u3064\u5165\u308B\u3002"
     m_Metadata:
       m_Items:
       - rid: 420518586740899945
@@ -387,7 +387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 418204264288290
-    m_Localized: "<style=combo>\u30C8\u30E9\u30A4\u30A2\u30C9</style>\u3001<style=combo>\u30AF\u30A2\u30C3\u30C9</style>\u3001\u307E\u305F\u306F<style=combo>\u30B7\u30F3\u30AE\u30E5\u30E9\u30EA\u30C6\u30A3</style>\u3092\u51FA\u3059\u3068\u3001\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E\u76EE\u306E\u5408\u8A08\u3092<style=mult>Mult</style>\u306B\u52A0\u3048\u308B"
+    m_Localized: "<style=combo>\u30C8\u30E9\u30A4\u30A2\u30C9</style>\u3001<style=combo>\u30AF\u30A2\u30C3\u30C9</style>\u3001<style=combo>\u30B7\u30F3\u30AE\u30E5\u30E9\u30EA\u30C6\u30A3</style>\u306E\u3044\u305A\u308C\u304B\u3092\u51FA\u3059\u3068\u3001\u51FA\u3057\u305F\u30C0\u30A4\u30B9\u306E\u76EE\u306E\u5408\u8A08\u3092<style=mult>Mult</style>\u306B\u52A0\u3048\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 13353517863403520
@@ -665,7 +665,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103234
-    m_Localized: "\u30C0\u30A4\u30B9\u3092\u51FA\u3059\u3068<style=cracks>\u3072\u3073</style>\u304C1\u3064\u5165\u308B\u3002<style=cracks>\u3072\u3073</style>\u304C3\u3064\u306B\u306A\u308B\u3068\u3001<style=wear>\u6469\u8017\u304C+1</style>\u3055\u308C\u308B\u3002"
+    m_Localized: "\u30C0\u30A4\u30B9\u3092\u51FA\u3059\u3068\u3001\u307E\u305A<style=cracks>\u6D45\u3044\u3072\u3073</style>\u304C\u5165\u308A\u3001\u6B21\u306B<style=cracks>\u6DF1\u3044\u3072\u3073</style>\u306B\u306A\u308B\u30023\u56DE\u76EE\u306E\u30C0\u30E1\u30FC\u30B8\u3067\u3072\u3073\u304C\u6D88\u3048\u3001<style=wear>\u6469\u8017\u304C+1</style>\u3055\u308C\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 15315472219103235

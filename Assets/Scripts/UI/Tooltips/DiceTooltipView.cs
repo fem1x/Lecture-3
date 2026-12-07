@@ -99,7 +99,7 @@ namespace _Scripts.UI.Tooltips
 
         public void MoveTo(Vector2 position, bool canSlide)
         {
-            if (_showing && LayoutPosition == position && (canSlide || _moveTween == null)) return;
+            if (_showing && LayoutPosition == position) return;
 
             StopMove();
             LayoutPosition = position;

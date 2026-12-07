@@ -6,13 +6,14 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using VContainer;
 using VContainer.Unity;
 
 namespace _Scripts.UI
 {
-    public class MapView : MonoBehaviour
+    public class MapView : MonoBehaviour, IScrollHandler
     {
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         [Header("References")] 
@@ -37,6 +38,7 @@ namespace _Scripts.UI
         private Tween _moveTween;
         private Tween _titleTween;
         private int _sectionsCount;
+        private bool _isClosing;
         private readonly List<RectTransform> _sectionsList = new();
         
         private MapService _mapService;
@@ -103,6 +105,17 @@ namespace _Scripts.UI
             _upButton.onClick.RemoveListener(_mapService.MoveUp);
             _downButton.onClick.RemoveListener(_mapService.MoveDown);
             _startButton.onClick.RemoveListener(HandleStartButtonPressed);
+        }
+
+        public void OnScroll(PointerEventData eventData)
+        {
+            if (!_cg.interactable || _isClosing || SettingsMenuView.BlocksGameplayInput) return;
+
+            var scrollY = eventData.scrollDelta.y;
+            if (scrollY > 0f)
+                _mapService.MoveUp();
+            else if (scrollY < 0f)
+                _mapService.MoveDown();
         }
 
         private void Initialize()
@@ -184,6 +197,7 @@ namespace _Scripts.UI
         private void Show(int sectionIndex)
         {
             StopTitleEntrance();
+            _isClosing = false;
             _cg.Show();
             MoveToSectionInstant(sectionIndex);
             _titleTween = _title.Show().OnKill(() => _titleTween = null);
@@ -193,6 +207,7 @@ namespace _Scripts.UI
 
         private async UniTask HideAsync()
         {
+            _isClosing = true;
             StopTitleEntrance();
             await UniTask.WhenAll(
                 _slidingPanelView.HideAsync(), 

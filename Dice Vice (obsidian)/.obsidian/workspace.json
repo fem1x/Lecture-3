@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Основное/Глоссарий терминов.md",
+                "file": "Основное/Баланс комбинаций.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Глоссарий терминов"
+              "title": "Баланс комбинаций"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Основное/Глоссарий терминов.md",
+                "file": "Основное/Баланс комбинаций.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -188,10 +188,10 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "87485020f17f6469",
+  "active": "459b1103089a48e7",
   "lastOpenFiles": [
-    "Основное/Локализация.md",
     "Основное/Глоссарий терминов.md",
+    "Основное/Локализация.md",
     "Идеи/Разгон значений.md",
     "Идеи/Чармы - концепты.md",
     "Roadmap.md",

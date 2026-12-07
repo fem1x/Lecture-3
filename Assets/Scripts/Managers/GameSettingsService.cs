@@ -78,7 +78,7 @@ namespace _Scripts.Managers
             MuteWhenUnfocused = PlayerPrefs.GetInt(Prefix + nameof(MuteWhenUnfocused), 1) != 0;
             for (var i = 0; i < _volumes.Length; i++)
             {
-                var defaultVolume = i == (int)VolumeChannel.Master ? 50 : 100;
+                var defaultVolume = i == (int)VolumeChannel.Master ? 75 : 100;
                 _volumes[i] = SnapVolume(PlayerPrefs.GetInt(Prefix + VolumeParameters[i], defaultVolume));
                 ApplyVolume((VolumeChannel)i);
             }
