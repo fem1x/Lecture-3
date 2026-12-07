@@ -18,6 +18,8 @@ namespace _Scripts.UI.Workshop
 
         [SerializeField] private Color _normalColor;
         [SerializeField] private Color _upgradedColor;
+        [SerializeField] private Color _normalBonusTextColor = new(0.81886786f, 0.34287488f, 0.32600206f, 1f);
+        [SerializeField] private Color _upgradedBonusTextColor = new(1f, 0.84f, 0.45f, 1f);
 
         private int _faceIndex;
         private readonly List<FaceUpgradeFeedbackView> _feedbackPool = new();
@@ -67,6 +69,7 @@ namespace _Scripts.UI.Workshop
         {
             _faceImage.sprite = faceSprite;
             _bonusText.text = bonus > 0 ? $"+{bonus}" : "+0";
+            _bonusText.color = bonus > 0 ? _upgradedBonusTextColor : _normalBonusTextColor;
             _button.interactable = canAfford;
             _background.color = bonus > 0 ? _upgradedColor : _normalColor;
         }

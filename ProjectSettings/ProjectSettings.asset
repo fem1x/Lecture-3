@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: DefaultCompany
+  companyName: Semitone Games
   productName: Dice Vice
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -149,7 +149,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 0.1.0
+  bundleVersion: 0.2.2
   preloadedAssets:
   - {fileID: -944628639613478452, guid: 54ef8e7d99f66b5468c538cc1f1e26fe, type: 3}
   - {fileID: 11400000, guid: 139f3cf30ce9fe34dbf281060714b726, type: 2}

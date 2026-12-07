@@ -317,6 +317,8 @@ MonoBehaviour:
   _feedbackPrefab: {fileID: 11400001, guid: 237d3bc6dfe84d44a14b9a0efb1ce1a5, type: 3}
   _normalColor: {r: 0.39607847, g: 0.08627451, b: 0.16470589, a: 1}
   _upgradedColor: {r: 0.39607847, g: 0.08627451, b: 0.16470589, a: 1}
+  _normalBonusTextColor: {r: 0.81886786, g: 0.34287488, b: 0.32600206, a: 1}
+  _upgradedBonusTextColor: {r: 1, g: 0.84, b: 0.45, a: 1}
 --- !u!1 &3640736939797667476
 GameObject:
   m_ObjectHideFlags: 0
