@@ -14,27 +14,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1899568758784018957, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
       propertyPath: m_fontColor.b
-      value: 0.5973442
+      value: 0.5518868
       objectReference: {fileID: 0}
     - target: {fileID: 1899568758784018957, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
       propertyPath: m_fontColor.g
-      value: 0.60539055
+      value: 0.69732296
       objectReference: {fileID: 0}
     - target: {fileID: 1899568758784018957, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
       propertyPath: m_fontColor.r
-      value: 0.9924528
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1899568758784018957, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4287476479
+      objectReference: {fileID: 0}
+    - target: {fileID: 3912840384224962734, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3912840384224962734, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3912840384224962734, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3912840384224962734, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3912840384224962734, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3912840384224962734, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3955295649251232581, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
       propertyPath: m_Color.b
-      value: 0.5973442
+      value: 0.5518868
       objectReference: {fileID: 0}
     - target: {fileID: 3955295649251232581, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
       propertyPath: m_Color.g
-      value: 0.60539055
+      value: 0.69732296
       objectReference: {fileID: 0}
     - target: {fileID: 3955295649251232581, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
       propertyPath: m_Color.r
-      value: 0.9924528
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5345825458747504593, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
       propertyPath: m_Pivot.x
@@ -127,6 +155,30 @@ PrefabInstance:
     - target: {fileID: 6444258309746340553, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
       propertyPath: m_Color.r
       value: 0.49019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 8260845544380620283, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8260845544380620283, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8260845544380620283, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8260845544380620283, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8260845544380620283, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8260845544380620283, guid: 81cfbde598c59dd4596c038e55c97b88, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

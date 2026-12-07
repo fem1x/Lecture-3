@@ -173,6 +173,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::_Scripts.UI.ButtonScaleView
   _button: {fileID: 2563038651277975599}
+  _selectable: {fileID: 0}
   _insideLayoutGroup: 1
   _hoverScale: 1.1
   _pressedScale: 0.92
@@ -318,7 +319,7 @@ MonoBehaviour:
   _normalColor: {r: 0.39607847, g: 0.08627451, b: 0.16470589, a: 1}
   _upgradedColor: {r: 0.39607847, g: 0.08627451, b: 0.16470589, a: 1}
   _normalBonusTextColor: {r: 0.81886786, g: 0.34287488, b: 0.32600206, a: 1}
-  _upgradedBonusTextColor: {r: 1, g: 0.84, b: 0.45, a: 1}
+  _upgradedBonusTextColor: {r: 1, g: 0.6431373, b: 0.47058824, a: 1}
 --- !u!1 &3640736939797667476
 GameObject:
   m_ObjectHideFlags: 0
@@ -470,8 +471,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283652049
-  m_fontColor: {r: 0.81886786, g: 0.34287488, b: 0.32600206, a: 1}
+    rgba: 4286030847
+  m_fontColor: {r: 1, g: 0.63997847, b: 0.4669811, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

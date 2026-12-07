@@ -32,12 +32,19 @@ namespace _Scripts.UI
         [SerializeField] private Button _restartButton;
         [SerializeField] private float _delayBeforeShow = 0.8f;
         [SerializeField] private float _delayBeforeShowcase = 0.4f;
+        [SerializeField, Min(0f)] private float _contentRevealDelay = 0.2f;
 
         private GameStateManager _gameStateManager;
         private RunStatisticsService _statistics;
         private TransitionService _transitionService;
         private ScreenFadeView _screenFade;
         private LocalizedString _combinationName;
+        private readonly LocalizedString _victoryTitle = new("String Table", "results_victory");
+        private readonly LocalizedString _defeatTitle = new("String Table", "results_defeat");
+        private readonly LocalizedString _victorySubtitle = new("String Table", "results_victory_subtitle");
+        private readonly LocalizedString _defeatSubtitle = new("String Table", "results_defeat_subtitle");
+        private LocalizedString _resultTitle;
+        private LocalizedString _resultSubtitle;
         private CancellationTokenSource _cts;
         private bool _leaving;
 
@@ -65,6 +72,7 @@ namespace _Scripts.UI
             _restartButton.onClick.RemoveListener(Restart);
             _cts?.Cancel();
             UnbindCombinationName();
+            UnbindResultText();
         }
 
         private void OnDestroy()
@@ -106,8 +114,11 @@ namespace _Scripts.UI
         private void SetupView(GameEndType resultType)
         {
             var victory = resultType == GameEndType.Victory;
-            _titleText.text = victory ? "Победа!" : "Поражение";
-            _subtitleText.text = victory ? "Вы прошли демо!" : "Удачи в следующий раз";
+            UnbindResultText();
+            _resultTitle = victory ? _victoryTitle : _defeatTitle;
+            _resultSubtitle = victory ? _victorySubtitle : _defeatSubtitle;
+            _resultTitle.StringChanged += SetResultTitle;
+            _resultSubtitle.StringChanged += SetResultSubtitle;
             _runHighscoreText.text = _statistics.RunHighscore.ToString("N0");
             _recordBadge.SetActive(_statistics.IsNewHighscore);
             _playedDiceText.text = _statistics.PlayedDiceCount.ToString("N0");
@@ -126,6 +137,19 @@ namespace _Scripts.UI
 
         private void SetCombinationName(string value) => _combinationNameText.text = value;
 
+        private void SetResultTitle(string value) => _titleText.text = value;
+
+        private void SetResultSubtitle(string value) => _subtitleText.text = value;
+
+        private void UnbindResultText()
+        {
+            if (_resultTitle == null) return;
+            _resultTitle.StringChanged -= SetResultTitle;
+            _resultSubtitle.StringChanged -= SetResultSubtitle;
+            _resultTitle = null;
+            _resultSubtitle = null;
+        }
+
         private void UnbindCombinationName()
         {
             if (_combinationName == null) return;
@@ -140,20 +164,25 @@ namespace _Scripts.UI
             if (isCancelled) return;
 
             ShowShowcaseWithDelayAsync(token).Forget();
-            var slide = _slidingPanel.ShowAsync(token);
             _cg.interactable = false;
-            if (await slide.SuppressCancellationThrow()) return;
+            var slide = _slidingPanel.ShowAsync(token);
+            var content = ShowContentAsync(token);
+            if (await UniTask.WhenAll(slide, content).SuppressCancellationThrow()) return;
+
+            _cg.interactable = true;
+        }
+
+        private async UniTask ShowContentAsync(CancellationToken token)
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(_contentRevealDelay), ignoreTimeScale: true,
+                cancellationToken: token);
 
             _titleText.enabled = true;
             var title = _titleReveal.Show();
-            if (await title.ToUniTask(TweenCancelBehaviour.KillAndCancelAwait, token).SuppressCancellationThrow())
-                return;
+            await title.ToUniTask(TweenCancelBehaviour.KillAndCancelAwait, token);
 
             var body = _bodyReveal.Show(0f);
-            if (await body.ToUniTask(TweenCancelBehaviour.KillAndCancelAwait, token).SuppressCancellationThrow())
-                return;
-
-            _cg.interactable = true;
+            await body.ToUniTask(TweenCancelBehaviour.KillAndCancelAwait, token);
         }
 
         private async UniTaskVoid ShowShowcaseWithDelayAsync(CancellationToken token)

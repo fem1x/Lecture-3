@@ -715,6 +715,46 @@ MonoBehaviour:
     m_Localized: Novedades de Steam
     m_Metadata:
       m_Items: []
+  - m_Id: 17516723111452672
+    m_Localized: "\xA1Victoria!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338752
+    m_Localized: Derrota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338753
+    m_Localized: (Has llegado al final de la demo)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338754
+    m_Localized: "\xA1Suerte la pr\xF3xima vez!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338755
+    m_Localized: "- Estad\xEDsticas -"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338756
+    m_Localized: 'Mejor jugada:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338757
+    m_Localized: "M\xE1s jugada:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338758
+    m_Localized: 'Dados jugados:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338759
+    m_Localized: "\xA1Nuevo r\xE9cord!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338760
+    m_Localized: "- \xBFTe gusta el juego? -"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

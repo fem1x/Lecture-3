@@ -683,6 +683,46 @@ MonoBehaviour:
     m_Key: main_menu_steam_updates
     m_Metadata:
       m_Items: []
+  - m_Id: 17516723111452672
+    m_Key: results_victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338752
+    m_Key: results_defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338753
+    m_Key: results_victory_subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338754
+    m_Key: results_defeat_subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338755
+    m_Key: results_statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338756
+    m_Key: results_best_play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338757
+    m_Key: results_most_played
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338758
+    m_Key: results_played_dice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338759
+    m_Key: results_new_record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338760
+    m_Key: results_enjoying_game
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

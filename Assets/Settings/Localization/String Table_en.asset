@@ -717,6 +717,46 @@ MonoBehaviour:
     m_Localized: Get Steam updates
     m_Metadata:
       m_Items: []
+  - m_Id: 17516723111452672
+    m_Localized: Victory!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338752
+    m_Localized: Defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338753
+    m_Localized: (You reached the end of the demo)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338754
+    m_Localized: Better luck next time!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338755
+    m_Localized: '- Statistics -'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338756
+    m_Localized: 'Best play:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338757
+    m_Localized: 'Most played:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338758
+    m_Localized: 'Dice played:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338759
+    m_Localized: New record!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17516723195338760
+    m_Localized: '- Enjoying the game? -'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
