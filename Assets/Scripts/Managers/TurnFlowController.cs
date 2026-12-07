@@ -35,6 +35,7 @@ namespace _Scripts.Managers
         private DiceTableController _tableController;
         private IScoreCalculator _calculator;
         private ScoreManager _scoreManager;
+        private RunStatisticsService _runStatistics;
         private ResourceManager _resourceManager;
         private DiceSpawner _diceSpawner;
         private DiceRoller _diceRoller;
@@ -52,6 +53,7 @@ namespace _Scripts.Managers
             DiceTableController tableController,
             IScoreCalculator calculator,
             ScoreManager scoreManager,
+            RunStatisticsService runStatistics,
             ResourceManager resourceManager,
             DiceSpawner diceSpawner,
             DiceRoller diceRoller,
@@ -67,6 +69,7 @@ namespace _Scripts.Managers
             _tableController = tableController;
             _calculator = calculator;
             _scoreManager = scoreManager;
+            _runStatistics = runStatistics;
             _resourceManager = resourceManager;
             _diceSpawner = diceSpawner;
             _diceRoller = diceRoller;
@@ -242,6 +245,7 @@ namespace _Scripts.Managers
         private async UniTask StandardFlow(List<Dice> selectedDices)
         {
             var scoreSequence = _calculator.Calculate(selectedDices);
+            _runStatistics.RecordScore(scoreSequence, selectedDices.Count);
             OnScoreCalculated?.Invoke(scoreSequence, selectedDices);
     
             await _scoreSequenceController.PlaySequenceAsync(scoreSequence);

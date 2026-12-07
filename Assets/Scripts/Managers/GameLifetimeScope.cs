@@ -123,6 +123,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<CombinationEvaluator>(Lifetime.Singleton);
         builder.Register<ScoreCalculator>(Lifetime.Singleton).As<IScoreCalculator>();
         builder.Register<ScoreManager>(Lifetime.Singleton);
+        builder.Register<RunStatisticsService>(Lifetime.Singleton);
         builder.Register<LevelFlowController>(Lifetime.Singleton);
         builder.Register<RepairTokensManager>(Lifetime.Singleton);
         builder.Register<DiceFactory>(Lifetime.Singleton);

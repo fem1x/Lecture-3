@@ -26,6 +26,7 @@ namespace _Scripts.Managers
         private readonly GameStateManager _gameStateManager;
         private readonly ResourceManager _resourceManager;
         private readonly ScoreManager _scoreManager;
+        private readonly RunStatisticsService _runStatistics;
         private readonly DiceRoller _diceRoller;
         private readonly StartGameImmediatelySettings _startGameSettings;
         private readonly ScreenFadeView _screenFadeView;
@@ -44,6 +45,7 @@ namespace _Scripts.Managers
             GameStateManager gameStateManager,
             ResourceManager resourceManager,
             ScoreManager scoreManager,
+            RunStatisticsService runStatistics,
             DiceRoller diceRoller,
             StartGameImmediatelySettings startGameSettings,
             ScreenFadeView screenFadeView,
@@ -58,6 +60,7 @@ namespace _Scripts.Managers
             _gameStateManager = gameStateManager;
             _resourceManager = resourceManager;
             _scoreManager = scoreManager;
+            _runStatistics = runStatistics;
             _diceRoller = diceRoller;
             _startGameSettings = startGameSettings;
             _screenFadeView = screenFadeView;
@@ -91,6 +94,7 @@ namespace _Scripts.Managers
 
         public void StartGame()
         {
+            _runStatistics.ResetRun();
             _charmsConveyorService.ResetScrapReward();
             _gameStateManager.EnterGameState();
             
