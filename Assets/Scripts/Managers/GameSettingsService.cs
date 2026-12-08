@@ -23,7 +23,7 @@ namespace _Scripts.Managers
         private const int MaxShakeSteps = 8;
         private const int FallbackFpsLimit = 144;
         private const int UnlimitedFps = -1;
-        private const FullScreenMode DefaultDisplayMode = FullScreenMode.FullScreenWindow;
+        private const FullScreenMode DefaultDisplayMode = FullScreenMode.ExclusiveFullScreen;
         private static readonly string[] VolumeParameters = { "MasterVolume", "MusicVolume", "SfxVolume", "AmbienceVolume" };
         private static readonly float[] Speeds = { 0.5f, 1f, 1.25f, 1.5f, 2f };
         private static readonly int[] FpsLimitPresets = { 30, 60, 120, 144, 240 };

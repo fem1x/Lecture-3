@@ -723,6 +723,14 @@ MonoBehaviour:
     m_Key: results_enjoying_game
     m_Metadata:
       m_Items: []
+  - m_Id: 17842746185211904
+    m_Key: main_menu_press_to_start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17844811288535040
+    m_Key: main_menu_to_start
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

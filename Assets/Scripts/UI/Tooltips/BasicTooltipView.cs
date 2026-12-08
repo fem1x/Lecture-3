@@ -10,6 +10,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using VContainer;
+using VContainer.Unity;
 
 namespace _Scripts.UI.Tooltips
 {
@@ -63,11 +64,16 @@ namespace _Scripts.UI.Tooltips
         [SerializeField] private string _closeSfx = "TooltipClose";
 
         private ISfxPlayer _sfxPlayer;
+        private IObjectResolver _resolver;
 
         internal event Action DismissRequested;
 
         [Inject]
-        public void Construct(ISfxPlayer sfxPlayer) => _sfxPlayer = sfxPlayer;
+        public void Construct(ISfxPlayer sfxPlayer, IObjectResolver resolver)
+        {
+            _sfxPlayer = sfxPlayer;
+            _resolver = resolver;
+        }
 
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 
@@ -303,8 +309,7 @@ namespace _Scripts.UI.Tooltips
                 var parent = _externalTermAnchor != null
                     ? _externalTermAnchor.GetComponentInParent<Canvas>().rootCanvas.transform
                     : transform.parent;
-                var view = Instantiate(_termsConfig.Prefab, parent);
-                view.Construct(_sfxPlayer);
+                var view = _resolver.Instantiate(_termsConfig.Prefab, parent);
                 view._isTermTooltip = true;
                 view.GetComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
                 ((RectTransform)view.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _termsConfig.Width);

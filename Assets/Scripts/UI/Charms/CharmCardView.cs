@@ -57,10 +57,10 @@ namespace _Scripts.Charms
         private ISfxPlayer _sfxPlayer;
 
         [Inject]
-        public void Construct(ISfxPlayer sfxPlayer)
+        public void Construct(ISfxPlayer sfxPlayer, IObjectResolver resolver)
         {
             _sfxPlayer = sfxPlayer;
-            _termTooltips.Construct(sfxPlayer);
+            _termTooltips.Construct(sfxPlayer, resolver);
         }
 
         private Sequence _sequence;

@@ -23,6 +23,14 @@ namespace _Scripts.UI.MainMenu
         [SerializeField] private CanvasGroup _fog;
         [SerializeField] private MainMenuSequenceConfig _sequenceConfig;
 
+        [Header("Web start screen")]
+        [SerializeField] private GameObject _webStartScreen;
+        [SerializeField] private Button _webStartButton;
+        [SerializeField] private CanvasGroup _webStartPrompt;
+        [SerializeField] private TextRevealView _webStartText;
+        [SerializeField] private CanvasGroup _webStartSubPrompt;
+        [SerializeField] private TextRevealView _webStartSubText;
+
         [Header("Quit dialog")]
         [SerializeField] private CanvasGroup _quitDialog;
         [SerializeField] private RectTransform _quitCard;
@@ -50,6 +58,9 @@ namespace _Scripts.UI.MainMenu
         private Vector2 _quitCardPosition;
         private bool _starting;
         private bool _settingsActive;
+        private bool _waitingForWebStart;
+        private bool _webStartAccepted;
+        private Tween _webPromptTween;
 
         // ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
         [Inject]
@@ -68,6 +79,7 @@ namespace _Scripts.UI.MainMenu
             _exitButton.onClick.AddListener(OpenQuit);
             _backButton.onClick.AddListener(CloseQuit);
             _confirmExitButton.onClick.AddListener(Quit);
+            _webStartButton.onClick.AddListener(StartWebMenu);
         }
 
         private void Awake()
@@ -81,6 +93,7 @@ namespace _Scripts.UI.MainMenu
             _dialogTween?.Kill();
             _menuEntrance?.Kill();
             _menuScreenFade?.Kill();
+            _webPromptTween?.Kill();
         }
 
         private void OnDestroy()
@@ -92,6 +105,7 @@ namespace _Scripts.UI.MainMenu
             _exitButton.onClick.RemoveListener(OpenQuit);
             _backButton.onClick.RemoveListener(CloseQuit);
             _confirmExitButton.onClick.RemoveListener(Quit);
+            _webStartButton.onClick.RemoveListener(StartWebMenu);
         }
 
         private void Update()
@@ -129,6 +143,9 @@ namespace _Scripts.UI.MainMenu
             var visible = state == GameState.MainMenu;
             if (!visible)
             {
+                _waitingForWebStart = false;
+                _webPromptTween?.Kill();
+                _webStartScreen.SetActive(false);
                 if (gameObject.activeSelf && !_starting)
                 {
                     _musicPlayer.FadeOutMenu(_inTime);
@@ -153,7 +170,40 @@ namespace _Scripts.UI.MainMenu
             _exitButton.interactable = false;
             _musicPlayer.FadeOutGameplay(_screenFade.FadeInDuration);
             PrepareEntrance();
+            _waitingForWebStart = !_webStartAccepted;
+            if (_waitingForWebStart)
+            {
+                _webStartScreen.SetActive(true);
+                _webStartPrompt.alpha = 1f;
+                _webStartSubPrompt.alpha = 1f;
+                _webPromptTween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject)
+                    .Append(_webStartText.Show())
+                    .Insert(0.2f, _webStartSubText.Show())
+                    .OnComplete(() =>
+                    {
+                        _webPromptTween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject)
+                            .Join(_webStartPrompt.DOFade(0.45f, 1.1f).SetEase(Ease.InOutSine).SetUpdate(true).SetLink(gameObject))
+                            .Join(_webStartSubPrompt.DOFade(0.45f, 1.1f).SetEase(Ease.InOutSine).SetUpdate(true).SetLink(gameObject))
+                            .SetLoops(-1, LoopType.Yoyo);
+                    });
+            }
             Select(null);
+        }
+
+        private void StartWebMenu()
+        {
+            if (!_waitingForWebStart || _webStartAccepted) return;
+            _webStartAccepted = true;
+            _sfx.Play("WebStart");
+            _webPromptTween?.Kill();
+            _webPromptTween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject)
+                .Join(_webStartText.Hide())
+                .Join(_webStartSubText.Hide())
+                .OnComplete(() =>
+                {
+                    _webStartScreen.SetActive(false);
+                    _waitingForWebStart = false;
+                });
         }
 
         private void PrepareEntrance()
@@ -189,7 +239,7 @@ namespace _Scripts.UI.MainMenu
 
         private void UpdateEntrance()
         {
-            if (_menuEntrance == null && _menuScreenFade == null) return;
+            if (_waitingForWebStart || (_menuEntrance == null && _menuScreenFade == null)) return;
 
             // Schedule on the first update so scene initialization cannot consume the music intro.
             _menuStartTime ??= _starting ? AudioSettings.dspTime : _musicPlayer.ScheduleMenu();

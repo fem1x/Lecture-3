@@ -873,6 +873,14 @@ MonoBehaviour:
     m_Localized: Play all five dice to force it open. Each die gains one level of Wear.
     m_Metadata:
       m_Items: []
+  - m_Id: 17842746185211904
+    m_Localized: CLICK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17844811288535040
+    m_Localized: to start
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

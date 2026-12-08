@@ -755,6 +755,14 @@ MonoBehaviour:
     m_Localized: "- \xBFTe gusta el juego? -"
     m_Metadata:
       m_Items: []
+  - m_Id: 17842746185211904
+    m_Localized: HAZ CLIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17844811288535040
+    m_Localized: para empezar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
